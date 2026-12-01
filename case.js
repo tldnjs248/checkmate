@@ -301,6 +301,59 @@ if(V&&SD.length){var pg=$('.sdv-pg',V),im=$('img',pg),rail=$('.sdv-rail',V),cnt=
         e.addEventListener("click",function(){mark(e.classList.contains("on")?null:e.dataset[aKey])})})})}
   pair("[data-pmap]",".pm-b","pm","[data-pmb]","pmb");
   pair("[data-plan]",".plan-c","pc",".plan-p","pin");
+
+  /* ── 같은 묶음 · 같은 칸은 같은 높이 (2026-12-01 사용자 지정) ──
+     "같은 열 · 같은 폰트 · 같은 속성인데 어떤 건 줄바꿈되고 어떤 건 안 된다 — 맞춰 줘."
+     글 길이가 달라 줄 수가 다른 것은 막을 수 없으니, 같은 묶음(카드 격자 · 목록 줄)의 같은 칸은
+     가장 긴 것의 높이에 맞춘다. 그러면 다음 줄(설명 · 수치)이 모든 카드에서 같은 선에서 시작한다.
+     세로로 쌓이는 좁은 화면(900 이하)에서는 빈자리만 생기므로 하지 않는다. */
+  var EQ=["tile-k","tile-n","tile-t","mp-h","mp-p","mp-g","cr-t","cr-d","chk-t","chk-d","str-t","rv-t","ab-dl","ab-dh","cm-v","fm-t","pz-h","pz-t","dq-bn","res-k","res-s","sv-n"];
+  function eqGroups(){
+    var g=[];
+    EQ.forEach(function(c){
+      var grids=[],lists=[];
+      q(".kc ."+c).forEach(function(el){
+        /* 이 칸을 품은 카드 — 위로 올라가며, 형제 가운데 같은 칸을 가진 것이 둘 이상인 첫 자리 */
+        var card=el.parentElement;
+        while(card&&card.parentElement&&!card.parentElement.classList.contains("kc")){
+          var n=[].filter.call(card.parentElement.children,function(s){return s.querySelector("."+c)||s.classList.contains(c)}).length;
+          if(n>1)break;card=card.parentElement}
+        var grid=card&&card.parentElement;if(!grid)return;
+        var i=grids.indexOf(grid);if(i<0){grids.push(grid);lists.push([]);i=grids.length-1}
+        lists[i].push(el)});
+      lists.forEach(function(els){g.push({c:c,els:els})})});
+    return g.filter(function(x){return x.els.length>1})}
+  var EQG=null;
+  function equalize(){
+    if(!EQG)EQG=eqGroups();
+    EQG.forEach(function(x){x.els.forEach(function(e){e.style.minHeight=""})});
+    if(innerWidth<=900)return;
+    EQG.forEach(function(x){
+      /* 나타나기 효과로 아직 작게 그려진 칸이 있어, 화면 그림(getBoundingClientRect)이 아니라 칸의 실제 높이로 잰다 */
+      var h=0;x.els.forEach(function(e){h=Math.max(h,e.offsetHeight)});
+      /* min-height 는 안쪽 여백을 뺀 높이라, 칸마다 제 여백을 빼서 넣는다 */
+      x.els.forEach(function(e){var s=getComputedStyle(e),pad=parseFloat(s.paddingTop)+parseFloat(s.paddingBottom)+parseFloat(s.borderTopWidth)+parseFloat(s.borderBottomWidth);
+        e.style.minHeight=(s.boxSizing==="border-box"?h:h-pad)+"px"})})}
+  /* 카드끼리 같은 순번의 줄도 맞춘다 — 기술 비교 카드(cr-l)의 장점 · 단점 · 도입 줄 */
+  var EQR=["cr-l"];
+  var eqRowsBase=equalize;
+  equalize=function(){
+    eqRowsBase();
+    EQR.forEach(function(c){
+      var hosts=[];q(".kc ."+c).forEach(function(l){var h=l.parentElement&&l.parentElement.parentElement;if(h&&hosts.indexOf(h)<0)hosts.push(h)});
+      hosts.forEach(function(host){
+        var lists=q("."+c,host);if(lists.length<2)return;
+        var rows=lists.map(function(l){return [].slice.call(l.querySelectorAll("dd"))});
+        rows.forEach(function(r){r.forEach(function(e){e.style.minHeight=""})});
+        if(innerWidth<=900)return;
+        var n=Math.max.apply(0,rows.map(function(r){return r.length}));
+        for(var i=0;i<n;i++){
+          var col=rows.map(function(r){return r[i]}).filter(Boolean),h=0;
+          col.forEach(function(e){h=Math.max(h,e.offsetHeight)});
+          col.forEach(function(e){e.style.boxSizing="border-box";e.style.minHeight=h+"px"})}})})};
+  equalize();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(equalize);
+  var eqT=0;addEventListener("resize",function(){clearTimeout(eqT);eqT=setTimeout(equalize,150)});
 })();
 
 }catch(err){

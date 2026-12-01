@@ -2184,10 +2184,10 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 .kc .bl b,.kc p b{font-weight:600}
 
 /* ── 절 사이 여백 — 300~400 (2026-12-01 사용자 지정) ──
-   1440 → 360, 1600 위 → 400. 좁은 화면은 160 까지 줄인다. (예전 html zoom .9 는 지금 꺼져 있다) */
-.kc .st{padding-top:clamp(160px, 25vw, 400px)}
+   1440 위에서 300 (2026-12-01 사용자 지정, 400 → 300). 좁은 화면은 160 까지 줄인다. (예전 html zoom .9 는 지금 꺼져 있다) */
+.kc .st{padding-top:clamp(160px, 21vw, 300px)}
 .kc .st-h{padding-top:0}
 .kc .bk2{margin-top:clamp(80px, 8vw, 140px)}
-/* 장표 하나를 옮긴 정보 블록끼리는 260 (2026-12-01 사용자 지정, 300 → 260) — 절 머리 바로 아래 첫 블록만 위 값.
-   1440 위에서 260, 좁아지면 140 까지 줄어든다. */
-.kc .bk2 ~ .bk2{margin-top:clamp(140px, 18vw, 260px)}
+/* 장표 하나를 옮긴 정보 블록끼리는 250 (2026-12-01 사용자 지정, 300 → 260 → 250) — 절 머리 바로 아래 첫 블록만 위 값.
+   1440 위에서 250, 좁아지면 140 까지 줄어든다. */
+.kc .bk2 ~ .bk2{margin-top:clamp(140px, 17.4vw, 250px)}
