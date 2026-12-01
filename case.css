@@ -2412,3 +2412,22 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 }
 /* 도넛 그림 — 글줄 아래 틈이 붙어 정사각이 아니게 커지던 것(코레일톡 사용성 도넛, 회전하면 옆으로 4 넘침) */
 .kc .donut svg{display:block}
+
+/* ── §57 눈금 있는 가로 막대 gbs.ax50 (2026-12-02 사용자 지정) ─────────────────────────
+   "실제 비율이라 칸이 너무 비어 보이고 강조도 애매하다." 막대 끝을 100% 가 아니라 50% 로 잡고 눈금을 보인다.
+   단위는 그대로 퍼센트 — 막대 길이만 --w × 2. 세로 점선은 막대 바탕 뒤에 깔려 줄 사이 틈에서만 보인다. */
+.kc .gbs.ax50 .gb-b > i{width:calc(var(--w) * 2%)}
+.kc .gb-ax{grid-column:2;grid-row:1;position:relative;height:1.5em;margin:0;font:var(--f-l);color:var(--label-3)}
+.kc .gb-ax span{position:absolute;top:0;white-space:nowrap}
+.kc .gb-ax span:nth-child(1){left:0}
+.kc .gb-ax span:nth-child(2){left:50%;translate:-50% 0}
+.kc .gb-ax span:nth-child(3){right:0}
+.kc .gb-grid{grid-column:2;position:relative;z-index:0;margin-top:1.75em;pointer-events:none;
+  background:
+    linear-gradient(var(--label-3) 50%,transparent 0) 50% 0 / 1px 6px repeat-y,
+    linear-gradient(var(--label-3) 50%,transparent 0) 100% 0 / 1px 6px repeat-y;opacity:.45}
+.kc .gbs.ax50 .gb{position:relative;z-index:1}
+@media (max-width:760px){
+  .kc .gb-ax{grid-column:1}
+  .kc .gb-grid{display:none}
+}
