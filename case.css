@@ -2266,3 +2266,13 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 .kc :is(.tw,.cr,.tiles,.maps,.dq,.fm,.pz,.sv,.xs,.gbs,.kv) + .bl{margin-top:var(--s-5)}
 /* 카드 안 이름표 목록은 바탕을 따로 두지 않는다 — 여백 없는 회색 상자에 글이 붙어 보였다 (2026-12-01) */
 .kc .tile .kv:not(.box){background:none}
+
+/* ── §50 맨 위 문제 → 해결 → 성과 (2026-12-01 사용자 지정) ──────────────────────
+   "문제를 한 문장으로 먼저 제시하고, 어떻게 해결했는지 > 성과 수치, 그 다음 개요."
+   줄마다 라벨(문제 · 해결 · 성과), 라벨과 내용 사이 12, 줄 사이 40.
+   문제 문장은 헤드 단 — 앞 절(상황)은 회색, 뒤 절(문제의 핵심)은 검정. */
+.kc .hq-l{margin-top:40px;font:var(--f-l);color:var(--label-3)}
+.kc .hd > .hq-l:first-child{margin-top:0}
+.kc .hq{margin-top:12px;font:var(--f-h);color:var(--label);text-wrap:balance}
+.kc .hq span{color:var(--label-3)}
+.kc .hq-l + .af,.kc .hq-l + .res{margin-top:12px}
