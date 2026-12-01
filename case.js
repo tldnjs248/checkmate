@@ -312,7 +312,7 @@ if(V&&SD.length){var pg=$('.sdv-pg',V),im=$('img',pg),rail=$('.sdv-rail',V),cnt=
      글 길이가 달라 줄 수가 다른 것은 막을 수 없으니, 같은 묶음(카드 격자 · 목록 줄)의 같은 칸은
      가장 긴 것의 높이에 맞춘다. 그러면 다음 줄(설명 · 수치)이 모든 카드에서 같은 선에서 시작한다.
      세로로 쌓이는 좁은 화면(900 이하)에서는 빈자리만 생기므로 하지 않는다. */
-  var EQ=["tile-k","tile-n","tile-t","mp-h","mp-p","mp-g","cr-t","cr-d","chk-t","chk-d","str-t","rv-t","ab-dl","ab-dh","cm-v","fm-t","pz-h","pz-t","dq-bn","res-k","res-s","sv-n"];
+  var EQ=["tk-a","tk-b","tk-p","tk-t","tile-k","tile-n","tile-t","mp-h","mp-p","mp-g","cr-t","cr-d","chk-t","chk-d","str-t","rv-t","ab-dl","ab-dh","cm-v","fm-t","pz-h","pz-t","dq-bn","res-k","res-s","sv-n"];
   function eqGroups(){
     var g=[];
     EQ.forEach(function(c){
