@@ -80,3 +80,22 @@
   .detail-cover{margin-top:var(--s4);}
   .section-body,.section-heading p,.detail-summary{max-width:none;}
 }
+
+
+/* ── 4. 본문을 화면 가운데에, 목차는 왼쪽 여백에 (2026-12-02 사용자 지정 A안 — 코레일톡 먼저 시험) ──────
+   전: 1440 상자 안에 목차 220 + 본문 1180 → 본문 중심이 화면 중심보다 오른쪽으로 131, 왼쪽이 비어 보였다.
+   후: 세 칸(왼 여백 · 본문 · 오른 여백)을 같은 폭으로 — 본문이 화면 정중앙. 목차는 왼 여백 칸, 시작선은 머리띠 로고(--gutter)와 같다.
+   커버 · 제목 · 프로젝트 정보도 본문과 같은 폭에 맞춰 위아래 세로축이 하나가 된다.
+   여백 칸에 목차(220) + 사이(32)가 들어갈 자리가 있는 1680 이상에서만. 그 아래는 예전 그대로. */
+@media (min-width:1680px){
+  html[data-project="korail-talk"] .detail-layout{
+    padding-inline:var(--gutter);
+    grid-template-columns:minmax(252px,1fr) minmax(0,1180px) minmax(252px,1fr);
+    gap:0;
+  }
+  html[data-project="korail-talk"] .project-index{grid-column:1;width:220px;justify-self:start}
+  html[data-project="korail-talk"] .detail-sections{grid-column:2}
+  html[data-project="korail-talk"] .detail-intro{
+    padding-inline:max(var(--gutter) + 252px, (100% - 1180px) / 2);
+  }
+}

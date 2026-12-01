@@ -186,6 +186,8 @@ const projects = [
 ];
 
 const params=new URLSearchParams(location.search);const id=params.get('project')||'korail-talk';const index=Math.max(0,projects.findIndex(project=>project.id===id));const project=projects[index];const previous=projects[(index-1+projects.length)%projects.length];const next=projects[(index+1)%projects.length];
+/* 쪽마다 레이아웃을 따로 시험할 수 있게 프로젝트 id 를 html 에 단다 (2026-12-02 · 코레일톡 가운데 정렬 시험) */
+document.documentElement.dataset.project=project.id;
 /* 커버 이미지가 있는 프로젝트 — 파일은 images/<id>-band.jpg
    2026-11-18 (사용자 지정) 커버 칸은 18:7(1440x560) 이다.
    띠 사진도 전부 18:7 로 다시 만들어서 한 군데도 잘리지 않는다. */
