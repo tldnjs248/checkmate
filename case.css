@@ -2284,3 +2284,20 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 .kc .res-b::before{content:"";grid-column:1;grid-row:1;height:6px;border-radius:99px;background:var(--line)}
 .kc .res-b i{grid-column:1;grid-row:1;height:6px;border-radius:99px}
 .kc .res-b span{grid-column:2;grid-row:1;font:var(--f-l);color:var(--label-3)}
+
+/* ── §52 알약 막대 pb — 왼쪽 정렬 · 라운드 19 · 더 얇게 (2026-12-02 사용자 지정) ──────────────
+   "중간의 막대 그래프 중앙 정렬 말고 왼쪽 정렬로. 라운딩 값 19 정도, 굵기도 살짝 더 줄여줘."
+   막대는 왼쪽 끝에서 시작해 값만큼 늘어난다(차오르는 방향도 왼쪽 → 오른쪽). 글도 막대 안 왼쪽에. */
+.kc .pbs{justify-items:start}
+.kc .pb{justify-content:flex-start;height:48px;padding:0 20px;border-radius:19px;transform-origin:0 50%;text-align:left}
+@media (max-width:760px){ .kc .pb{height:auto;min-height:44px;padding-block:10px} }
+/* 사람 그림 pic — 카드가 좁을 때(1440 등) 그림을 한 단 작게, 수치는 한 줄 (§52 같이, 2026-12-02)
+   1440 에서 「64 / %」 로 수치가 쪼개지고 이름표가 낱말 하나씩 접히던 것 */
+.kc .pic{container-type:inline-size}
+.kc .pic-r{grid-template-columns:auto minmax(7.5em,1fr)}
+.kc .pic-l b{white-space:nowrap}
+@container (max-width:285px){
+  .kc .pic-r{gap:var(--s-4)}
+  .kc .pic-f{gap:3px}
+  .kc .pic-p{width:19px;height:32px}
+}
