@@ -2466,3 +2466,6 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 .kc .tk-t{margin-top:4px}
 .kc .tk-t b{font-weight:700;color:var(--label)}
 .kc .tk-c{display:none}
+/* 네 칸 타일 줄(t4) — 넓은 화면에서 안쪽 여백 40 → 32. 칸이 좁아(글 폭 197) 두 줄 제목이 세 줄로 접히던 것
+   (CHECKMATE 「웹사이트 — / 자체로 UX · UI 역량 강점」 2026-12-02 사용자 지정 두 줄). 글 폭 213 */
+@media (min-width:1680px){ .kc .tiles.t4 > .tile{padding-left:32px;padding-right:32px} }

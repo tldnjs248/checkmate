@@ -116,7 +116,7 @@ window.CASE_PAGE = [
 "      <div class=\"tile rv\"><p class=\"tile-k\">콘셉트</p><p class=\"tile-n\">나의 특성이 드러나는 명확한 아이덴티티 구축</p><p class=\"tile-t\">역량과 작업 태도를 바탕으로 나만의 콘셉트 도출</p></div>",
 "      <div class=\"tile rv\" style=\"--k:1\"><p class=\"tile-k\">콘텐츠 구성</p><p class=\"tile-n\">서로 다른 강점을 보여주는 대표 프로젝트</p><p class=\"tile-t\">관심 회사군에 맞는 역량과 방향성을 선별하여 구성</p></div>",
 "      <div class=\"tile rv\" style=\"--k:2\"><p class=\"tile-k\">제작 계획</p><p class=\"tile-n\">핵심적인 사고와 판단의 흐름이 드러나는 구조</p><p class=\"tile-t\">정보 위계와 페이지 순서를 우선적으로 설계</p></div>",
-"      <div class=\"tile rv\" style=\"--k:3\"><p class=\"tile-k\">선정 매체</p><p class=\"tile-n\">웹사이트 — 사이트 자체로 UX · UI 역량 강점</p><p class=\"tile-t\">빠른 탐색이 용이하며 다양한 미디어 활용 가능</p></div>",
+"      <div class=\"tile rv\" style=\"--k:3\"><p class=\"tile-k\">선정 매체</p><p class=\"tile-n\">웹사이트 —<br>자체로 UX · UI 역량 강점</p><p class=\"tile-t\">빠른 탐색이 용이하며 다양한 미디어 활용 가능</p></div>",
 "    </div>",
 "  </div>",
 "</section>",
