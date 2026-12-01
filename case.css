@@ -2191,3 +2191,7 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 /* 장표 하나를 옮긴 정보 블록끼리는 250 (2026-12-01 사용자 지정, 300 → 260 → 250) — 절 머리 바로 아래 첫 블록만 위 값.
    1440 위에서 250, 좁아지면 140 까지 줄어든다. */
 .kc .bk2 ~ .bk2{margin-top:clamp(140px, 17.4vw, 250px)}
+
+/* 겹창 층 — 잠그는 본문 밖에 둔 크게 보기 · 장표 뷰어 · 영상 창 (2026-12-01, case.js 참고).
+   스스로는 크기 · 바탕이 없다. 안의 창은 모두 position:fixed 라 화면 기준으로 뜬다. */
+.kc.kc-layer{position:static;width:0;height:0;margin:0;padding:0;background:none;overflow:visible}

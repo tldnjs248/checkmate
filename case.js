@@ -32,6 +32,11 @@ function tw_(el,prop,to,dur,ease,delay){el._a=el._a||{};var from=getComputedStyl
   var k1={},k2={};k1[prop]=from;k2[prop]=to;var a=el.animate([k1,k2],{duration:dur,easing:ease,delay:delay||0,fill:'both'});el._a[prop]=a;
   return a.finished.then(function(){if(el._a[prop]===a){el.style[prop]=to;a.cancel();el._a[prop]=null}},function(){})}
 function commit(el){var cs=getComputedStyle(el),t=cs.transform,o=cs.opacity,c=cs.clipPath;el.getAnimations().forEach(function(a){a.cancel()});el._a={};el.style.transform=t;el.style.opacity=o;if(c&&c!=='none')el.style.clipPath=c}
+/* 겹창은 잠그는 본문(#detail-main) 밖에 둔다 (2026-12-01 고침).
+   창을 열면 뒤 페이지를 누를 수 없게 본문을 inert 로 잠그는데, 겹창이 그 안에 있으면 창의
+   닫기 · 넘김 단추까지 같이 잠겨 눌리지 않았다. 본문 밖 새 층으로 옮기고, .kc 스타일이 그대로
+   먹도록 층에도 kc 를 붙인다(층 자체는 크기가 없어 화면에 보이지 않는다). */
+(function(){var L=document.createElement('div');L.className='kc kc-layer';['#lb','#sdv','#vlb'].forEach(function(s){var e=document.querySelector(s);if(e)L.appendChild(e)});if(L.children.length)document.body.appendChild(L)})();
 var SIB=['.site-header','#detail-main','.footer'];window.__lock=function(on){lockPage(on)};window.__trap=function(r){trap(r)};
 function lockPage(on){var de=document.documentElement;if(on){var sw=innerWidth-de.clientWidth;de.style.overflow='hidden';if(sw>0)document.body.style.paddingRight=sw+'px'}else{de.style.overflow='';document.body.style.paddingRight=''}
   SIB.forEach(function(s){var e=$(s);if(e)e.inert=on})}
