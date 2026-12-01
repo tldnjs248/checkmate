@@ -2375,3 +2375,21 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 /* 세로로 서 있는 막대는 아래 두 모서리를 각지게 — 바닥에 붙어 서 있어야 막대그래프로 읽힌다 (2026-12-02 사용자 지정) */
 .kc{--ch-rv:12px}   /* 세로 막대 위 모서리 — 폭 48 의 25%. 가로 알약(19)보다 덜 둥글게 (12-02) */
 .kc .bars .bar i,.kc .bars.ax .bar i,.kc .dq-bt::before,.kc .dq-bt i{border-radius:var(--ch-rv) var(--ch-rv) 0 0}
+
+/* ── §55 나란히 놓인 그래프는 바닥선을 맞춘다 (2026-12-02 사용자 지정) ──────────────────
+   "따로따로 박스에 있더라도 같은 속성이면 그래프끼리 아래 정렬을 맞춰야 안정감이 있다. 아래 정렬은 거의 무조건."
+   그래프 칸을 카드의 남는 높이만큼 늘리고, 그래프는 그 칸 바닥에 붙인다.
+   위는 줄에서 가장 큰 그래프에 맞춰 대략 맞는다. 카드가 한 줄에 하나씩 쌓이는 폭에서는 짝이 없어 상관없다. */
+/* 코레일톡 이용객 막대 ↔ 모바일 도넛 */
+.kc :is(.cr-i,.tile):has(> .bars,> .dn-row){display:flex;flex-direction:column}
+.kc :is(.cr-i,.tile) > .bars{flex:1;height:auto;min-height:160px}
+.kc :is(.cr-i,.tile) > .dn-row{flex:none;margin-top:auto;padding-top:var(--s-5)}
+/* MOULD 경험소비 · Z세대 · 즐거움 카드 셋 */
+.kc .fig .cr-v{place-items:end center}
+/* MOULD 영상 방향성 — 도넛 아래 = 막대가 서 있는 바닥선(막대 이름표 두 줄 + 사이만큼 띄운다) */
+.kc .dq{--dqn:2}   /* 막대 이름표 줄 수 — 폭이 좁아지면 접혀서 늘어난다(실측 1366 아래 3줄, 1180 아래 4줄) */
+@media (max-width:1366px){ .kc .dq{--dqn:3} }
+@media (max-width:1180px){ .kc .dq{--dqn:4} }
+.kc .dq-bn{min-height:calc(var(--dqn) * 19.5px + 2px)}
+.kc .dq-dn{margin:auto 0 calc(var(--dqn) * 19.5px + 2px + var(--s-3))}
+@media (max-width:1100px){ .kc .dq-dn{margin:auto 0} }
