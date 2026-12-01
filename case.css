@@ -2458,3 +2458,11 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 /* 판정 칩은 「테마 업데이트」 이름표 줄 오른쪽 끝 — 세 카드의 띠가 같은 모양 · 같은 높이가 된다(설명 줄은 EQ tk-t 로 맞춤) */
 .kc .tk-l{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3)}
 .kc .tk-t{margin-top:8px;font:var(--f-b);color:var(--label)}
+/* 기술 카드 다듬기 (2026-12-02 사용자 지정) — "버튼 같은 디자인 넣지 말고, 장점은 한 줄, 카드가 너무 길다"
+   판정은 칩 대신 굵은 글(「어려움 · …」), 이름표 칸과 값 사이 16 · 목록 위아래 16 · 띠 위 여백 16 */
+.kc .tk .kv{column-gap:16px;row-gap:8px;margin:var(--s-4) 0}
+.kc .tk-u{padding-top:var(--s-4)}
+.kc .tk-l{display:block}
+.kc .tk-t{margin-top:4px}
+.kc .tk-t b{font-weight:700;color:var(--label)}
+.kc .tk-c{display:none}
