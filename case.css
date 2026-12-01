@@ -2188,6 +2188,6 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 .kc .st{padding-top:clamp(160px, 25vw, 400px)}
 .kc .st-h{padding-top:0}
 .kc .bk2{margin-top:clamp(80px, 8vw, 140px)}
-/* 장표 하나를 옮긴 정보 블록끼리는 300 (2026-12-01 사용자 지정) — 절 머리 바로 아래 첫 블록만 위 값.
-   1440 위에서 300, 좁아지면 160 까지 줄어든다. */
-.kc .bk2 ~ .bk2{margin-top:clamp(160px, 21vw, 300px)}
+/* 장표 하나를 옮긴 정보 블록끼리는 260 (2026-12-01 사용자 지정, 300 → 260) — 절 머리 바로 아래 첫 블록만 위 값.
+   1440 위에서 260, 좁아지면 140 까지 줄어든다. */
+.kc .bk2 ~ .bk2{margin-top:clamp(140px, 18vw, 260px)}
