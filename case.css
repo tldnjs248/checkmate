@@ -2372,3 +2372,5 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 .kc .hb-t,.kc .hb-t i{height:var(--ch-t);border-radius:var(--ch-r)}
 .kc .hb-t i{font:var(--f-s);min-width:96px;padding-right:20px}
 .kc .hb-r{align-items:center}
+/* 세로로 서 있는 막대는 아래 두 모서리를 각지게 — 바닥에 붙어 서 있어야 막대그래프로 읽힌다 (2026-12-02 사용자 지정) */
+.kc .bars .bar i,.kc .bars.ax .bar i,.kc .dq-bt::before,.kc .dq-bt i{border-radius:var(--ch-r) var(--ch-r) 0 0}
