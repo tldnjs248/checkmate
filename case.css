@@ -2301,3 +2301,41 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
   .kc .pic-f{gap:3px}
   .kc .pic-p{width:19px;height:32px}
 }
+
+/* ── §53 그래프 한 규칙 (2026-12-02 사용자 지정) ─────────────────────────────────
+   "그라디언트는 강조에만, #4A4A4A → #111 로 약하게. 이 그래프 디자인을 모든 그래프에 통일."
+   기준은 MOULD 문제 정의의 알약 막대(§52)와 도넛 · 세로 막대(§43).
+   · 강조 값 = 그라디언트(#4A4A4A → #111). 막대가 자라는 방향으로 진해진다(가로 왼→오, 세로 아래→위).
+   · 비교 값 = 회색 단색 --kbar. 100% 바탕 = --line.
+   · 막대 끝은 둥글게 — 두께 38 아래는 알약(99), 그보다 두꺼운 막대는 19.
+   · 그라디언트를 넣지 않는 것: 성과 막대 res-b(6px 라 안 보임) · 사람 그림 · 선 그래프 · 레이더.
+   · LET'S SYNC 은 브랜드 마젠타를 같은 방식(옅은 → 진한)으로. */
+.kc{--kgrad-x:linear-gradient(90deg,#4A4A4A,#111);--kgrad-y:linear-gradient(0deg,#4A4A4A,#111);--kgrad-pk:linear-gradient(90deg,#FF4DC0,#FD00A0)}
+/* 알약 막대 pb */
+.kc .pb.on{background:var(--kgrad-x)}
+/* 가로 막대 gbs — 알약 */
+.kc .gb-b::before,.kc .gb-b > i{height:22px;border-radius:99px}
+.kc .gb.on .gb-b > i{background:var(--kgrad-x)}
+/* 세로 막대 dq — 19 라운드, 바탕도 같이 */
+.kc .dq-bt::before,.kc .dq-bt i{border-radius:19px}
+.kc .dq-b.on .dq-bt i{background:var(--kgrad-y)}
+@media (max-width:620px){ .kc .dq-bt::before,.kc .dq-bt i{border-radius:14px} }
+/* 세로 막대 bars (코레일톡 이용객 등) — 개수라 100% 바탕은 없다. 끝만 둥글게 */
+.kc .bars .bar i,.kc .bars.ax .bar i{border-radius:19px 19px 6px 6px}
+.kc .bars .bar:last-child i,.kc .bars .bar.on i{background:var(--kgrad-y)}
+/* 도넛 — 강조 호만 그라디언트, 바탕 --line, 끝 둥글게 */
+.kc .donut .tr,.kc .dq-dn .tr{stroke:var(--line)}
+.kc .donut .vl,.kc .dq-dn .vl{stroke:url(#kgrad);stroke-linecap:round}
+/* 점수 비교 hb — 바탕 --line, 개선 후만 그라디언트 */
+.kc .hb-t{background:var(--line);border-radius:99px}
+.kc .hb-t i{background:var(--kbar)}
+.kc .hb-r.aft i{background:var(--kgrad-x)}
+/* 비교 막대 cb */
+.kc .cb-r::before{border-radius:99px}
+.kc .cb-r.on::before{background:var(--kgrad-x)}
+/* LET'S SYNC 순위 막대 rk — 알약, 1위만 마젠타 그라디언트 */
+.kc .rk-b{border-radius:99px;padding-right:14px}
+.kc .rk-l li.on .rk-b{background:var(--kgrad-pk)}
+/* CHECKMATE 작은 막대 */
+.kc .ck-sp i,.kc .ck-ld-s i{border-radius:99px}
+.kc .ck-ld li.on .ck-ld-s i{background:var(--kgrad-x)}

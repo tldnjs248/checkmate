@@ -36,7 +36,7 @@ function commit(el){var cs=getComputedStyle(el),t=cs.transform,o=cs.opacity,c=cs
    창을 열면 뒤 페이지를 누를 수 없게 본문을 inert 로 잠그는데, 겹창이 그 안에 있으면 창의
    닫기 · 넘김 단추까지 같이 잠겨 눌리지 않았다. 본문 밖 새 층으로 옮기고, .kc 스타일이 그대로
    먹도록 층에도 kc 를 붙인다(층 자체는 크기가 없어 화면에 보이지 않는다). */
-(function(){var L=document.createElement('div');L.className='kc kc-layer';['#lb','#sdv','#vlb'].forEach(function(s){var e=document.querySelector(s);if(e)L.appendChild(e)});if(L.children.length)document.body.appendChild(L)})();
+(function(){var L=document.createElement('div');L.className='kc kc-layer';['#lb','#sdv','#vlb'].forEach(function(s){var e=document.querySelector(s);if(e)L.appendChild(e)});/* 도표 강조 그라디언트 — SVG 선(도넛)은 CSS 그라디언트를 못 받아서 문서에 한 번 정의해 두고 url(#kgrad) 로 부른다 (2026-12-02) */L.insertAdjacentHTML('beforeend','<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="kgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111"/><stop offset="1" stop-color="#4A4A4A"/></linearGradient></defs></svg>');document.body.appendChild(L)})();
 var SIB=['.site-header','#detail-main','.footer'];window.__lock=function(on){lockPage(on)};window.__trap=function(r){trap(r)};
 function lockPage(on){var de=document.documentElement;if(on){var sw=innerWidth-de.clientWidth;de.style.overflow='hidden';if(sw>0)document.body.style.paddingRight=sw+'px'}else{de.style.overflow='';document.body.style.paddingRight=''}
   SIB.forEach(function(s){var e=$(s);if(e)e.inert=on})}
