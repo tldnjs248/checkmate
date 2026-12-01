@@ -2195,3 +2195,8 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 /* 겹창 층 — 잠그는 본문 밖에 둔 크게 보기 · 장표 뷰어 · 영상 창 (2026-12-01, case.js 참고).
    스스로는 크기 · 바탕이 없다. 안의 창은 모두 position:fixed 라 화면 기준으로 뜬다. */
 .kc.kc-layer{position:static;width:0;height:0;margin:0;padding:0;background:none;overflow:visible}
+
+/* 블록 안 묶음 제목(sub) — 크기는 보조 타이틀(21) 그대로, 위 여백만 넓혀 새 묶음으로 읽히게 (2026-12-01 사용자 지정).
+   「설계 산출물 여덟 장」처럼 앞 카드 묶음에 붙어 그 카드의 일부처럼 보였다. 56 → 1440 위 120.
+   제목과 그 아래 내용 사이(.sub + *)는 그대로 24 — 제목이 아래 내용에 붙어 읽힌다. */
+.kc .sub{margin-top:clamp(72px, 8.4vw, 120px)}
