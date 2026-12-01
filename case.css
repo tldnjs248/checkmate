@@ -2431,3 +2431,16 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
   .kc .gb-ax{grid-column:1}
   .kc .gb-grid{display:none}
 }
+
+/* ── §58 MOULD 경험소비 카드 셋 줄이기 (2026-12-02 사용자 지정) ─────────────────────
+   "카드가 너무 길어졌고, 바닥을 맞춰도 다 너무 아래로 빠져 있다."
+   도넛 252 가 줄 높이를 정해 막대 · 사람 그림 위가 80 비었다 → 나란한 좁은 카드에서는 도넛 200.
+   그래프 칸은 높이 200 고정 · 위아래 32, 그래프는 칸 바닥에. 출처 칸은 두 줄 높이 고정을 풀고 카드 바닥에 붙인다. */
+.kc .fig .dn2{width:min(200px,100%)}
+.kc .fig .cr-v{flex:none;height:204px;min-height:0;margin:32px 0}   /* 사람 그림이 1920 에서 202 — 그보다 조금 크게 */
+.kc .fig .cr-i > .src{min-height:0;margin-top:auto}
+@media (max-width:760px){ .kc .fig .cr-v{height:auto;margin:var(--s-5) 0} }
+/* 도넛 200 에서 말풍선이 가운데 「64%」를 덮지 않게 — 폭을 글자 기준으로, 위치는 도넛 바깥쪽으로 */
+.kc .fig .dn-c{width:124px}
+.kc .fig .dn-c.hi{top:-2%;left:60%}
+.kc .fig .dn-c.lo{bottom:-2%;right:60%}

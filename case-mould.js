@@ -108,7 +108,7 @@ window.CASE_PAGE = [
   "    <div class=\"cr cr-3 fig\">",
   "      <figure class=\"cr-i rv\">",
   "        <figcaption class=\"cr-t\">계속해서 선택받는 경험소비</figcaption>",
-  "        <p class=\"cr-d\">물가 부담과 신중한 소비가 지속되는 상황에서도 소비자들은 의미있고, 기억에 남으며, 회복감을 주는 <b>경험을 우선</b>하고 있습니다</p>",
+  "        <p class=\"cr-d\">물가 부담과 신중한 소비 속에서도, 소비자는 의미 있고 기억에 남는 <b>경험을 우선</b>하고 있습니다</p>",
   "        <div class=\"cr-v\">",
   "          <div class=\"dn2\">",
   "            <div class=\"donut\" style=\"--len:257.3\">",
