@@ -331,8 +331,16 @@ if(V&&SD.length){var pg=$('.sdv-pg',V),im=$('img',pg),rail=$('.sdv-rail',V),cnt=
   var EQG=null;
   function equalize(){
     if(!EQG)EQG=eqGroups();
-    EQG.forEach(function(x){x.els.forEach(function(e){e.style.minHeight=""})});
+    EQG.forEach(function(x){x.els.forEach(function(e){e.style.minHeight="";e.style.maxWidth="";e.style.textWrap=""})});
     if(innerWidth<=900)return;
+    /* 줄바꿈도 맞춘다 (2026-12-01 사용자 지정) — 같은 묶음에서 다른 칸이 두 줄 이상인데 혼자 한 줄인 긴 글은
+       폭을 줄여 두 줄로 고르게 나눈다. 짧은 글(칸 폭의 70% 미만이거나 12자 미만)은 나누면 어색해 그대로 둔다. */
+    function ln(e){var r=document.createRange();r.selectNodeContents(e);var t={};[].forEach.call(r.getClientRects(),function(c){if(c.width>1)t[Math.round(c.top/4)]=1});return Object.keys(t).length}
+    function tw(e){var r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width}
+    EQG.forEach(function(x){
+      var L=x.els.map(ln);if(Math.max.apply(0,L)<2)return;
+      x.els.forEach(function(e,i){if(L[i]!==1)return;var w=tw(e),box=e.clientWidth;if(!box||w<box*.7||e.textContent.trim().length<12)return;
+        e.style.textWrap="balance";e.style.maxWidth=Math.ceil(w*.62)+"px"})});
     EQG.forEach(function(x){
       /* 나타나기 효과로 아직 작게 그려진 칸이 있어, 화면 그림(getBoundingClientRect)이 아니라 칸의 실제 높이로 잰다 */
       var h=0;x.els.forEach(function(e){h=Math.max(h,e.offsetHeight)});
