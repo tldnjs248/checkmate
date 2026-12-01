@@ -2309,7 +2309,7 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
    · 비교 값 = 회색 단색 --kbar. 100% 바탕 = --line.
    · 막대 끝은 둥글게 — 두께 38 아래는 알약(99), 그보다 두꺼운 막대는 19.
    · 그라디언트를 넣지 않는 것: 성과 막대 res-b(6px 라 안 보임) · 사람 그림 · 선 그래프 · 레이더.
-   · LET'S SYNC 은 브랜드 마젠타를 같은 방식(옅은 → 진한)으로. */
+   · LET'S SYNC 은 그래프 디자인이 따로 뚜렷해서 이 규칙을 걸지 않는다(12-02 사용자 지정). */
 .kc{--kgrad-x:linear-gradient(90deg,#4A4A4A,#111);--kgrad-y:linear-gradient(0deg,#4A4A4A,#111);--kgrad-pk:linear-gradient(90deg,#FF4DC0,#FD00A0)}
 /* 알약 막대 pb */
 .kc .pb.on{background:var(--kgrad-x)}
@@ -2319,7 +2319,6 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 /* 세로 막대 dq — 19 라운드, 바탕도 같이 */
 .kc .dq-bt::before,.kc .dq-bt i{border-radius:19px}
 .kc .dq-b.on .dq-bt i{background:var(--kgrad-y)}
-@media (max-width:620px){ .kc .dq-bt::before,.kc .dq-bt i{border-radius:14px} }
 /* 세로 막대 bars (코레일톡 이용객 등) — 개수라 100% 바탕은 없다. 끝만 둥글게 */
 .kc .bars .bar i,.kc .bars.ax .bar i{border-radius:19px 19px 6px 6px}
 .kc .bars .bar:last-child i,.kc .bars .bar.on i{background:var(--kgrad-y)}
@@ -2333,9 +2332,43 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 /* 비교 막대 cb */
 .kc .cb-r::before{border-radius:99px}
 .kc .cb-r.on::before{background:var(--kgrad-x)}
-/* LET'S SYNC 순위 막대 rk — 알약, 1위만 마젠타 그라디언트 */
-.kc .rk-b{border-radius:99px;padding-right:14px}
-.kc .rk-l li.on .rk-b{background:var(--kgrad-pk)}
 /* CHECKMATE 작은 막대 */
 .kc .ck-sp i,.kc .ck-ld-s i{border-radius:99px}
 .kc .ck-ld li.on .ck-ld-s i{background:var(--kgrad-x)}
+
+/* ── §54 그래프 모양 한 규칙 — MOULD 「집은 머무는 공간에서…」 카드 셋을 잰 값 (2026-12-02 사용자 지정) ──────
+   "색만이 아니라 원형 그래프의 굵기 · 크기, 막대그래프의 굵기 · 스타일을 분석해서 다른 그래프에 적용. 렛츠씽크는 빼고."
+   잰 값
+     도넛   지름 252 · 선 두께 = 지름의 11.9% (viewBox 160 에서 19) · 끝 둥글게 · 가운데 수치 헤드 단 32/700
+     막대   두께 48 · 라운드 19 · 막대 사이 14 · 이름 본문 단 17/400 · 수치 보조 단 21/600
+     색     강조 = 그라디언트(§53) · 비교 = 회색 · 100% 바탕 = --line
+   CHECKMATE 다섯 단계 · 성과 막대(res-b) · LET'S SYNC 순위 막대는 그래프가 아니라 표 안 표시라 그대로 둔다. */
+.kc{--ch-t:48px;--ch-r:19px;--ch-g:14px;--dn-d:252px}
+
+/* 도넛 — 모두 지름 252(칸이 좁으면 칸 폭), 선 두께 같은 비율 */
+.kc .donut circle{stroke-width:19}
+.kc .dq-dn circle{stroke-width:14.25}               /* viewBox 120 → 160 기준 19 와 같은 비율 */
+.kc .donut,.kc .dq-dn{width:min(var(--dn-d),100%);height:auto;aspect-ratio:1}
+.kc .donut b{font:var(--f-h)}
+.kc .dn-row{height:auto;gap:var(--s-6)}
+.kc .dn-row .donut{width:min(var(--dn-d),55%)}   /* 옆 범례 자리를 남긴다 */
+.kc .dn4 .donut{width:min(var(--dn-d),100%);height:auto}
+@media (max-width:900px){ .kc .dn4 .donut{width:min(180px,100%)} }
+
+/* 가로 막대 gbs — 두께 48 · 라운드 19 · 사이 14 · 수치 보조 단 */
+.kc .gbs{gap:var(--ch-g)}
+.kc .gb-b::before,.kc .gb-b > i{height:var(--ch-t);border-radius:var(--ch-r)}
+.kc .gb-b > i{min-width:6px}   /* 값이 작아도 길이는 실제 비율대로 — 최소 폭으로 부풀리지 않는다 */
+.kc .gb-b > span{font:var(--f-s);color:var(--label)}
+.kc .gb.dim .gb-b > span{color:var(--label-3)}
+
+/* 세로 막대 dq · bars — 막대 폭 48 · 라운드 19, 수치는 보조 단 */
+.kc .dq-bt::before,.kc .dq-bt i{width:min(100%,var(--ch-t));border-radius:var(--ch-r)}
+.kc .bars .bar i,.kc .bars.ax .bar i{max-width:var(--ch-t);border-radius:var(--ch-r)}
+.kc .bars .bar b,.kc .bars.ax .bar b{font:var(--f-s);color:var(--label-2)}
+.kc .bars .bar:last-child b,.kc .bars .bar.on b{color:var(--label)}
+
+/* 점수 비교 hb — 알약 막대와 같은 두께 · 라운드 · 수치 */
+.kc .hb-t,.kc .hb-t i{height:var(--ch-t);border-radius:var(--ch-r)}
+.kc .hb-t i{font:var(--f-s);min-width:96px;padding-right:20px}
+.kc .hb-r{align-items:center}
