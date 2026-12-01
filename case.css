@@ -2294,7 +2294,7 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 /* 사람 그림 pic — 카드가 좁을 때(1440 등) 그림을 한 단 작게, 수치는 한 줄 (§52 같이, 2026-12-02)
    1440 에서 「64 / %」 로 수치가 쪼개지고 이름표가 낱말 하나씩 접히던 것 */
 .kc .pic{container-type:inline-size}
-.kc .pic-r{grid-template-columns:auto minmax(7.5em,1fr)}
+.kc .pic-r{grid-template-columns:auto minmax(72px,1fr)}   /* 수치 한 줄(32px 「64%」)만 지키고 이름표는 접힌다 — 1920 에서 이름표가 안쪽 여백을 15 넘던 것(12-02) */
 .kc .pic-l b{white-space:nowrap}
 @container (max-width:285px){
   .kc .pic-r{gap:var(--s-4)}
@@ -2393,3 +2393,22 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 .kc .dq-bn{min-height:calc(var(--dqn) * 19.5px + 2px)}
 .kc .dq-dn{margin:auto 0 calc(var(--dqn) * 19.5px + 2px + var(--s-3))}
 @media (max-width:1100px){ .kc .dq-dn{margin:auto 0} }
+
+/* ── §56 카드 안쪽 여백 지키기 (2026-12-02 사용자 지정) ───────────────────────────────
+   "박스 패딩값 맞춰주기." 롯데시네마 리뷰 막대의 수치 「120건 · 43.5%」가 고정 폭(--vw)보다 길어 안쪽 여백을 25 넘었다.
+   가로 막대 묶음을 한 표처럼 — 이름 · 막대 · 수치 세 열을 묶음 전체가 함께 쓰고(subgrid), 수치 열은 가장 긴 수치만큼.
+   그래서 수치가 길어지면 막대가 줄어들 뿐 카드 여백은 늘 40 이다. */
+.kc .gbs{grid-template-columns:minmax(0,180px) minmax(0,1fr) max-content;column-gap:12px}
+.kc .tile .gbs{grid-template-columns:minmax(0,60px) minmax(0,1fr) max-content}
+.kc .gb,.kc .tile .gb{grid-column:1/-1;grid-template-columns:subgrid;column-gap:12px}
+.kc .gb-b{grid-column:2/4;grid-template-columns:subgrid}
+.kc .gb-b::before,.kc .gb-b > i{grid-column:1}
+.kc .gb-b > span{grid-column:2;white-space:nowrap}
+@media (max-width:760px){
+  .kc .gbs,.kc .tile .gbs{grid-template-columns:minmax(0,1fr) max-content}
+  .kc .gb,.kc .tile .gb{row-gap:4px}
+  .kc .gb > b{grid-column:1/-1}
+  .kc .gb-b{grid-column:1/-1}
+}
+/* 도넛 그림 — 글줄 아래 틈이 붙어 정사각이 아니게 커지던 것(코레일톡 사용성 도넛, 회전하면 옆으로 4 넘침) */
+.kc .donut svg{display:block}
