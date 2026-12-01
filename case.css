@@ -2200,3 +2200,33 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
    「설계 산출물 여덟 장」처럼 앞 카드 묶음에 붙어 그 카드의 일부처럼 보였다. 56 → 1440 위 120.
    제목과 그 아래 내용 사이(.sub + *)는 그대로 24 — 제목이 아래 내용에 붙어 읽힌다. */
 .kc .sub{margin-top:clamp(72px, 8.4vw, 120px)}
+
+/* ── §47 막대그래프는 100% 바탕 위에 (2026-12-01 사용자 지정) ──────────────────
+   "100% 비교군이 있어야 기능을 함. 기준을 시각적으로 보여주기."
+   막대 뒤에 100% 까지 회색 바탕을 깔고, 막대 길이는 가장 큰 값이 아니라 실제 % 다.
+   (결과 막대 res-b · 점수 비교 hb-t 는 이미 바탕이 있다) */
+/* 가로 막대 gbs — [바탕 + 막대][값] 두 칸 */
+.kc .gb-b{display:grid;grid-template-columns:minmax(0,1fr) var(--vw);align-items:center;column-gap:12px}
+.kc .gb-b::before{content:"";grid-column:1;grid-row:1;height:26px;border-radius:var(--r-inner);background:var(--line)}
+.kc .gb-b > i{grid-column:1;grid-row:1;width:calc(var(--w) * 1%)}
+.kc .gb-b > span{grid-column:2;grid-row:1;margin-left:0}
+/* 세로 막대 dq — 막대 칸 전체가 100%, 값은 막대 위에 */
+.kc .dq-bt{position:relative;height:280px}
+.kc .dq-bt::before{content:"";position:absolute;left:50%;bottom:0;width:min(100%,76px);height:100%;translate:-50% 0;border-radius:12px 12px 4px 4px;background:var(--line)}
+.kc .dq-bt i{position:relative;padding-top:0;overflow:visible}
+.kc .dq-bt span{position:absolute;left:50%;bottom:100%;translate:-50% 0;padding-bottom:6px;white-space:nowrap}
+.kc .dq-b.on .dq-bt span{color:var(--label)}
+.kc .dq-vb{position:relative}
+.kc .dq-vb::after{content:"100%";position:absolute;right:0;top:-22px;font:var(--f-l);color:var(--label-3)}
+@media (max-width:620px){ .kc .dq-bt{height:220px} }
+
+/* ── §48 카드 안 사진은 카드 위 · 양옆 끝까지 (2026-12-01 사용자 지정) ──────────
+   "사진 프레임 꽉 채워서 — 양쪽 · 위 여백 남기지 말라." 사진을 카드 맨 위로 올리고
+   카드 안쪽 여백만큼 바깥으로 밀어 테두리에 붙인다. 모서리는 카드의 위 모서리를 따른다. */
+.kc .cr-i:has(> .cr-im){overflow:hidden}
+.kc .cr-i > .cr-im{order:-1;width:calc(100% + 2 * var(--s-6));margin:calc(-1 * var(--s-6)) calc(-1 * var(--s-6)) var(--s-5);border-radius:0}
+.kc .cr-i > .cr-im + *{margin-top:0}
+.kc .fm-c{overflow:hidden}
+.kc .fm-m{width:calc(100% + 2 * var(--s-4));margin:calc(-1 * var(--s-4)) calc(-1 * var(--s-4)) 0;border-radius:0}
+.kc .fm-s{margin:0 calc(-1 * var(--s-4))}
+.kc .fm-s button{border-radius:0}
