@@ -193,6 +193,9 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   margin-top:15px;
   font-size:var(--t-label);line-height:1.7;color:var(--ink-3);word-break:keep-all;
 }
+/* ROOK 은 아래 사진이 왼쪽 21.955% 에서 시작한다 — 날짜를 그 사진 왼쪽 끝 선에 맞춘다 (2026-12-01 사용자 지정).
+   KNIGHT · BISHOP 은 아래 사진이 왼쪽 끝(0)에서 시작해 그대로 맞는다. */
+.bd-src--rook{padding-left:21.955%}
 
 /* 설명 칸 — 말이 선 자리. 기본 위치는 ROOK 값이다 */
 .bd-card{
@@ -324,6 +327,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   .bd-title h1{font-size:88px}
 }
 @media (max-width:900px){
+  .bd-src--rook{padding-left:0}
   .bd-cap{display:none}
   .bd-notes{display:grid;gap:12px;margin:18px 0 0;padding:0;list-style:none}
   .bd-notes li{font-size:var(--t-small);line-height:1.6;color:var(--ink-2);word-break:keep-all}
