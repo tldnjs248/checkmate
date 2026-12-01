@@ -2230,3 +2230,39 @@ html.rv-js .kc .dq-c.rv:not(.in) .dq-bt i{transform:scaleY(.04)}
 .kc .fm-m{width:calc(100% + 2 * var(--s-4));margin:calc(-1 * var(--s-4)) calc(-1 * var(--s-4)) 0;border-radius:0}
 .kc .fm-s{margin:0 calc(-1 * var(--s-4))}
 .kc .fm-s button{border-radius:0}
+
+/* ── §49 이름표 목록 · 비교표 · 결론 문장 (2026-12-01 사용자 지정) ──────────────────────
+   "정보들이 규칙 없이 있는 느낌. 쓸데없는 줄바꿈. 간격이 이랬다 저랬다."
+   이름표 목록(kv) — 이름표 칸은 가장 긴 이름표가 한 줄에 들어가는 폭, 이름표는 라벨 단, 줄 사이 16.
+     카드(.box)에 담으면 줄마다 얇은 선을 긋는다. 좁은 화면(620 아래)에서는 이름표를 값 위로 올린다. */
+.kc .kv{grid-template-columns:max-content minmax(0,1fr);gap:16px var(--s-5);align-items:baseline}
+.kc .kv dt{font:var(--f-l);color:var(--label-3);white-space:nowrap}
+.kc .kv.box{margin-top:var(--s-5);padding:var(--s-2) var(--s-6);row-gap:0;background:var(--kcard);border-radius:calc(var(--r-card) * 1.6)}
+.kc .kv.box dt,.kc .kv.box dd{padding:16px 0;box-shadow:inset 0 -1px 0 var(--line)}
+.kc .kv.box dt:nth-last-of-type(1),.kc .kv.box dd:last-of-type{box-shadow:none}
+@media (max-width:620px){
+  .kc .kv{grid-template-columns:minmax(0,1fr);row-gap:2px}
+  .kc .kv dd{margin-bottom:var(--s-3)}
+  .kc .kv.box{padding:var(--s-3) var(--s-4)}
+  .kc .kv.box dt{padding:var(--s-3) 0 0;box-shadow:none}
+  .kc .kv.box dd{padding:2px 0 var(--s-3);margin:0}
+}
+/* 슬로건 — 블록 제목 아래 한 줄. 보조 타이틀 단 */
+.kc .slo{font:var(--f-s);margin-top:var(--s-3);color:var(--label-2)}
+
+/* 비교표 cmp — 기존 표(tw · tb)에 그림 머리를 얹은 것. 값은 줄바꿈을 허용하되 칸이 넓어 대부분 한 줄이다 */
+.kc .tb.cmp{table-layout:fixed;min-width:820px}
+.kc .tb.cmp th:first-child{width:132px}
+.kc .tb.cmp th,.kc .tb.cmp td{white-space:normal;vertical-align:top;padding:16px 20px}
+.kc .tb.cmp thead th{padding-top:var(--s-5);vertical-align:bottom}
+.kc .cmp-im{display:block;width:100%;aspect-ratio:680/290;padding:0;border:0;border-radius:var(--r-card);overflow:hidden;background:var(--bg-3);cursor:zoom-in}
+.kc .cmp-im img{display:block;width:100%;height:100%;object-fit:cover}
+.kc .cmp-n{display:block;margin-top:var(--s-3);font:var(--f-s);color:var(--label)}
+.kc .tb.cmp tbody th{font:var(--f-l);color:var(--label-3);padding-top:19px}
+.kc .tb.cmp tr.on th,.kc .tb.cmp tr.on td{color:var(--label);font-weight:600}
+.kc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 도표 · 표 · 카드 묶음 바로 아래 결론 문장은 늘 24 띄운다 */
+.kc :is(.tw,.cr,.tiles,.maps,.dq,.fm,.pz,.sv,.xs,.gbs,.kv) + .bl{margin-top:var(--s-5)}
+/* 카드 안 이름표 목록은 바탕을 따로 두지 않는다 — 여백 없는 회색 상자에 글이 붙어 보였다 (2026-12-01) */
+.kc .tile .kv:not(.box){background:none}

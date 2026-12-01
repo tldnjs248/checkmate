@@ -348,7 +348,7 @@ if(V&&SD.length){var pg=$('.sdv-pg',V),im=$('img',pg),rail=$('.sdv-rail',V),cnt=
       x.els.forEach(function(e){var s=getComputedStyle(e),pad=parseFloat(s.paddingTop)+parseFloat(s.paddingBottom)+parseFloat(s.borderTopWidth)+parseFloat(s.borderBottomWidth);
         e.style.minHeight=(s.boxSizing==="border-box"?h:h-pad)+"px"})})}
   /* 카드끼리 같은 순번의 줄도 맞춘다 — 기술 비교 카드(cr-l)의 장점 · 단점 · 도입 줄 */
-  var EQR=["cr-l"];
+  var EQR=[];   /* 이름표 목록 안 줄은 맞추지 않는다(2026-12-01) — 기술 비교는 표로 바뀌었다 */
   var eqRowsBase=equalize;
   equalize=function(){
     eqRowsBase();
