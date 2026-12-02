@@ -423,3 +423,32 @@ strong,b{font-weight:600;}
   .site-header .brand-mark{ left:var(--gutter)!important; }
   .site-header .gnb{ right:var(--gutter)!important; }
 }
+
+/* ══ 머리띠 메뉴 — 글자 따로 · 본문 격자 셋째 칸에 (2026-12-02 사용자 지정) ══════════════
+   "네비게이션 폰트 속성은 다르게! 다른 폰트나 요소들이랑 부딪히지 않게. 네비게이션이랑 하단 그리드 맞추기"
+   1) 글자 — 메뉴가 라벨 묶음(12 · 600 · 대문자 · 넓은 자간 · 회색)에 함께 있어서
+      '01 / 전체 프로젝트' 같은 라벨 · 칩과 똑같아 보였다. 메뉴만 15 · 500 · 첫 글자만 대문자 · 자간 -1% 로 가른다.
+      지금 쪽은 검정 600.
+   2) 격자 — 1201 위(목록이 3열인 폭)에서 메뉴 묶음이 본문 3열 격자(칸 사이 24)의 셋째 칸을 그대로 차지한다.
+      첫 메뉴는 셋째 칸 왼선, 끝 메뉴는 오른선에 선다. 목록 쪽 셋째 카드 · 메인 오른쪽 CHECK 묶음이 같은 칸이다.
+      %는 머리띠 폭(스크롤 막대를 뺀 폭) 기준이라 본문 칸과 같은 값이 나온다. */
+.site-header .gnb a{font-size:15px;font-weight:500;letter-spacing:-.01em;text-transform:none;color:var(--ink-3);}
+.site-header .gnb a:hover,.site-header .gnb a.is-current{color:var(--ink);}
+.site-header .gnb a.is-current{font-weight:600;}
+@media (min-width:1201px){
+  .site-header{--hl:max(var(--gutter),calc((100% - 1920px) / 2 + 60px));}
+  .site-header .gnb{
+    left:calc(var(--hl) + (100% - 2 * var(--hl) - 48px) * 2 / 3 + 48px);
+    right:var(--hl);
+    justify-content:space-between;gap:0;
+  }
+  .site-header .gnb a{padding:0;}
+}
+/* 메인 첫 화면 — 오른쪽 CHECK 묶음 폭을 격자 한 칸((폭 - 48) / 3)으로, 사이는 격자와 같은 24 */
+@media (min-width:1101px){
+  .hero{grid-template-columns:minmax(0,1fr) calc((100% - 48px) / 3);column-gap:24px;}
+}
+/* 좁은 화면 — system.css 의 430 · 360 단을 새 글자에 맞춰 다시 잡는다(대문자 자간을 걷었으므로 크기를 조금 키울 수 있다) */
+@media (max-width:430px){ .site-header .gnb a{font-size:13px;letter-spacing:-.01em;} }
+@media (max-width:360px){ .site-header .gnb{gap:6px;} .site-header .gnb a{font-size:11.5px;} }
+@media (max-width:340px){ .site-header .gnb{gap:5px;} .site-header .gnb a{font-size:11px;letter-spacing:-.02em;} }
