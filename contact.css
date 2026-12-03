@@ -1,0 +1,31 @@
+/* 문의 폼 (2026-12-03) — contact.js 가 만드는 dialog. 글자 · 색 · 모서리는 tokens.css 값만 쓴다 */
+.cf{width:min(560px,calc(100vw - 2 * var(--gutter,20px)));max-height:calc(100dvh - 40px);margin:auto;padding:0;border:0;
+  border-radius:var(--r-outer);background:var(--paper);color:var(--ink-2);overflow:auto;box-shadow:0 24px 64px rgba(0,0,0,.18);}
+.cf::backdrop{background:rgba(10,10,10,.45);}
+html.cf-open{overflow:hidden;}
+.cf__f,.cf__done{display:grid;gap:var(--s4);padding:var(--s5);}
+.cf__f[hidden],.cf__done[hidden]{display:none;}
+.cf__h{position:relative;padding-right:40px;}
+.cf__k{font-size:var(--t-label);font-weight:600;color:var(--ink-3);}
+.cf h2{margin-top:var(--s2);font-size:var(--t-sub);line-height:1.3;font-weight:600;letter-spacing:-.02em;color:var(--ink);}
+.cf__x{position:absolute;top:-8px;right:-8px;width:40px;height:40px;border:0;background:none;font-size:18px;color:var(--ink-3);cursor:pointer;}
+.cf__x:hover,.cf__x:focus-visible{color:var(--ink);}
+.cf__d{font-size:var(--t-small);line-height:1.6;color:var(--ink-3);margin-top:calc(-1 * var(--s3));}
+.cf__l{display:grid;gap:var(--s2);font-size:var(--t-label);font-weight:600;color:var(--ink-3);}
+.cf__l input,.cf__l textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-outer);background:var(--paper);
+  font:inherit;font-size:var(--t-small);font-weight:400;line-height:1.5;color:var(--ink);letter-spacing:-.01em;}
+.cf__l textarea{resize:vertical;min-height:140px;}
+.cf__l input:focus,.cf__l textarea:focus{outline:none;border-color:var(--ink);}
+.cf__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.cf__s{min-height:1.5em;margin-top:calc(-1 * var(--s3));font-size:var(--t-label);color:var(--ink);}
+.cf__s:empty{display:none;}
+.cf__a{display:flex;gap:var(--s3);flex-wrap:wrap;}
+.cf__b,.cf__m{flex:1 1 180px;height:52px;display:grid;place-items:center;border-radius:var(--r-outer);
+  font-size:var(--t-small);font-weight:600;cursor:pointer;}
+.cf__b{border:0;background:var(--ink);color:var(--invert);}
+.cf__b:disabled{opacity:.55;cursor:progress;}
+.cf__m{border:1px solid var(--line);background:var(--paper);color:var(--ink);}
+.cf__m:hover,.cf__m:focus-visible{border-color:var(--ink);}
+.cf__n{margin-top:calc(-1 * var(--s3));font-size:var(--t-label);color:var(--ink-3);}
+.cf__done .cf__b{flex:none;}
+@media (max-width:520px){ .cf__f,.cf__done{padding:var(--s4);} .cf h2{font-size:var(--t-title);} }

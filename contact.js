@@ -1,0 +1,89 @@
+/* 문의 폼 (2026-12-03 사용자 지정) — "외부 사람이 나에게 메일을 보낼 때 카카오톡으로 알림"
+   쪽 안의 메일 링크(mailto:)를 누르면 메일 앱 대신 이 폼이 뜬다. 보내면 Apps Script(tools/kakao-notify/Code.gs)가
+   내 카카오톡 「나와의 채팅」과 내 메일로 넘긴다. ENDPOINT 가 비어 있으면 아무것도 하지 않는다(메일 링크가 예전처럼 동작). */
+(function () {
+  var ENDPOINT = window.CONTACT_ENDPOINT || '';   // Apps Script 웹 앱 주소(…/exec)
+  if (!ENDPOINT || !window.fetch || typeof HTMLDialogElement !== 'function') return;
+  var MAIL = 'tldnjs248@naver.com', dlg, form, status, opened = 0, last;
+
+  function build() {
+    dlg = document.createElement('dialog');
+    dlg.className = 'cf';
+    dlg.setAttribute('aria-labelledby', 'cf-t');
+    dlg.innerHTML =
+      '<form class="cf__f" novalidate>' +
+        '<div class="cf__h"><p class="cf__k">CONTACT</p><h2 id="cf-t">메일 보내기</h2>' +
+          '<button type="button" class="cf__x" aria-label="닫기">✕</button></div>' +
+        '<p class="cf__d">남겨 주시면 바로 확인하고, 적어 주신 이메일로 답장드리겠습니다.</p>' +
+        '<label class="cf__l">이름<input name="name" required maxlength="40" autocomplete="name"></label>' +
+        '<label class="cf__l">이메일<input name="email" type="email" required maxlength="100" autocomplete="email" inputmode="email"></label>' +
+        '<label class="cf__l">내용<textarea name="message" required minlength="5" maxlength="2000" rows="6"></textarea></label>' +
+        '<label class="cf__hp" aria-hidden="true">회사<input name="company" tabindex="-1" autocomplete="off"></label>' +
+        '<p class="cf__s" role="status" aria-live="polite"></p>' +
+        '<div class="cf__a"><button type="submit" class="cf__b">보내기</button>' +
+          '<a class="cf__m" href="mailto:' + MAIL + '">메일 앱으로 쓰기 ↗</a></div>' +
+        '<p class="cf__n">이름 · 이메일은 답장에만 씁니다.</p>' +
+      '</form>' +
+      '<div class="cf__done" hidden><div><p class="cf__k">CONTACT</p><h2>보냈습니다</h2></div>' +
+        '<p class="cf__d"></p><button type="button" class="cf__b cf__close">닫기</button></div>';
+    document.body.appendChild(dlg);
+    form = dlg.querySelector('form');
+    status = dlg.querySelector('.cf__s');
+    dlg.querySelector('.cf__x').addEventListener('click', close);
+    dlg.querySelector('.cf__close').addEventListener('click', close);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });   // 바깥 어두운 곳
+    dlg.addEventListener('close', function () { document.documentElement.classList.remove('cf-open'); if (last) last.focus(); });
+    form.addEventListener('submit', send);
+  }
+
+  function open(from) {
+    if (!dlg) build();
+    last = from;
+    form.hidden = false; dlg.querySelector('.cf__done').hidden = true;
+    status.textContent = ''; opened = Date.now();
+    document.documentElement.classList.add('cf-open');
+    dlg.showModal();
+    form.elements.name.focus();
+  }
+  function close() { dlg.close(); }
+
+  function say(t) { status.textContent = t; }
+
+  function send(e) {
+    e.preventDefault();
+    var f = form.elements, btn = form.querySelector('.cf__b');
+    var name = f.name.value.trim(), email = f.email.value.trim(), message = f.message.value.trim();
+    if (!name) { say('이름을 적어 주세요.'); f.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('답장받을 이메일을 확인해 주세요.'); f.email.focus(); return; }
+    if (message.length < 5) { say('내용을 다섯 글자 이상 적어 주세요.'); f.message.focus(); return; }
+    btn.disabled = true; btn.textContent = '보내는 중…'; say('');
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // 단순 요청 — Apps Script 가 사전 확인(OPTIONS)을 받지 못한다
+      body: JSON.stringify({ name: name, email: email, message: message, company: f.company.value,
+                             page: document.title, t: Date.now() - opened })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ok) {
+        form.hidden = true;
+        var done = dlg.querySelector('.cf__done');
+        done.querySelector('.cf__d').textContent = '확인 후 ' + email + ' 으로 답장드리겠습니다.';
+        done.hidden = false; done.querySelector('.cf__b').focus();
+        form.reset();
+      } else {
+        say(d && d.error === 'busy' ? '지금은 보낼 수 없습니다. 잠시 뒤에 다시 보내거나 메일 앱으로 써 주세요.'
+          : d && d.error === 'fast' ? '조금 뒤에 다시 눌러 주세요.'
+          : '보내지 못했습니다. 메일 앱으로 써 주세요.');
+      }
+    }).catch(function () {
+      say('보내지 못했습니다. 메일 앱으로 써 주세요.');
+    }).then(function () { btn.disabled = false; btn.textContent = '보내기'; });
+  }
+
+  // 쪽 안의 메일 링크를 폼으로 — 폼 안의 「메일 앱으로 쓰기」는 그대로 메일 앱을 연다
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a || a.closest('.cf') || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    open(a);
+  });
+})();
