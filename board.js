@@ -34,63 +34,7 @@
   var CW = 3620, CH = 2100;               /* 판 크기 — board.css 와 같은 값 */
   var pieces = [].slice.call(canvas.querySelectorAll('.bd-piece'));
 
-  /* ── 1 · 미니 판 ────────────────────────────────────────────────
-     2026-11-25 사용자 지정 — 판을 8×8 에서 5×5 로 줄이고 말을 한가운데 세운다.
-     십자(ROOK) · ㄱ자(KNIGHT) · 대각선(BISHOP) 이 모두 다섯 칸 안에 꼭 들어차서,
-     96px 자리를 그대로 둔 채 칸만 12px → 18.8px 로 커진다.
-     d 는 차는 차례다 — 가까운 칸부터 켜진다. */
-  var N = 5, AT = { c: 2, r: 2 };
-  /* 말 그림은 board.html 맨 위 숨은 묶음(<symbol id="pc-…">)에서 가져다 쓴다.
-     글꼴 기호(♜ ♞ ♝)는 기기마다 굵기 · 밑선이 달라 칸 안에서 제각각 어긋났다.
-     직접 그린 그림이라 세 말이 같은 꼭대기 · 같은 받침에 선다 (2026-11-25 사용자 지정). */
-  function pcIcon(kind) {
-    return '<svg class="bd-pc" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-           '<use href="#pc-' + kind + '"></use></svg>';
-  }
-
-  function movesOf(kind) {
-    var out = {}, i, c, r;
-    function put(c, r, d) {
-      if (c < 0 || c > N - 1 || r < 0 || r > N - 1) return;
-      var k = c + ',' + r;
-      if (out[k] === undefined || out[k] > d) out[k] = d;
-    }
-    if (kind === 'rook') {
-      for (i = 1; i < N; i++) {
-        put(AT.c + i, AT.r, i); put(AT.c - i, AT.r, i);
-        put(AT.c, AT.r + i, i); put(AT.c, AT.r - i, i);
-      }
-    } else if (kind === 'bishop') {
-      for (i = 1; i < N; i++) {
-        put(AT.c + i, AT.r + i, i); put(AT.c - i, AT.r - i, i);
-        put(AT.c + i, AT.r - i, i); put(AT.c - i, AT.r + i, i);
-      }
-    } else {                                   /* knight — 여덟 칸을 시계 방향으로 */
-      var L = [[1, -2], [2, -1], [2, 1], [1, 2], [-1, 2], [-2, 1], [-2, -1], [-1, -2]];
-      for (i = 0; i < L.length; i++) put(AT.c + L[i][0], AT.r + L[i][1], i + 1);
-    }
-    return out;
-  }
-
-  [].slice.call(document.querySelectorAll('.bd-mini')).forEach(function (mini) {
-    var kind = mini.getAttribute('data-piece');
-    var mv = movesOf(kind), r, c, cell, key;
-    for (r = 0; r < N; r++) {
-      for (c = 0; c < N; c++) {
-        cell = document.createElement('i');
-        if ((r + c) % 2) cell.className = 'dk';
-        key = c + ',' + r;
-        if (c === AT.c && r === AT.r) {
-          cell.className = 'pc';
-          cell.innerHTML = pcIcon(kind);
-        } else if (mv[key] !== undefined) {
-          cell.className += (cell.className ? ' ' : '') + 'mv';
-          cell.style.setProperty('--d', mv[key]);
-        }
-        mini.appendChild(cell);
-      }
-    }
-  });
+  /* ── 1 · 미니 판 — 말 이동 범위 그림은 2026-12-03 사용자 지정으로 걷었다 ── */
 
   /* 좁은 화면에서는 판을 세로로 펴기 때문에 아래 기능이 모두 뜻을 잃는다 */
   function isCanvas() {

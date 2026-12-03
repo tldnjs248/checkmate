@@ -133,40 +133,15 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   letter-spacing:-.01em;color:var(--ink-2);
 }
 .bd-name__k i::before{content:"·";margin-right:12px;color:var(--ink-3)}
-/* 말 그림은 이름 앞에서 뺐다 (2026-11-25 사용자 지정).
-   말이 어떻게 움직이는지는 왼쪽 작은 판이 이미 보여 준다 — 그림은 겹치는 말이었다.
-   남은 것은 이동 범위 그림과 글자 둘뿐이다. */
+/* 말 그림(2026-11-25)과 이동 범위 미니 판(2026-12-03)은 사용자 지정으로 걷었다 — 이름 줄에는 글자만 남는다 */
 .bd-name__m{
   margin-top:9px;
   font-size:var(--t-small);line-height:1.6;color:var(--ink-3);word-break:keep-all;
 }
 
-/* 미니 판 — 그 말이 갈 수 있는 칸을 그대로 보여 준다.
-   2026-11-25 사용자 지정 — 자리(96px)는 그대로 두고 판만 8×8 → 5×5 로 줄였다.
-   말을 한가운데 세우면 십자 · ㄱ자 · 대각선이 모두 다섯 칸 안에 꼭 들어찬다.
-   같은 자리에서 칸 하나가 12px → 18.8px 로 커져 모양이 멀리서도 읽힌다. */
-.bd-mini{
-  flex:none;width:96px;height:96px;
-  display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);
-  border:1px solid var(--line);background:var(--paper);
-}
-.bd-mini i{position:relative;display:block}
-/* ë§ ê·¸ë¦¼ â board.html ë§¨ ì <symbol> ì ê°ì ¸ë¤ ì´ë¤. ê¸ììì ê·¸ëë¡ ë°ë¥¸ë¤ */
+/* 말 그림 — board.html 맨 위 <symbol> 을 가져다 쓴다(아래 ROOK · KNIGHT · BISHOP 단추) */
 .bd-pc{display:block;flex:none;fill:currentColor}
-.bd-mini i.pc .bd-pc{width:88%;height:88%}
-.bd-mini i.dk{background:#F7F7F7}      /* 바둑판 무늬는 이동 범위를 이기면 안 된다 */
-/* 갈 수 있는 칸 — 가만히 두어도 옅게 보이고, 올리면 차례로 짙어진다.
-   전에는 올리기 전까지 아예 안 보여, 쉬고 있을 때는 빈 판 한 장이었다. */
-.bd-mini i.mv::after{
-  content:"";position:absolute;inset:0;background:var(--ink);
-  opacity:.17;transition:opacity .45s ease;transition-delay:calc(var(--d,0) * 55ms);
-}
-/* 말이 선 칸 */
-.bd-mini i.pc{
-  background:var(--ink);
-  display:grid;place-items:center;
-  color:var(--invert);
-}
+
 
 /* ── 사진 묶음 ───────────────────────────────────────────────────── */
 .bd-comp{position:relative;width:100%}
@@ -199,7 +174,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 
 /* 설명 칸 — 말이 선 자리. 기본 위치는 ROOK 값이다 */
 .bd-card{
-  position:absolute;
+  position:absolute;container-type:inline-size;
   left:21.955%;top:30.765%;width:38.997%;height:34.617%;
   display:flex;flex-direction:column;
   /* 칸 크기가 장표의 3분의 1이라 글 단도 같이 내렸다 — 본문 15 → 14 */
@@ -211,11 +186,14 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 .bd-card--kn{left:52.734%;top:0;width:47.266%;height:30.182%}
 .bd-card--bs{left:33.333%;top:32.824%;width:33.333%;height:33.453%}
 .bd-card__k{
-  display:flex;align-items:center;gap:9px;
-  font-size:var(--t-body);font-weight:700;letter-spacing:-.02em;color:var(--ink);
+  display:flex;align-items:flex-start;gap:.3em;
+  /* 2026-12-03 사용자 지정 — 칸 안 낱말을 3배 넘게(17 → 56px). 두 낱말은 두 줄로 쌓는다(가운뎃점 없이).
+     좁은 화면에서는 칸 폭의 26%까지만 커진다 — 「유연함」 세 글자가 칸 안에 든다 */
+  font-size:min(calc(var(--t-body) * 3.3), 26cqw);font-weight:700;line-height:1.15;letter-spacing:-.03em;color:var(--ink);
+  word-break:keep-all;margin-bottom:.3em;   /* 칸이 작아도 아래 설명과 붙지 않게 */
 }
 .bd-card__k::before{
-  content:"";flex:none;width:6px;height:6px;border-radius:99px;background:var(--ink);
+  content:"";flex:none;margin-top:.5em;width:.16em;height:.16em;border-radius:99px;background:var(--ink);
 }
 .bd-card__t{
   margin-top:auto;
@@ -249,9 +227,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 /* 좁은 화면에서는 칸이 작아 설명이 들어가지 않는다 — 묶음 아래 목록으로 편다(board.js 가 만든다) */
 .bd-notes{display:none}
 
-.bd-piece:hover .bd-mini i.mv::after,
-.bd-piece:focus-within .bd-mini i.mv::after,
-.bd-piece.is-on .bd-mini i.mv::after{opacity:.34}
 
 .bd-piece:hover .bd-card,
 .bd-piece:focus-within .bd-card,
@@ -356,15 +331,12 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   .bd-piece{position:static!important;left:auto!important;top:auto!important;
     width:100%!important;min-width:0!important}
   .bd-head{gap:18px}
-  .bd-mini{width:96px;height:96px}
 }
 /* 손바닥만 한 화면에서는 설명 칸이 너무 작아져 글이 넘친다 — 글 단을 한 번 더 내린다.
    (칸을 화면 끝까지 넓히는 방법은 쓰지 않았다. .bd-view 가 세로로 펴지면서
     overflow:visible 이 되는 탓에 '넓힘 → 문서가 넓어짐 → 다시 넓힘' 으로 되먹임이 돈다.) */
 @media (max-width:760px){
   .bd-card{padding:10px}
-  .bd-card__k{font-size:13px;gap:7px}
-  .bd-card__k::before{width:5px;height:5px}
   .bd-card__t{font-size:12px;line-height:1.45}
   .bd-card__s{font-size:10px;line-height:1.4;margin-top:5px}
 }
@@ -380,7 +352,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 }
 @media (max-width:480px){
   .bd-card{padding:8px}
-  .bd-card__k{font-size:12px;gap:6px}
   .bd-card__t{font-size:11px;line-height:1.4}
   .bd-card__s{font-size:9.5px;margin-top:4px}
 }
@@ -395,5 +366,4 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 /* ── 움직임을 줄여 달라고 한 사람에게는 잘라 내기 대신 옅어짐으로 ──── */
 @media (prefers-reduced-motion:reduce){
   .bd-cap{transition:none}
-  .bd-mini i.mv::after{transition-delay:0s}
 }
