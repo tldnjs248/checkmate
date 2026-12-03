@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="주시원 UX/UI · 서비스 기획자 포트폴리오">
   <title>CHECKMATE — SIWON JOO</title>
-  <link rel="stylesheet" href="styles.css?v=154">
-  <link rel="stylesheet" href="system.css?v=154">
-  <link rel="stylesheet" href="main.css?v=154">
-  <link rel="stylesheet" href="tokens.css?v=154">
-  <link rel="stylesheet" href="motion.css?v=154">
-  <link rel="stylesheet" href="contact.css?v=154">
+  <link rel="stylesheet" href="styles.css?v=155">
+  <link rel="stylesheet" href="system.css?v=155">
+  <link rel="stylesheet" href="main.css?v=155">
+  <link rel="stylesheet" href="tokens.css?v=155">
+  <link rel="stylesheet" href="motion.css?v=155">
+  <link rel="stylesheet" href="contact.css?v=155">
   <!-- 자바스크립트가 살아 있을 때만 나타나는 효과를 켠다 (죽으면 글이 그냥 보인다) -->
   <script>(function(d){d.documentElement.classList.add('js-motion');setTimeout(function(){if(!window.__motion)d.documentElement.classList.remove('js-motion');},3000);})(document);</script>
 </head>
@@ -149,6 +149,17 @@
         <div class="skill-cards" id="skill-list"></div>
       </div>
     </section>
+    <!-- CONTACT — 어바웃 쪽 연락 덩어리와 같은 모양(2026-12-03 사용자 지정). 메일 보내기는 contact.js 의 문의 폼 -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="section-head">
+        <div class="section-head__title">
+          <h2 id="contact-title">CONTACT</h2>
+        </div>
+      </div>
+      <div class="contact__body">
+        <div class="contact-copy"><p>LET'S WORK<br>TOGETHER.</p><div><a href="mailto:tldnjs248@gmail.com">메일 보내기 ↗</a><button type="button" id="copy-email" data-email="tldnjs248@gmail.com">이메일 복사</button></div><p class="copy-status" id="copy-status" aria-live="polite" hidden></p></div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer" id="resume">
@@ -182,10 +193,10 @@
     </div>
   </footer>
 
-  <script src="app.js?v=154"></script>
-  <script src="skills.js?v=154"></script>
-  <script src="system.js?v=154"></script>
-  <script src="contact.js?v=154" defer></script>
-  <script src="motion.js?v=154"></script>
+  <script src="app.js?v=155"></script>
+  <script src="skills.js?v=155"></script>
+  <script src="system.js?v=155"></script>
+  <script src="contact.js?v=155" defer></script>
+  <script src="motion.js?v=155"></script>
 </body>
 </html>

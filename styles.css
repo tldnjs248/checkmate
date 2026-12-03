@@ -871,3 +871,15 @@ strong, b { font-weight: var(--fw-strong); }
   .section-head{height:auto}
   .about__facts{margin-top:24px}
 }
+
+/* ══ CONTACT (2026-12-03 사용자 지정) — 메인 맨 아래, 어바웃 쪽 연락 덩어리와 같은 모양 ══
+   제목 줄은 다른 메인 절과 같은 section-head, 본문은 어바웃 .contact-copy 그대로(글자 · 버튼 150×46 · 간격 10/44) */
+.contact__body { padding: 0 60px 115px; }
+.contact-copy > div { gap: 10px; margin-top: 44px; }
+.contact-copy a, .contact-copy button { width: 150px; height: 46px; display: inline-grid; place-items: center; cursor: pointer; }
+@media (max-width: 1100px) { .contact__body { padding: 0 40px 80px; } }
+@media (max-width: 760px) {
+  .contact__body { padding: 0 20px 48px; }
+  .contact-copy > div { flex-direction: column; }
+  .contact-copy a, .contact-copy button { width: 100%; }
+}

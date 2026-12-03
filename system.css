@@ -98,6 +98,7 @@ a:focus-visible,button:focus-visible,select:focus-visible{
 .projects .section-head__title::before{content:"01";}
 .intro .section-name::before{content:"02";}
 .about .section-head__title::before{content:"03";}
+.contact .section-head__title::before{content:"04";}
 
 /* 한글 설명이 진짜 제목이 된다 — 상세 페이지의 `OPENING / 프로젝트 개요` 와 같은 틀 */
 .section-head__title p,.intro .section-name span{

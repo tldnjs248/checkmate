@@ -2,6 +2,22 @@
    쪽 안의 메일 링크(mailto:)를 누르면 메일 앱 대신 이 폼이 뜬다. 보내면 Apps Script(tools/kakao-notify/Code.gs)가
    내 카카오톡 「나와의 채팅」과 내 메일로 넘긴다. ENDPOINT 가 비어 있으면 아무것도 하지 않는다(메일 링크가 예전처럼 동작). */
 (function () {
+  // 「이메일 복사」 버튼 (메인 · 어바웃 공통) — 폼이 꺼져 있어도 동작
+  var cb = document.getElementById('copy-email'), cs = document.getElementById('copy-status');
+  if (cb) cb.addEventListener('click', function () {
+    if (cs) cs.hidden = true;
+    var ok = function () { cb.textContent = '복사했습니다'; };
+    var fail = function () { cb.textContent = '복사 실패'; if (cs) { cs.textContent = '복사하지 못했습니다. 이메일 주소: ' + cb.dataset.email; cs.hidden = false; } };
+    var old = function () {   // 클립보드 권한이 없을 때 — 숨은 글상자를 골라 복사
+      var t = document.createElement('textarea'); t.value = cb.dataset.email; t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select();
+      var done = false; try { done = document.execCommand('copy'); } catch (e) {} t.remove(); cb.focus();
+      (done ? ok : fail)();
+    };
+    (navigator.clipboard ? navigator.clipboard.writeText(cb.dataset.email) : Promise.reject()).then(ok, old);
+    setTimeout(function () { cb.textContent = '이메일 복사'; }, 1600);
+  });
+
   var ENDPOINT = window.CONTACT_ENDPOINT || 'https://script.google.com/macros/s/AKfycbxibC7xiyRtVj_ahQyJJ4R53KLpp8OJ4araP-PEdcCxb4_cq9AZr47hNZZWu0WAud7M/exec';   // Apps Script 웹 앱(tools/kakao-notify)
   if (!ENDPOINT || !window.fetch || typeof HTMLDialogElement !== 'function') return;
   var MAIL = 'tldnjs248@gmail.com', dlg, form, status, opened = 0, last;
