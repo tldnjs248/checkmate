@@ -4,7 +4,7 @@
 (function () {
   var ENDPOINT = window.CONTACT_ENDPOINT || '';   // Apps Script 웹 앱 주소(…/exec)
   if (!ENDPOINT || !window.fetch || typeof HTMLDialogElement !== 'function') return;
-  var MAIL = 'tldnjs248@naver.com', dlg, form, status, opened = 0, last;
+  var MAIL = 'tldnjs248@gmail.com', dlg, form, status, opened = 0, last;
 
   function build() {
     dlg = document.createElement('dialog');
