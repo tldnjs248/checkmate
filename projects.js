@@ -84,7 +84,7 @@ const COVER = new Set(['lotte-cinema', 'korail-talk', 'mould', 'dmd-graduation']
 /* 목록 카드 칸은 4:3 이라 16:9 사진을 넣으면 좌우가 25% 잘린다(= 그만큼 확대돼 보인다).
    아래 프로젝트는 4:3 로 따로 만든 사진이 있어 잘리지 않고 제 크기로 들어간다.
    없는 프로젝트는 메인과 같은 -wide.jpg 를 그대로 쓴다. (2026-11-18 사용자 지정) */
-const CARD = new Set(['korail-talk']);
+const CARD = new Set(['korail-talk', 'dmd-graduation']);
 const cover = (id) => `images/${id}${CARD.has(id) ? '-card' : '-wide'}.jpg`;
 
 const state = { type: 'all', output: 'all' };
