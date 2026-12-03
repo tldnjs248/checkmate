@@ -2,7 +2,7 @@
    쪽 안의 메일 링크(mailto:)를 누르면 메일 앱 대신 이 폼이 뜬다. 보내면 Apps Script(tools/kakao-notify/Code.gs)가
    내 카카오톡 「나와의 채팅」과 내 메일로 넘긴다. ENDPOINT 가 비어 있으면 아무것도 하지 않는다(메일 링크가 예전처럼 동작). */
 (function () {
-  var ENDPOINT = window.CONTACT_ENDPOINT || '';   // Apps Script 웹 앱 주소(…/exec)
+  var ENDPOINT = window.CONTACT_ENDPOINT || 'https://script.google.com/macros/s/AKfycbxibC7xiyRtVj_ahQyJJ4R53KLpp8OJ4araP-PEdcCxb4_cq9AZr47hNZZWu0WAud7M/exec';   // Apps Script 웹 앱(tools/kakao-notify)
   if (!ENDPOINT || !window.fetch || typeof HTMLDialogElement !== 'function') return;
   var MAIL = 'tldnjs248@gmail.com', dlg, form, status, opened = 0, last;
 
