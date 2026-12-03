@@ -4,33 +4,49 @@
  * 사이트(GitHub Pages)는 정적이라 카카오 토큰을 품을 수 없다. 이 스크립트가 토큰을 맡고,
  * 사이트 문의 폼이 보낸 내용을 받아 내 카카오톡(나와의 채팅)과 내 메일로 넘긴다.
  *
- * 비밀 값은 코드에 쓰지 않는다 — 전부 [프로젝트 설정 → 스크립트 속성]에 둔다.
+ * 비밀 값은 이 파일에 쓰지 않는다 — [스크립트 속성] 또는 저장소에 올리지 않는 Config.gs(var CONFIG={…})에 둔다.
  *   KAKAO_REST_KEY      카카오 앱 REST API 키
  *   KAKAO_SECRET        (선택) 카카오 앱 Client Secret 을 켰다면 그 값
  *   REDIRECT_URI        이 웹 앱 주소(…/exec) — 카카오 로그인 Redirect URI 에도 같은 값
- *   NOTIFY_EMAIL        사본을 받을 메일 주소
- *   SETUP_STATE         연결할 때 한 번 쓰는 아무 문자열(남이 자기 카톡을 대신 연결하지 못하게 막는다)
+ *   NOTIFY_EMAIL        (선택) 사본을 받을 메일 — 없으면 이 스크립트를 가진 구글 계정
+ *   SETUP_STATE         (자동) 연결할 때 한 번 쓰는 문자열 — 남이 자기 카톡을 대신 연결하지 못하게 막는다
  *   KAKAO_REFRESH       (자동) 연결이 끝나면 스크립트가 채운다
  *
- * 처음 한 번: connectUrl 실행 → 로그에 나온 주소를 열어 카카오 로그인 · 동의 → 「연결 완료」와 시험 톡.
- * 그다음 installTrigger 한 번 실행 — 매일 토큰을 갱신해 두 달 만료를 막는다.
+ * 처음 한 번: 웹 앱 주소 뒤에 ?connect=1 을 붙여 열고 「카카오로 연결하기」 → 로그인 · 동의 → 「연결 완료」와 시험 톡.
+ * (편집기에서 connectUrl 을 실행해 로그의 주소를 열어도 같다)
+ * 연결이 끝나면 매일 토큰 갱신 트리거(installTrigger)가 저절로 걸린다 — 두 달 만료를 막는다.
  */
 
 var SITE = 'https://tldnjs248.github.io/checkmate/';
 var P = PropertiesService.getScriptProperties();
+
+/* 설정 — 스크립트 속성이 먼저, 없으면 Config.gs(저장소에 올리지 않는 파일)의 값, 메일은 이 구글 계정 */
+function cfg_(k) {
+  var v = P.getProperty(k); if (v) return v;
+  var C = (typeof CONFIG === "object" && CONFIG) || {};
+  if (C[k]) return C[k];
+  if (k === "NOTIFY_EMAIL") return Session.getEffectiveUser().getEmail();
+  return "";
+}
 
 /* ── 웹 앱 입구 ─────────────────────────────────────────────── */
 
 // 카카오 로그인이 돌려보내는 곳 (?code=…&state=…)
 function doGet(e) {
   var q = (e && e.parameter) || {};
+  if (q.connect) {
+    if (P.getProperty("KAKAO_REFRESH")) return html_("이미 연결되어 있습니다. 다시 연결하려면 스크립트 속성 KAKAO_REFRESH 를 지운 뒤 들어오세요.");
+    var u = connectUrl();
+    return html_("<a href=\"" + u + "\" target=\"_top\" style=\"display:inline-block;padding:14px 22px;background:#FEE500;color:#191919;border-radius:6px;text-decoration:none;font-weight:600\">카카오로 연결하기</a>");
+  }
   if (!q.code) return html_('포트폴리오 알림 서버가 동작 중입니다.');
   var want = P.getProperty('SETUP_STATE');
   if (!want || q.state !== want) return html_('연결 주소가 맞지 않습니다. 편집기에서 connectUrl 을 다시 실행해 나온 주소로 들어오세요.');
-  var r = token_({ grant_type: 'authorization_code', code: q.code, redirect_uri: P.getProperty('REDIRECT_URI') });
+  var r = token_({ grant_type: 'authorization_code', code: q.code, redirect_uri: cfg_('REDIRECT_URI') });
   if (!r.refresh_token) return html_('연결하지 못했습니다: ' + JSON.stringify(r));
   saveTokens_(r);
   P.deleteProperty('SETUP_STATE');            // 한 번 쓰고 버린다
+  try { installTrigger(); } catch (err) { console.error('트리거', err); }
   var ok = memo_('포트폴리오 알림이 연결되었습니다.\n이제 사이트에서 문의가 오면 여기로 알려 드립니다.');
   return html_(ok ? '연결 완료 — 카카오톡 「나와의 채팅」을 확인하세요.' : '토큰은 저장했지만 시험 톡을 보내지 못했습니다. 실행 기록을 확인하세요.');
 }
@@ -58,7 +74,7 @@ function doPost(e) {
     var full = '이름: ' + name + '\n이메일: ' + email + (page ? '\n보낸 쪽: ' + page : '') + '\n\n' + msg;
     var mailOk = true;
     try {
-      MailApp.sendEmail({ to: P.getProperty('NOTIFY_EMAIL'), replyTo: email, name: '포트폴리오 문의',
+      MailApp.sendEmail({ to: cfg_('NOTIFY_EMAIL'), replyTo: email, name: '포트폴리오 문의',
                           subject: '[포트폴리오] ' + name + '님 문의', body: full + '\n\n— ' + SITE });
     } catch (err) { mailOk = false; console.error('메일 실패', err); }
     var head = '[포트폴리오 문의]\n' + name + ' · ' + email + '\n\n';
@@ -74,8 +90,8 @@ function doPost(e) {
 /* ── 카카오 ───────────────────────────────────────────────── */
 
 function token_(params) {
-  params.client_id = P.getProperty('KAKAO_REST_KEY');
-  var sec = P.getProperty('KAKAO_SECRET'); if (sec) params.client_secret = sec;
+  params.client_id = cfg_('KAKAO_REST_KEY');
+  var sec = cfg_('KAKAO_SECRET'); if (sec) params.client_secret = sec;
   var res = UrlFetchApp.fetch('https://kauth.kakao.com/oauth/token', { method: 'post', payload: params, muteHttpExceptions: true });
   return JSON.parse(res.getContentText() || '{}');
 }
@@ -118,8 +134,8 @@ function memo_(text) {
 function connectUrl() {
   if (!P.getProperty('SETUP_STATE')) P.setProperty('SETUP_STATE', Utilities.getUuid());
   var u = 'https://kauth.kakao.com/oauth/authorize?response_type=code&scope=talk_message'
-        + '&client_id=' + encodeURIComponent(P.getProperty('KAKAO_REST_KEY'))
-        + '&redirect_uri=' + encodeURIComponent(P.getProperty('REDIRECT_URI'))
+        + '&client_id=' + encodeURIComponent(cfg_('KAKAO_REST_KEY'))
+        + '&redirect_uri=' + encodeURIComponent(cfg_('REDIRECT_URI'))
         + '&state=' + encodeURIComponent(P.getProperty('SETUP_STATE'));
   console.log(u);
   return u;
