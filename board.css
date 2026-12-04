@@ -186,14 +186,14 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 .bd-card--kn{left:52.734%;top:0;width:47.266%;height:30.182%}
 .bd-card--bs{left:33.333%;top:32.824%;width:33.333%;height:33.453%}
 .bd-card__k{
-  display:flex;align-items:flex-start;gap:.3em;
-  /* 2026-12-03 사용자 지정 — 칸 안 낱말을 3배 넘게(17 → 56px). 두 낱말은 두 줄로 쌓는다(가운뎃점 없이).
-     좁은 화면에서는 칸 폭의 26%까지만 커진다 — 「유연함」 세 글자가 칸 안에 든다 */
-  font-size:min(calc(var(--t-body) * 3.3), 26cqw);font-weight:700;line-height:1.15;letter-spacing:-.03em;color:var(--ink);
+  display:flex;align-items:center;gap:.3em;
+  /* 2026-12-03 사용자 지정 — 칸 안 낱말을 키웠다(17 → 56px) → 2026-12-04 "너무 커졌다, 절반 정도" → 28px.
+     한 줄로 들어간다. 좁은 화면에서는 칸 폭의 13%까지만 커진다 */
+  font-size:min(calc(var(--t-body) * 1.65), 13cqw);font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--ink);
   word-break:keep-all;margin-bottom:.3em;   /* 칸이 작아도 아래 설명과 붙지 않게 */
 }
 .bd-card__k::before{
-  content:"";flex:none;margin-top:.5em;width:.16em;height:.16em;border-radius:99px;background:var(--ink);
+  content:"";flex:none;width:.2em;height:.2em;border-radius:99px;background:var(--ink);
 }
 .bd-card__t{
   margin-top:auto;
