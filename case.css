@@ -2585,3 +2585,9 @@ html.rv-js .kc .rv.in .pd3-g{transition:opacity 420ms var(--ease-out) calc(var(-
   .kc .bg3 .gb > b{white-space:nowrap}
 }
 @media (max-width:860px){ .kc .pd3{row-gap:var(--s-6)} }
+
+/* §61 (2026-12-05 사용자 지정)
+   1 누운 막대가 다섯 개 이상이면 두께를 반으로 — 카드가 세로로 너무 길어지지 않게
+   2 출처는 가장 작은 글씨(라벨)보다 한 단계 작게 — 사이트 모든 .src 공통. 앞 규칙들이 font 를 통째로 다시 써서 :not(#_) 로 이긴다 */
+.kc .gbs:has(> .gb ~ .gb ~ .gb ~ .gb ~ .gb){--ch-t:24px;--ch-r:10px;gap:10px}
+.kc .src:not(#_){font-size:calc(var(--t-label) - 1px)}
