@@ -2591,3 +2591,6 @@ html.rv-js .kc .rv.in .pd3-g{transition:opacity 420ms var(--ease-out) calc(var(-
    2 출처는 가장 작은 글씨(라벨)보다 한 단계 작게 — 사이트 모든 .src 공통. 앞 규칙들이 font 를 통째로 다시 써서 :not(#_) 로 이긴다 */
 .kc .gbs:has(> .gb ~ .gb ~ .gb ~ .gb ~ .gb){--ch-t:24px;--ch-r:10px;gap:10px}
 .kc .src:not(#_){font-size:calc(var(--t-label) - 1px)}
+/* §62 (2026-12-05 사용자 지정) 롯데 선정 배경 꺾은선을 낮춰 세 카드 높이를 줄인다 */
+.kc .lnc.tall{height:200px}
+@media (max-width:760px){ .kc .lnc.tall{height:200px} }
