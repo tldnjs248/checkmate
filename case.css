@@ -2663,3 +2663,22 @@ html.rv-js .kc .rv.in .pd3-g{transition:opacity 420ms var(--ease-out) calc(var(-
   .kc .cr-3.fig .cr-d{margin-top:var(--s3)}
   .kc .cr-3.fig .cr-v{place-items:center;align-self:stretch;margin:var(--s-6) 0 var(--s-5)}
 }
+
+/* §68 해결 전환(.pv) — 색 띠 없이 여백 · 가운데 · 한 문장으로 장을 바꾼다 (2026-12-07 사용자 지정)
+   ① 앞 블록과 절 간격(300)만큼 띄우고, 화면 높이 약 70%를 비워 한 번 멈추게
+   ② 라벨 + 헤드 두 줄 — 앞 줄 회색 · 뒷줄 검정 (맨 위 「문제」 문장과 같은 규칙)
+   ③ 아래로 가는 세로선 하나 → 첫 해결 사진
+   ④ 뒷줄은 들어올 때 회색에서 검정으로 차오른다 (움직임 줄이기면 처음부터 검정) */
+.kc .bk2 ~ .bk2.pv-b{margin-top:clamp(180px,20vw,300px)}
+.kc .pv{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.kc .pv-k{font:var(--f-l);color:var(--label-3)}
+.kc .pv-t{font:var(--f-h);margin-top:var(--s-3);color:var(--label);text-wrap:balance}
+.kc .pv-t span{color:var(--label-3)}
+.kc .pv-t em{font-style:normal;color:var(--label)}
+.kc .pv-l{display:block;width:1px;height:64px;margin-top:var(--s-6);background:var(--label-3)}
+.rv-js .kc .pv-t em{color:var(--label-3);transition:color 1200ms var(--ease-out) 500ms}
+.rv-js .kc .pv-t.in em{color:var(--label)}
+.rv-js .kc .pv-l:not(.in){scale:1 0;transform-origin:top}
+.rv-js .kc .pv-l.in{scale:1 1;transform-origin:top;transition:scale 900ms var(--ease-out) 900ms,opacity var(--d3) var(--ease-out)}
+.kc .pv + .sv{margin-top:var(--s-6)}
+@media (max-width:760px){ .kc .pv{min-height:56vh} }
