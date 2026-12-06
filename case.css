@@ -2620,3 +2620,10 @@ html.rv-js .kc .rv.in .pd3-g{transition:opacity 420ms var(--ease-out) calc(var(-
 .kc .tb.dlog th:nth-child(1){width:56px}
 .kc .tb.dlog th:nth-child(2){width:22%}
 .kc .tb.dlog th:nth-child(5){width:84px}
+
+/* §65 LET'S SYNC 평면도 핀 — 종류마다 색을 나눈다 (2026-12-07 사용자 지정)
+   분홍 = 동선(A · B · C) · 검정 = 강의실에 설치한 것(1 · 2 · 7, 아래 카드 번호와 같은 색) · 진회색 = 해당 없음.
+   평면도 바탕이 어두워 검정 · 진회색 핀은 흰 테두리로 떼어 낸다 */
+.kc .plan-p.k{background:#111;box-shadow:0 0 0 1.5px #fff}
+.kc .plan-p.g{background:#5C5C5C;color:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.kc .plan-p.k.on{box-shadow:0 0 0 1.5px #fff,0 0 0 10px rgba(255,255,255,.22)}
