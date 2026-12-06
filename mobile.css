@@ -1,0 +1,60 @@
+/* 휴대폰 다듬기 (2026-12-06 사용자 지정 — "모바일에 최적화, 영역 구성 다듬기, 모바일에서는 My Board 메뉴 삭제")
+   다섯 쪽 모두 맨 뒤에 싣는다. 760px 이하에서만 동작하고 넓은 화면은 건드리지 않는다. */
+@media (max-width:760px){
+
+  /* 1 「라벨 │ 값」 두 칸 표 — 라벨 칸 160 이 화면의 절반을 먹어 값이 네다섯 줄로 꺾였다.
+       메인 소개 · 소개 기본 정보 · 목록 필터 · 상세 정보표가 모두 이 값 하나를 쓴다 */
+  :root{--col:84px;--indent:14px}
+  /* 메인 소개 표는 라벨이 영어(EDUCATION · AWARDS)라 84 칸에 안 들어간다 — 라벨을 값 위로 */
+  .about__facts > div{grid-template-columns:minmax(0,1fr);row-gap:6px;padding:16px 0}
+  .about__facts > div > dt{border-right:0;padding-right:0;font-size:13px;font-weight:600;color:var(--ink-3)}
+
+
+  /* 2 My Board 는 휴대폰 메뉴에서 뺀다 — 넓은 판을 마우스로 둘러보는 쪽이라 */
+  .gnb a[href="board.html"],.footer__col a[href="board.html"]{display:none}
+
+  /* 3 메인 첫 화면 — 서류 단추 둘을 한 줄에 */
+  .hero__actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hero__actions > a{min-width:0;width:auto;padding-left:8px;padding-right:8px;font-size:14px;white-space:nowrap}
+
+  /* 4 HOW I PLAY — 세 칸 높이 맞춤을 풀고(빈 틈이 컸다) 근거 목록을 촘촘하게 */
+  .play{grid-auto-rows:auto;grid-template-rows:none}
+  .play__step{align-content:start}
+  .play__proof li a{padding:12px 4px;column-gap:12px}
+  .play__proof li b{font-size:15px}
+  .play__proof li span{font-size:14px;line-height:1.55;color:var(--ink-2)}
+
+  /* 5 메인 프로젝트 — CHECK · MOVE 긴 글은 접어 두고 단추로 편다(app.js) */
+  .work__entry:not(.is-open) .work__blocks > div.is-fold{display:none}
+  .work__more{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:4px;padding:14px 16px;
+    border:1px solid var(--line);border-radius:8px;background:var(--paper);font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+  .work__more i{flex:none;width:8px;height:8px;margin:0 4px 4px 0;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);transition:transform .2s ease}
+  .work__entry.is-open .work__more i{margin:4px 4px 0 0;transform:rotate(-135deg)}
+  .work__blocks > div{padding:16px 0}
+
+  /* 문의 단추 둘도 한 줄에 */
+  .contact-copy > div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .contact-copy > div > *{width:auto;min-width:0;justify-content:center;text-align:center}
+
+  /* 6 역량 카드 — 칸 높이를 가장 긴 카드에 맞추던 것을 푼다(빈 바닥이 컸다) */
+  .skill-cards{grid-auto-rows:auto;align-items:start}
+  .skill-card{height:auto;min-height:0}
+
+  /* 소개 쪽 — 사진을 칸 폭에 맞추고 서류 단추 둘을 한 줄에 */
+  .profile__side .profile__photo{width:100%;max-width:none}
+  .profile__side .profile-docs{grid-template-columns:1fr 1fr;gap:8px}
+  .profile__side .profile-docs a{width:auto;min-width:0;padding-left:8px;padding-right:8px;font-size:14px;white-space:nowrap}
+
+  /* 상세 — 카드 사이 · 안여백 · 블록 사이를 휴대폰 크기로.
+     case.css 가 이 파일보다 늦게 실리므로(project-detail.js) html 을 붙여 무게를 올린다 */
+  html .kc .af,html .kc .tiles,html .kc .cr,html .kc .res{gap:12px}
+  html .kc .res > div{padding:24px}
+  html .kc .bk2 + .bk2{margin-top:96px}
+
+  /* 7 바닥글 — 두 칸으로 줄이고 화면 크기 안내 줄은 뺀다 */
+  .footer__top{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
+  .footer__brand{grid-column:1/-1}
+  .footer__col:last-child{grid-column:1/-1}
+  .footer__base p:nth-child(2){display:none}
+}
+@media (min-width:761px){ .work__more{display:none} }
