@@ -20,9 +20,8 @@
   /* 4 HOW I PLAY — 세 칸 높이 맞춤을 풀고(빈 틈이 컸다) 근거 목록을 촘촘하게 */
   .play{grid-auto-rows:auto;grid-template-rows:none}
   .play__step{align-content:start}
-  .play__proof li a{padding:12px 4px;column-gap:12px}
-  .play__proof li b{font-size:15px}
-  .play__proof li span{font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .play__proof li{padding:12px 4px;column-gap:12px}
+  .play__proof li > .play__proj{font-size:15px}
 
   /* 5 메인 프로젝트 — CHECK · MOVE 긴 글은 접어 두고 단추로 편다(app.js) */
   .work__entry:not(.is-open) .work__blocks > div.is-fold{display:none}

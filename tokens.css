@@ -453,18 +453,27 @@ strong,b{font-weight:600;}
 @media (max-width:360px){ .site-header .gnb{gap:6px;} .site-header .gnb a{font-size:11.5px;} }
 @media (max-width:340px){ .site-header .gnb{gap:5px;} .site-header .gnb a{font-size:11px;letter-spacing:-.02em;} }
 
-/* ── 읽히게 (2026-12-07) ─────────────────────────────────────────
-   HOW I PLAY 방법 목록: 「·」로 이은 글 덩어리 → 칩. 앞 4개만, 나머지는 +N (app.js)
-   ABOUT 소개: 한 줄 100자 → 문장마다 끊어 세 줄, 글 폭 제한 */
-.play__proof a{align-items:center}
-.play__proof .play__chips{display:flex;flex-wrap:wrap;gap:6px;line-height:1}
-.play__chips em{
+/* ── HOW I PLAY 칩 (2026-12-07) ─────────────────────────────────
+   줄 = 프로젝트 이름(상세 맨 위로) · 칩(그 방법이 정리된 상세 섹션으로) · 화살표.
+   칩은 상세 페이지 섹션 머리(.st-m)에 적힌 이름 그대로 — 상세에 없는 것은 넣지 않는다.
+   칩마다 링크라 줄 전체를 a 로 감쌀 수 없다. 그래서 li 를 격자로 둔다 */
+.play__proof li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;column-gap:var(--s4);align-items:center;padding:var(--s3) var(--s4)}
+.play__proof li a,.play__proof li a:hover{text-decoration:none}
+.play__proof li > .play__proj{font-weight:var(--fw-strong);color:var(--ink)}
+.play__proof li > .play__proj,.play__proof li > .play__go{display:block;padding:0}
+.play__proof li > .play__go{color:var(--ink-3)}
+.play__proof li > .play__chips{display:flex;flex-wrap:wrap;gap:6px;line-height:1}
+.play__chips > a,.play__chips > em{
   display:inline-flex;align-items:center;height:30px;padding:0 12px;
   font-style:normal;font-size:var(--t-small);color:var(--ink-2);white-space:nowrap;
   background:#fff;border:1px solid var(--line);border-radius:var(--r-inner);
+  transition:border-color .15s,color .15s;
 }
-.play__chips em.is-more{background:none;border-color:transparent;padding:0 6px;color:var(--ink-3)}
-.play__proof a:hover .play__chips em,.play__proof a:focus-visible .play__chips em{color:var(--ink)}
+.play__chips > a:hover,.play__chips > a:focus-visible{border-color:var(--ink);color:var(--ink)}
+.play__proof li > .play__proj:hover,.play__proof li > .play__go:hover{color:var(--ink)}
 @media (max-width:760px){
-  .play__chips em{height:28px;padding:0 10px;font-size:13px}
+  .play__proof li{grid-template-columns:minmax(0,1fr) auto;row-gap:var(--s2);padding:var(--s3)}
+  .play__proof li > .play__chips{grid-column:1 / -1;grid-row:2}
+  .play__proof li > .play__go{grid-column:2;grid-row:1}
+  .play__chips > a,.play__chips > em{height:28px;padding:0 10px;font-size:13px}
 }

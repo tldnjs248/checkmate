@@ -330,33 +330,3 @@ if (!motionOff) {
   });
 }
 
-/* HOW I PLAY — 「·」로 이은 방법 목록을 칩으로 나눈다.
-   앞 4개(핵심)만 보이고 나머지는 「+N」으로 접는다. 괄호 안의 「·」는 나누지 않는다. */
-document.querySelectorAll(".play__proof a > span").forEach((span) => {
-  const items = [];
-  let buf = "", depth = 0;
-  for (const part of span.textContent.split(" · ")) {
-    buf = buf ? `${buf} · ${part}` : part;
-    depth += (part.match(/\(/g) || []).length - (part.match(/\)/g) || []).length;
-    if (depth <= 0) { items.push(buf); buf = ""; depth = 0; }
-  }
-  if (buf) items.push(buf);
-  const MAX = 4;
-  const shown = items.slice(0, MAX);
-  const rest = items.slice(MAX);
-  span.className = "play__chips";
-  span.textContent = "";
-  shown.forEach((t) => {
-    const em = document.createElement("em");
-    em.textContent = t;
-    span.append(em);
-  });
-  if (rest.length) {
-    const more = document.createElement("em");
-    more.className = "is-more";
-    more.textContent = `+${rest.length}`;
-    more.title = rest.join(" · ");
-    more.setAttribute("aria-label", `외 ${rest.length}개: ${rest.join(", ")}`);
-    span.append(more);
-  }
-});

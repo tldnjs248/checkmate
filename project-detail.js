@@ -276,6 +276,9 @@ if(project.report){
     /* 목차는 본문 파일이 들고 온다. 없으면 절에서 직접 읽어 만든다 */
     paintTOC(window.CASE_TOC||[...headEl.querySelectorAll('.st')].map(s=>[s.id,(s.querySelector('.st-n')||{}).textContent||s.id]));
     spy('.kc .st');
+    /* 메인 HOW I PLAY 칩에서 #s2 같은 섹션 주소로 들어오면, 본문을 그린 뒤 그 섹션 제목으로 옮긴다.
+       위에서 사진이 늦게 들어오면 자리가 밀리므로 한 번 더 맞춘다 */
+    if(location.hash){const go=()=>{const s=document.getElementById(location.hash.slice(1));if(!s)return;const t=s.querySelector('.st-h,.st-n')||s;scrollTo(0,t.getBoundingClientRect().top+scrollY-120);};requestAnimationFrame(go);setTimeout(go,700);}
     addJS('case.js'+q);
   });
 }else{
