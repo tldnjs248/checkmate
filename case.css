@@ -2627,3 +2627,24 @@ html.rv-js .kc .rv.in .pd3-g{transition:opacity 420ms var(--ease-out) calc(var(-
 .kc .plan-p.k{background:#111;box-shadow:0 0 0 1.5px #fff}
 .kc .plan-p.g{background:#5C5C5C;color:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .kc .plan-p.k.on{box-shadow:0 0 0 1.5px #fff,0 0 0 10px rgba(255,255,255,.22)}
+
+/* §66 LET'S SYNC 전시 주제 — 피그마 3.2 Title(590:14725) 장표처럼 (2026-12-07 사용자 지정)
+   옅은 회색 점 · 선 위, 왼쪽 아래에 큰 분홍 LET'S SYNC! · 오른쪽에 SYNC 정의(생성적 연결만 분홍).
+   기획 과제: 본문 바로 아래 붙던 세 칸에 다른 블록과 같은 틈을 준다 */
+.kc .net{background:#F9F9F9;aspect-ratio:16/8}
+.kc .net .ln{stroke:#D6D6D6;stroke-width:.7;opacity:.7}
+.kc .net .dt{fill:#BDBDBD}
+.kc .net::after{height:46%;background:linear-gradient(to top,#F9F9F9 30%,rgba(249,249,249,.8) 62%,transparent)}
+.kc .net-c{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);column-gap:clamp(32px,6%,96px);align-items:end}
+.kc .net-t{font:700 clamp(34px,4.2vw,60px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.03em;color:var(--pink)}
+.kc .net-l .net-s{margin-top:var(--s-3)}
+.kc .net-d{font:var(--f-b);margin-top:0;max-width:560px;color:var(--label);text-wrap:pretty}
+.kc .net-d em{font-style:normal;font-weight:600;color:var(--pink)}
+.kc .net-s{font:var(--f-l);color:var(--label-3)}
+.kc .net-r .net-s{margin-top:var(--s-2)}
+.kc .bl + .maps{margin-top:var(--s-6)}
+@media (max-width:760px){
+  .kc .net{aspect-ratio:auto;min-height:420px}
+  .kc .net-c{grid-template-columns:minmax(0,1fr);row-gap:var(--s-4);left:var(--s-4);right:var(--s-4);bottom:var(--s-4)}
+  .kc .net::after{height:70%}
+}
