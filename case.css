@@ -2648,3 +2648,11 @@ html.rv-js .kc .rv.in .pd3-g{transition:opacity 420ms var(--ease-out) calc(var(-
   .kc .net-c{grid-template-columns:minmax(0,1fr);row-gap:var(--s-4);left:var(--s-4);right:var(--s-4);bottom:var(--s-4)}
   .kc .net::after{height:70%}
 }
+
+/* §67 숫자 그림 세 장(.cr-3.fig) — 넓은 화면에서 한 판으로 잇는다 (2026-12-07 사용자 지정)
+   따로 떨어진 세 상자가 애매해 보였다. 틈을 없애고 바탕 하나 위에 얇은 세로선으로만 가른다 */
+@media (min-width:1101px){
+  .kc .cr-3.fig{gap:0;background:var(--kcard);border-radius:var(--r-outer)}
+  .kc .cr-3.fig .cr-i{background:none;border-radius:0}
+  .kc .cr-3.fig .cr-i + .cr-i{box-shadow:inset 1px 0 0 var(--sep)}
+}
