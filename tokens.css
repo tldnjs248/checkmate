@@ -393,23 +393,23 @@ strong,b{font-weight:600;}
      그 값은 네 쪽이 이미 똑같다. 건드리지 않으려고 721px 위에서만 돈다. */
 /* 가장 좁을 때 20 — 20 은 좁은 화면 머리띠가 쓰던 값이다. 28 로 두면
    머리띠(20)와 본문(28)이 휴대폰에서 어긋난다. 넓을 때(60)는 그대로다 */
-:root{ --gutter:clamp(20px,3.125vw,60px); }
+:root{ --gutter:max(clamp(20px,3.125vw,60px),calc((100vw - 1640px) / 2)); }
 
 /* 쪽 끝에 닿는 칸 — 왼쪽 · 오른쪽만 바꾸고 위아래 여백은 그대로 둔다.
    앞의 다섯은 메인, 다음 셋은 목록, 그다음 둘은 소개, 마지막 둘은 공통 바닥글이다.
    (상세 · 보드의 칸은 이미 --gutter 를 쓰고 있어 값이 바뀌지 않는다) */
 .hero,.intro,.section-head,.work,.about__body,
 .page-intro,.project-tools,.project-grid-section,
-.about-hero,.numbered-section,
+.about-hero,.numbered-section,.contact__body,
 .footer__top,.footer__base{
   padding-left:var(--gutter);
   padding-right:var(--gutter);
 }
 
 @media (min-width:721px){
-  .site-header .brand-mark{ left:max(var(--gutter),calc((100vw - 1920px) / 2 + 60px)); }
+  .site-header .brand-mark{ left:var(--gutter); }
   .site-header .gnb{
-    right:max(var(--gutter),calc((100vw - 1920px) / 2 + 60px));
+    right:var(--gutter);
     /* 단을 두지 않고 폭에 따라 이어서 줄인다 — 1920 에서 38, 1100 에서 29 */
     gap:clamp(20px,2.6vw,38px);
   }
@@ -436,7 +436,7 @@ strong,b{font-weight:600;}
 .site-header .gnb a:hover,.site-header .gnb a.is-current{color:var(--ink);}
 .site-header .gnb a.is-current{font-weight:600;}
 @media (min-width:1201px){
-  .site-header{--hl:max(var(--gutter),calc((100% - 1920px) / 2 + 60px));}
+  .site-header{--hl:var(--gutter);}
   .site-header .gnb{
     left:calc(var(--hl) + (100% - 2 * var(--hl) - 48px) * 2 / 3 + 48px);
     right:var(--hl);
@@ -476,4 +476,18 @@ strong,b{font-weight:600;}
   .play__proof li > .play__chips{grid-column:1 / -1;grid-row:2}
   .play__proof li > .play__go{grid-column:2;grid-row:1}
   .play__chips > a,.play__chips > em{height:28px;padding:0 10px;font-size:13px}
+}
+
+/* ── 내용 폭 1640 + 카드 다듬기 (2026-12-07 사용자 지정) ─────────────
+   1) --gutter 에 "내용 폭 1640" 을 더했다 — 1720 보다 넓은 화면에서만 여백이 늘고
+      (1920 에서 좌우 140) 그 아래 폭은 전과 같다. 머리띠도 같은 값을 쓴다.
+   2) 메인 역량 카드 — 이름 칸 150 → 120, 경력 날짜는 줄을 바꾸지 않게,
+      카드는 내용 높이만큼 (빈 아래를 없앤다) */
+.about__body .skill-cards{grid-auto-rows:auto;align-items:stretch}
+.about__body .skill-card{min-height:0}
+.about__body .skill-card li{grid-template-columns:120px minmax(0,1fr)}
+.about__body .skill-card li b{white-space:nowrap}
+.about__body .skill-card:last-child li{grid-template-columns:150px minmax(0,1fr)}
+@media (max-width:760px){
+  .about__body .skill-card li,.about__body .skill-card:last-child li{grid-template-columns:minmax(0,1fr)}
 }
