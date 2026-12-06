@@ -27,12 +27,12 @@
     dlg.className = 'cf';
     dlg.setAttribute('aria-labelledby', 'cf-t');
     dlg.innerHTML =
-      '<form class="cf__f" novalidate>' +
+      '<form class="cf__f" novalidate autocomplete="on">' +
         '<div class="cf__h"><p class="cf__k">CONTACT</p><h2 id="cf-t">메일 보내기</h2>' +
           '<button type="button" class="cf__x" aria-label="닫기">✕</button></div>' +
         '<p class="cf__d">남겨 주시면 바로 확인하고, 적어 주신 이메일로 답장드리겠습니다.</p>' +
-        '<label class="cf__l">이름<input name="name" required maxlength="40" autocomplete="name"></label>' +
-        '<label class="cf__l">이메일<input name="email" type="email" required maxlength="100" autocomplete="email" inputmode="email"></label>' +
+        '<label class="cf__l">이름<input id="cf-name" name="name" type="text" required maxlength="40" autocomplete="name"></label>' +
+        '<label class="cf__l">이메일<input id="cf-email" name="email" type="email" required maxlength="100" autocomplete="email" inputmode="email"></label>' +
         '<label class="cf__l">내용<textarea name="message" required minlength="5" maxlength="2000" rows="6"></textarea></label>' +
         '<label class="cf__hp" aria-hidden="true">회사<input name="company" tabindex="-1" autocomplete="off"></label>' +
         '<p class="cf__s" role="status" aria-live="polite"></p>' +
@@ -56,10 +56,20 @@
     if (!dlg) build();
     last = from;
     form.hidden = false; dlg.querySelector('.cf__done').hidden = true;
+    remember();
     status.textContent = ''; opened = Date.now();
     document.documentElement.classList.add('cf-open');
     dlg.showModal();
-    form.elements.name.focus();
+    (form.elements.name.value ? form.elements.message : form.elements.name).focus();
+  }
+
+  /* 자동 완성 — 한 번 보낸 이름 · 이메일을 이 브라우저(localStorage)에만 기억해 두고 다음에 채운다.
+     브라우저 자체 자동 완성(autocomplete="name" · "email")도 그대로 뜬다 */
+  var KEY = 'cf-who';
+  function remember() {
+    var f = form.elements;
+    try { var w = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (w) { if (!f.name.value) f.name.value = w.name || ''; if (!f.email.value) f.email.value = w.email || ''; } } catch (e) {}
   }
   function close() { dlg.close(); }
 
@@ -84,7 +94,8 @@
         var done = dlg.querySelector('.cf__done');
         done.querySelector('.cf__d').textContent = '확인 후 ' + email + ' 으로 답장드리겠습니다.';
         done.hidden = false; done.querySelector('.cf__b').focus();
-        form.reset();
+        try { localStorage.setItem(KEY, JSON.stringify({ name: name, email: email })); } catch (e) {}
+        f.message.value = '';   // 이름 · 이메일은 남겨 둔다 — 폼을 비우지 않아야 브라우저도 자동 완성 기록으로 저장한다
       } else {
         say(d && d.error === 'busy' ? '지금은 보낼 수 없습니다. 잠시 뒤에 다시 보내거나 메일 앱으로 써 주세요.'
           : d && d.error === 'fast' ? '조금 뒤에 다시 눌러 주세요.'
