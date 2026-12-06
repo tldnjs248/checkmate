@@ -2649,10 +2649,17 @@ html.rv-js .kc .rv.in .pd3-g{transition:opacity 420ms var(--ease-out) calc(var(-
   .kc .net::after{height:70%}
 }
 
-/* §67 숫자 그림 세 장(.cr-3.fig) — 넓은 화면에서 한 판으로 잇는다 (2026-12-07 사용자 지정)
-   따로 떨어진 세 상자가 애매해 보였다. 틈을 없애고 바탕 하나 위에 얇은 세로선으로만 가른다 */
+/* §67 숫자 그림 세 장(.cr.fig) 다듬기 (2026-12-07 사용자 지정)
+   A 상자 사이 24 → 12 : 안 여백(40)과 확실히 달라야 「한 묶음, 따로 선 세 장」으로 읽힌다
+   B 안 좌우 여백 40 → 32 : 칸 폭을 넓혀 설명 줄 수를 고르게
+   C 세 칸이 같은 줄(제목 · 설명 · 그림 · 출처)을 쓰게 subgrid 로 묶고, 그림은 같은 높이 칸 안 가운데
+   D 출처 위 구분선을 상자 폭 전체로 */
+.kc .cr.fig{gap:var(--s3)}
+.kc .cr.fig .cr-i{padding:var(--s-6) var(--s4);padding-inline:32px}
+.kc .cr.fig .cr-i > .src{justify-self:stretch;align-self:stretch;width:100%;text-align:center}
 @media (min-width:1101px){
-  .kc .cr-3.fig{gap:0;background:var(--kcard);border-radius:var(--r-outer)}
-  .kc .cr-3.fig .cr-i{background:none;border-radius:0}
-  .kc .cr-3.fig .cr-i + .cr-i{box-shadow:inset 1px 0 0 var(--sep)}
+  .kc .cr-3.fig{grid-template-rows:auto auto 1fr auto}
+  .kc .cr-3.fig .cr-i{display:grid;grid-row:span 4;grid-template-rows:subgrid;justify-items:center;row-gap:0}
+  .kc .cr-3.fig .cr-d{margin-top:var(--s3)}
+  .kc .cr-3.fig .cr-v{place-items:center;align-self:stretch;margin:var(--s-6) 0 var(--s-5)}
 }
