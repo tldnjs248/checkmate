@@ -465,8 +465,6 @@ strong,b{font-weight:600;}
 }
 .play__chips em.is-more{background:none;border-color:transparent;padding:0 6px;color:var(--ink-3)}
 .play__proof a:hover .play__chips em,.play__proof a:focus-visible .play__chips em{color:var(--ink)}
-.about__facts dd p.about__intro{max-width:44em;line-height:1.7}
 @media (max-width:760px){
-  .about__intro .lb{display:none}
   .play__chips em{height:28px;padding:0 10px;font-size:13px}
 }
