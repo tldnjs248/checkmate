@@ -2613,3 +2613,10 @@ html.rv-js .kc .rv.in .pd3-g{transition:opacity 420ms var(--ease-out) calc(var(-
   .kc .chk-t{margin-top:var(--s-6)}
   .kc .chk-d br{display:none}
 }
+
+/* §64 롯데시네마 협업 방식 — Decision Log 표는 칸마다 문장이라 줄을 바꾼다 (2026-12-07) */
+.kc .tb.dlog{table-layout:fixed;min-width:820px}
+.kc .tb.dlog th,.kc .tb.dlog td{white-space:normal;vertical-align:top;word-break:keep-all}
+.kc .tb.dlog th:nth-child(1){width:56px}
+.kc .tb.dlog th:nth-child(2){width:22%}
+.kc .tb.dlog th:nth-child(5){width:84px}
