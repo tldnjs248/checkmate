@@ -2663,3 +2663,17 @@ html.rv-js .kc .rv.in .pd3-g{transition:opacity 420ms var(--ease-out) calc(var(-
   .kc .cr-3.fig .cr-d{margin-top:var(--s3)}
   .kc .cr-3.fig .cr-v{place-items:center;align-self:stretch;margin:var(--s-6) 0 var(--s-5)}
 }
+
+/* §68 MOULD 전환점(.turn) — 문제 → 해결로 넘어가는 자리에서 흐름을 한 번 끊고 잡는다 (2026-12-07 사용자 지정)
+   검은 판 하나: 라벨 → 한 문장 → 문제 셋과 해결 셋의 짝. 이어지는 사진 + 해결 줄은 이 짝을 하나씩 펼친 것 */
+.kc .turn{margin-top:var(--s-6);padding:clamp(48px,6vw,96px) clamp(28px,5vw,80px);border-radius:var(--r-outer);background:#111;color:#fff;text-align:center}
+.kc .turn-k{font:var(--f-l);letter-spacing:.06em;color:rgba(255,255,255,.55)}
+.kc .turn-t{font:var(--f-h);margin-top:var(--s-4);color:#fff;text-wrap:balance}
+.kc .turn-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:clamp(40px,4vw,64px) 0 0;padding:0;list-style:none;background:rgba(255,255,255,.14);border-radius:var(--r-box);overflow:hidden}
+.kc .turn-l li{display:grid;justify-items:center;gap:6px;padding:var(--s-5) var(--s-4);background:#111}
+.kc .turn-n{font:var(--f-l);color:rgba(255,255,255,.45)}
+.kc .turn-p{font:var(--f-l);color:rgba(255,255,255,.6)}
+.kc .turn-a{font:var(--f-l);color:rgba(255,255,255,.35);rotate:90deg}
+.kc .turn-l b{font:var(--f-s);color:#fff}
+.kc .turn + .sv{margin-top:clamp(72px,8vw,140px)}
+@media (max-width:760px){ .kc .turn-l{grid-template-columns:minmax(0,1fr)} }
