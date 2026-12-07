@@ -2682,3 +2682,134 @@ html.rv-js .kc .rv.in .pd3-g{transition:opacity 420ms var(--ease-out) calc(var(-
 .rv-js .kc .pv-l.in{scale:1 1;transform-origin:top;transition:scale 900ms var(--ease-out) 900ms,opacity var(--d3) var(--ease-out)}
 .kc .pv + .sv{margin-top:var(--s-6)}
 @media (max-width:760px){ .kc .pv{min-height:56vh} }
+
+/* ── §69 MOULD 문제 정의 그림 (2026-12-07 사용자 지정 2차) ──────────────────────────────
+   "시각화가 최선인가, 근거가 부족해 보인다." 원자료(커뮤니티 글 분석 · 문제 정의 장표)의 근거를 그림으로 옮긴다.
+   글자는 네 단(헤드 · 보조 · 본문 · 라벨)만, 색은 먹 · 회색 막대(--kbar) · 카드 바탕만. 강조는 먹 하나. */
+.kc .md-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3);margin-top:var(--s-6);align-items:stretch}
+.kc .md-c{display:flex;flex-direction:column;min-width:0;margin:0;padding:40px 32px 32px;border-radius:var(--r-outer);background:var(--kcard)}
+.kc .md-k{font:var(--f-s);color:var(--label);word-break:keep-all}
+.kc .md-c > .src{margin-top:auto;padding-top:var(--s-5)}
+.kc .md-c blockquote,.kc .md-c cite{margin:0;font-style:normal}
+
+/* 집 그림 — 가구 유형마다 한 줄, 찬 집이 상황마다 바꾸는 집 */
+.kc .hh-r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s-4);row-gap:10px;margin-top:28px}
+.kc .hh-r + .hh-r{padding-top:28px;box-shadow:inset 0 1px 0 var(--sep)}
+.kc .hh-n{font:var(--f-b);color:var(--label-2)}
+.kc .hh-v{font:var(--f-b);color:var(--label-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kc .hh-v b{font:var(--f-h);color:var(--label-2);margin-right:2px}
+.kc .hh-ic{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.kc .hh-i{width:26px;height:26px;fill:var(--kbar-2)}
+.kc .hh-i.on{fill:var(--kbar)}
+.kc .hh-r.me .hh-n{color:var(--label);font-weight:600}
+.kc .hh-r.me .hh-v b{color:var(--label)}
+.kc .hh-r.me .hh-i.on{fill:var(--kfill)}
+html.rv-js .kc .hh.rv:not(.in) .hh-i{opacity:0;scale:.6}
+html.rv-js .kc .hh.rv.in .hh-i{transition:opacity 300ms var(--ease-out),scale 600ms var(--bounce);transition-delay:calc(200ms + var(--i) * 35ms)}
+
+/* 하루 시간선 — 점 크기 = 곳 수, 가장 많은 때만 먹 */
+.kc .dl-l{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 0;padding:0;position:relative}
+.kc .dl-l::before{content:"";position:absolute;left:12.5%;right:12.5%;top:calc(1.5em + 12px + 28px);height:1px;background:var(--kbar)}
+.kc .dl-s{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;position:relative}
+.kc .dl-v{font:var(--f-s);color:var(--label-2);font-variant-numeric:tabular-nums}
+.kc .dl-d{display:grid;place-items:center;height:56px;margin-top:12px}
+.kc .dl-d::before{content:"";width:calc(var(--n) * 7px + 6px);aspect-ratio:1;border-radius:50%;background:var(--kbar);box-shadow:0 0 0 4px var(--kcard)}
+.kc .dl-s.hi .dl-v{color:var(--label)}
+.kc .dl-s.hi .dl-d::before{background:var(--kfill)}
+.kc .dl-k{font:var(--f-b);color:var(--label);margin-top:12px;word-break:keep-all}
+.kc .dl-t{font:var(--f-l);color:var(--label-3);margin-top:2px;word-break:keep-all}
+html.rv-js .kc .dl.rv:not(.in) .dl-d::before{scale:0}
+html.rv-js .kc .dl.rv.in .dl-d::before{transition:scale 700ms var(--bounce);transition-delay:calc(250ms + var(--n) * 0ms)}
+html.rv-js .kc .dl.rv.in .dl-s:nth-child(2) .dl-d::before{transition-delay:370ms}
+html.rv-js .kc .dl.rv.in .dl-s:nth-child(3) .dl-d::before{transition-delay:490ms}
+html.rv-js .kc .dl.rv.in .dl-s:nth-child(4) .dl-d::before{transition-delay:610ms}
+
+/* 인용 — 상자 없이 위 선 하나 */
+.kc .vq{margin:28px 0 0;padding-top:24px;box-shadow:inset 0 1px 0 var(--sep)}
+.kc .vq p{font:var(--f-b);font-weight:500;color:var(--label);word-break:keep-all;text-wrap:pretty}
+.kc .vq cite{display:block;font:var(--f-l);color:var(--label-3);margin-top:6px}
+
+/* 겹친 원 — 조명 8 · 빔/TV 7 · 함께 4 */
+.kc .vn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,4vw,64px);align-items:center;margin-top:var(--s-6);padding:48px 40px}
+.kc .vn-f{display:flex;flex-direction:column;align-items:center}
+.kc .vn-s{width:min(460px,100%);height:auto;overflow:visible}
+.kc .vn-a{fill:var(--kbar-2)}
+.kc .vn-b{fill:var(--kbar)}
+.kc .vn-x{fill:var(--kfill)}
+.kc .vn-n{font:var(--f-h);font-size:34px;fill:var(--label-2);text-anchor:middle;font-variant-numeric:tabular-nums}
+.kc .vn-n.on{fill:var(--kon-fill,#fff)}
+.kc .vn-lg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px}
+.kc .vn-lg p{font:var(--f-l);display:flex;align-items:center;gap:6px;color:var(--label-2)}
+.kc .vn-lg b{color:var(--label)}
+.kc .vn-lg i{width:10px;height:10px;border-radius:50%;background:var(--kbar-2)}
+.kc .vn-lg i.b{background:var(--kbar)}
+.kc .vn-lg i.x{background:var(--kfill)}
+.kc .vn .vq{margin:0;padding:0 0 0 28px;box-shadow:inset 1px 0 0 var(--sep)}
+.kc .vn .vq p{font:var(--f-s)}
+html.rv-js .kc .vn.rv:not(.in) :is(.vn-a,.vn-b,.vn-x){scale:.7;opacity:0}
+html.rv-js .kc .vn.rv:not(.in) .vn-n{opacity:0}
+.kc .vn-a{transform-origin:210px 165px}
+.kc .vn-b,.kc .vn-x{transform-origin:352px 165px}
+html.rv-js .kc .vn.rv.in :is(.vn-a,.vn-b){transition:scale 900ms var(--bounce) 150ms,opacity 400ms var(--ease-out) 150ms}
+html.rv-js .kc .vn.rv.in .vn-b{transition-delay:300ms}
+html.rv-js .kc .vn.rv.in .vn-x{transition:scale 900ms var(--bounce) 600ms,opacity 400ms var(--ease-out) 600ms}
+html.rv-js .kc .vn.rv.in .vn-n{transition:opacity 500ms var(--ease-out) 900ms}
+
+/* 막힌 곳 카드 — 큰 수치 하나 + 받침 둘 + 출처. 어긋남은 반으로 */
+.kc .pz2{align-items:stretch}
+.kc .pz2 .pz-c{justify-content:flex-start;gap:0;min-height:0;padding:40px 32px 32px}
+.kc .pz2 .pz-c:nth-child(1){margin-top:0}
+.kc .pz2 .pz-c:nth-child(2){margin-top:56px}
+.kc .pz2 .pz-c:nth-child(3){margin-top:112px}
+.kc .pz2 .pz-h{margin-top:6px}
+.kc .pz-v{font:var(--f-h);font-size:clamp(40px,3.4vw,56px);line-height:1.1;letter-spacing:-.03em;margin-top:28px;color:var(--label);font-variant-numeric:tabular-nums}
+.kc .pz-v small{font-size:.5em;font-weight:600;margin-left:2px;letter-spacing:0}
+.kc .pz-u{font:var(--f-l);color:var(--label-2);margin-top:8px;word-break:keep-all}
+.kc .pz-l{list-style:none;margin:24px 0 0;padding:20px 0 0;display:grid;gap:10px;box-shadow:inset 0 1px 0 var(--sep)}
+.kc .pz-l li{font:var(--f-b);color:var(--label-2);word-break:keep-all;text-wrap:pretty;padding-left:14px;position:relative}
+.kc .pz-l li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--label-3)}
+.kc .pz2 .pz-c > .src{margin-top:auto;padding-top:20px}
+
+/* 비교표 — MOULD 줄만 먹 */
+.kc .tw.cmp{margin-top:var(--s3)}
+.kc .cmp .tb{min-width:620px}
+.kc .cmp .tb th,.kc .cmp .tb td{padding:16px 24px;white-space:normal;word-break:keep-all}
+.kc .cmp .tb thead th:first-child{width:24%}
+.kc .cmp tr.me th,.kc .cmp tr.me td{color:var(--label);font-weight:600;background:#fff}
+
+@media (max-width:1100px){
+  .kc .md-g{grid-template-columns:minmax(0,1fr)}
+  .kc .vn{grid-template-columns:minmax(0,1fr);padding:40px 24px}
+  .kc .vn .vq{padding:24px 0 0;box-shadow:inset 0 1px 0 var(--sep)}
+  .kc .pz2{grid-template-columns:minmax(0,1fr)}
+  .kc .pz2 .pz-c:nth-child(n){margin-top:0}
+}
+@media (max-width:760px){
+  .kc .md-c{padding:32px 20px 24px}
+  .kc .hh-i{width:20px;height:20px}
+  .kc .hh-ic{gap:4px}
+  .kc .dl-l{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .kc .dl-l::before{display:none}
+  .kc .pz2 .pz-c{padding:32px 20px 24px}
+}
+/* §69 보정 — 두 카드 높이가 어긋나 한 줄씩 쌓는다. 집 줄은 이름 · 집 · 수치 한 줄, 시간선 카드는 시간선 | 인용 */
+.kc .md-g{grid-template-columns:minmax(0,1fr)}
+.kc .hh-r{grid-template-columns:150px minmax(0,1fr) 96px;column-gap:var(--s-5);margin-top:20px}
+.kc .hh-r + .hh-r{padding-top:20px}
+.kc .hh-ic{grid-column:auto;display:grid;grid-template-columns:repeat(18,minmax(0,30px));gap:6px}
+.kc .hh-i{width:100%;height:auto;aspect-ratio:1}
+.kc .hh-v{text-align:right}
+.kc .dl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:clamp(32px,4vw,64px);align-items:center}
+.kc .dl > .md-k,.kc .dl > .src{grid-column:1/-1}
+.kc .dl .dl-l{margin-top:36px}
+.kc .dl .vq{margin:36px 0 0;padding:0 0 0 28px;box-shadow:inset 1px 0 0 var(--sep)}
+.kc .dl .vq p,.kc .vn .vq p{font:var(--f-s)}
+.kc .cmp tr.me th,.kc .cmp tr.me td{background:none;box-shadow:inset 0 1.5px 0 var(--kfill)}
+@media (max-width:1100px){
+  .kc .dl{grid-template-columns:minmax(0,1fr)}
+  .kc .dl .vq{padding:24px 0 0;box-shadow:inset 0 1px 0 var(--sep)}
+}
+@media (max-width:760px){
+  .kc .hh-r{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
+  .kc .hh-ic{grid-column:1/-1;grid-row:2;gap:3px}
+}
