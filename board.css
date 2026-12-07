@@ -55,12 +55,13 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   color:var(--ink-3);
 }
 .bd-title h1{
-  margin-top:16px;
-  font-size:104px;font-weight:700;line-height:1;letter-spacing:-.05em;color:var(--ink);
+  margin-top:14px;
+  /* 2026-12-07 사용자 지정 — 104 → 64. 위에 선 3D 말이 주인공이다 */
+  font-size:64px;font-weight:700;line-height:1;letter-spacing:-.05em;color:var(--ink);
 }
 .bd-lead{
-  margin-top:24px;
-  font-size:21px;font-weight:600;line-height:1.55;
+  margin-top:18px;
+  font-size:18px;font-weight:600;line-height:1.55;
   color:var(--ink-3);word-break:keep-all;
 }
 
@@ -123,22 +124,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 /* ── 말 하나 ─────────────────────────────────────────────────────── */
 .bd-piece{position:absolute}
 
-.bd-head{display:flex;align-items:center;gap:22px;margin-bottom:26px}
-.bd-name__k{
-  display:flex;align-items:baseline;gap:12px;
-  font-size:var(--t-sub);font-weight:700;letter-spacing:.04em;color:var(--ink);
-}
-.bd-name__k i{
-  font-style:normal;font-size:var(--t-title);font-weight:600;
-  letter-spacing:-.01em;color:var(--ink-2);
-}
-.bd-name__k i::before{content:"·";margin-right:12px;color:var(--ink-3)}
-/* 말 그림(2026-11-25)과 이동 범위 미니 판(2026-12-03)은 사용자 지정으로 걷었다 — 이름 줄에는 글자만 남는다 */
-.bd-name__m{
-  margin-top:9px;
-  font-size:var(--t-small);line-height:1.6;color:var(--ink-3);word-break:keep-all;
-}
-
 /* 말 그림 — board.html 맨 위 <symbol> 을 가져다 쓴다(아래 ROOK · KNIGHT · BISHOP 단추) */
 .bd-pc{display:block;flex:none;fill:currentColor}
 
@@ -185,16 +170,23 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 }
 .bd-card--kn{left:52.734%;top:0;width:47.266%;height:30.182%}
 .bd-card--bs{left:33.333%;top:32.824%;width:33.333%;height:33.453%}
+/* 말 이름 · 역량 · 이동 규칙을 한 칸에 묶는다 (2026-12-07 사용자 지정 — 머리 줄과 칸이 떨어져 짝이 안 읽혔다) */
+.bd-card__p{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;line-height:1;letter-spacing:.14em;color:var(--ink-3);
+}
+.bd-card__p .bd-pc{width:18px;height:18px;color:var(--ink)}
+.bd-card__m{
+  font-size:14px;line-height:1.5;color:var(--ink-3);word-break:keep-all;
+}
 .bd-card__k{
-  display:flex;align-items:center;gap:.3em;
+  display:flex;align-items:center;gap:.3em;margin-top:14px;
   /* 2026-12-03 사용자 지정 — 칸 안 낱말을 키웠다(17 → 56px) → 2026-12-04 "너무 커졌다, 절반 정도" → 28px.
      한 줄로 들어간다. 좁은 화면에서는 칸 폭의 13%까지만 커진다 */
   font-size:min(calc(var(--t-body) * 1.65), 13cqw);font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--ink);
-  word-break:keep-all;margin-bottom:.3em;   /* 칸이 작아도 아래 설명과 붙지 않게 */
+  word-break:keep-all;margin-bottom:.2em;   /* 칸이 작아도 아래 설명과 붙지 않게 */
 }
-.bd-card__k::before{
-  content:"";flex:none;width:.2em;height:.2em;border-radius:99px;background:var(--ink);
-}
+
 .bd-card__t{
   margin-top:auto;
   font-size:16px;line-height:1.65;color:var(--ink-2);word-break:keep-all;
@@ -299,7 +291,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 /* ── 좁은 화면 — 판을 세로로 편다 ─────────────────────────────────── */
 @media (max-width:1100px){
   .bd-map{display:none}
-  .bd-title h1{font-size:88px}
+  .bd-title h1{font-size:56px}
 }
 @media (max-width:900px){
   .bd-src--rook{padding-left:0}
@@ -330,13 +322,16 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
      360px 화면에서 묶음이 350px 로 버티고 가로로 넘쳤다 */
   .bd-piece{position:static!important;left:auto!important;top:auto!important;
     width:100%!important;min-width:0!important}
-  .bd-head{gap:18px}
 }
 /* 손바닥만 한 화면에서는 설명 칸이 너무 작아져 글이 넘친다 — 글 단을 한 번 더 내린다.
    (칸을 화면 끝까지 넓히는 방법은 쓰지 않았다. .bd-view 가 세로로 펴지면서
     overflow:visible 이 되는 탓에 '넓힘 → 문서가 넓어짐 → 다시 넓힘' 으로 되먹임이 돈다.) */
 @media (max-width:760px){
   .bd-card{padding:10px}
+  .bd-card__m{display:none}
+  .bd-card__p{font-size:10px;letter-spacing:.1em;gap:5px}
+  .bd-card__p .bd-pc{width:13px;height:13px}
+  .bd-card__k{margin-top:6px}
   .bd-card__t{font-size:12px;line-height:1.45}
   .bd-card__s{font-size:10px;line-height:1.4;margin-top:5px}
 }
@@ -346,9 +341,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   .bd-stage{padding-top:104px}
   .bd-jump{flex-wrap:wrap}
   .bd-jump button{padding:8px 11px;gap:6px}
-  .bd-head{flex-direction:column;align-items:flex-start;gap:14px}
-  .bd-name__k{flex-wrap:wrap;gap:8px}
-  .bd-name__k i::before{margin-right:8px}
 }
 @media (max-width:480px){
   .bd-card{padding:8px}
@@ -367,3 +359,21 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 @media (prefers-reduced-motion:reduce){
   .bd-cap{transition:none}
 }
+
+/* ── 3D 말 — 쪽 제목 위에 선다 (2026-12-07 사용자 지정) ────────────────
+   three.js 로 한 번 구워 둔 투명 webp(scratchpad r3d/render.html). 가운데 검은 KNIGHT 가
+   앞으로 나오고 흰 ROOK · BISHOP 이 양옆에 선다. 그림자는 그림 안에 같이 구워져 있다. */
+.bd-set{display:flex;justify-content:center;align-items:flex-end;height:360px;margin-bottom:26px}
+.bd-set img{display:block;width:auto;flex:none;
+  animation:bdRise 1s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i) * .14s + .15s)}
+.bd-set__r{height:270px;margin-right:-84px}
+.bd-set__k{height:350px;position:relative;z-index:1}
+.bd-set__b{height:300px;margin-left:-92px}
+@keyframes bdRise{from{opacity:0;transform:translateY(32px)}}
+@media (max-width:900px){
+  .bd-set{justify-content:flex-start;height:190px;margin-bottom:18px}
+  .bd-set__r{height:146px;margin-right:-46px}
+  .bd-set__k{height:188px}
+  .bd-set__b{height:162px;margin-left:-50px}
+}
+@media (prefers-reduced-motion:reduce){.bd-set img{animation:none}}
