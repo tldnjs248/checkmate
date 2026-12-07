@@ -2813,3 +2813,73 @@ html.rv-js .kc .vn.rv.in .vn-n{transition:opacity 500ms var(--ease-out) 900ms}
   .kc .hh-r{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
   .kc .hh-ic{grid-column:1/-1;grid-row:2;gap:3px}
 }
+
+/* ── §70 행동 · 도구 한 블록 + 비교표 다시 (2026-12-07 사용자 지정) ─────────────────────
+   "행동 · 도구를 같은 영역으로 묶고 더 잘 보이게." 누가 · 언제 · 무엇으로 세 질문을 카드 이름 위에 달아
+   한 판(bento)으로 읽힌다 — 위 넓은 칸 = 누가, 아래 두 칸 = 언제 | 무엇으로. 인용은 카드 밖 한 줄에 둘. */
+.kc .bt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s-6)}
+.kc .bt > .bt-w{grid-column:1/-1}
+.kc .md-q{font:var(--f-l);color:var(--label-3);margin-bottom:4px}
+.kc .bt .md-c{padding:36px 32px 28px}
+.kc .bt .dl,.kc .bt .vn{display:flex;flex-direction:column;margin:0}
+.kc .bt .dl .dl-l{flex:1;align-content:center;margin:32px 0 0}
+.kc .bt .vn-f{flex:1;justify-content:center;margin-top:24px}
+.kc .bt .vn-s{width:min(340px,100%)}
+.kc .bt .vn-n{font-size:30px}
+.kc .bt .vn-lg{margin-top:16px}
+.kc .bt .dl-k{font:var(--f-l);color:var(--label);font-weight:600}
+.kc .bt .dl-t{display:none}
+.kc .vqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-6);margin-top:40px}
+.kc .vqs .vq{margin:0;padding:20px 0 0 0;box-shadow:inset 0 1.5px 0 var(--kfill)}
+.kc .vqs .vq p{font:var(--f-s)}
+
+/* 비교표 — 상자 없이 선만, 바뀌는 것은 알약. MOULD 줄만 먹 알약 + 굵은 글 */
+.kc .cmp2{margin-top:var(--s-6);overflow-x:auto}
+.kc .cmp2 table{width:100%;min-width:640px;border-collapse:collapse;table-layout:fixed}
+.kc .cmp2 th,.kc .cmp2 td{padding:22px 16px;text-align:left;vertical-align:middle;word-break:keep-all}
+.kc .cmp2 thead th{font:var(--f-l);color:var(--label-3);padding-top:0;padding-bottom:14px;box-shadow:inset 0 -1.5px 0 var(--kfill)}
+.kc .cmp2 thead th:nth-child(1){width:28%}
+.kc .cmp2 thead th:nth-child(2){width:38%}
+.kc .cmp2 tbody tr + tr :is(th,td){box-shadow:inset 0 1px 0 var(--sep)}
+.kc .cmp2 tbody th b{display:block;font:var(--f-s);color:var(--label-2)}
+.kc .cmp2 tbody th small{display:block;font:var(--f-l);color:var(--label-3);margin-top:2px}
+.kc .cmp2 td{font:var(--f-b);color:var(--label-2)}
+.kc .ch{display:flex;flex-wrap:wrap;gap:6px}
+.kc .ch i{font:var(--f-l);font-style:normal;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--kcard);color:var(--label-2);white-space:nowrap}
+.kc .ch i.on{background:var(--kfill);color:var(--kon-fill)}
+.kc .cmp2 tr.me :is(th,td){background:var(--kcard)}
+.kc .cmp2 tr.me th{border-radius:var(--r-outer) 0 0 var(--r-outer)}
+.kc .cmp2 tr.me td:last-child{border-radius:0 var(--r-outer) var(--r-outer) 0;color:var(--label);font-weight:600}
+.kc .cmp2 tr.me th b{color:var(--label)}
+.kc .cmp2 tbody tr.me :is(th,td){box-shadow:none}
+.kc .cmp2 tr.me .ch i:not(.on){background:#fff}
+.kc .cmp2 tbody tr:not(.me) .ch i{background:#fff;box-shadow:inset 0 0 0 1px var(--sep)}
+
+@media (max-width:1100px){
+  .kc .bt{grid-template-columns:minmax(0,1fr)}
+  .kc .vqs{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media (max-width:760px){
+  .kc .bt .md-c{padding:28px 20px 24px}
+  .kc .bt .dl-l{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:0}
+  .kc .bt .dl-l::before{display:block}
+  .kc .bt .dl-d::before{width:calc(var(--n) * 5px + 6px)}
+  .kc .cmp2 table,.kc .cmp2 tbody,.kc .cmp2 tr,.kc .cmp2 th,.kc .cmp2 td{display:block;min-width:0;width:auto}
+  .kc .cmp2 thead{display:none}
+  .kc .cmp2 tbody tr{padding:18px 16px;box-shadow:inset 0 1px 0 var(--sep)}
+  .kc .cmp2 tbody tr:first-child{box-shadow:inset 0 1.5px 0 var(--kfill)}
+  .kc .cmp2 tbody tr :is(th,td),.kc .cmp2 tbody tr + tr :is(th,td){padding:0;box-shadow:none;background:none}
+  .kc .cmp2 tbody td{margin-top:10px}
+  .kc .cmp2 tr.me{background:var(--kcard);border-radius:var(--r-outer);box-shadow:none}
+}
+/* §70 보정 — 앞 판(§69 보정)의 .dl · .vn 격자에서 남은 align-items:center 를 풀고, 그림은 카드 가운데 높이에 */
+.kc .bt .dl,.kc .bt .vn{align-items:stretch;padding:36px 32px 28px}
+.kc .bt .dl .dl-l{flex:none;margin:auto 0;padding:32px 0}
+.kc .bt .dl .dl-l::before{top:calc(32px + 1.5em + 12px + 28px)}
+@media (max-width:760px){ .kc .bt .dl,.kc .bt .vn{padding:28px 20px 24px} }
+.kc .bt .vn{gap:0}
+.kc .bt .vn-s{width:min(300px,100%)}
+.kc .bt .dl-t{display:block}
+.kc .bt .dl-d{height:64px}
+.kc .bt .dl-d::before{width:calc(var(--n) * 8px + 8px)}
+.kc .bt .dl .dl-l::before{top:calc(32px + 1.5em + 12px + 32px)}
