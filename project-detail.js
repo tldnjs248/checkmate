@@ -286,16 +286,21 @@ if(project.report){
   paintTOC(project.sections.map(section=>[section[0],section[2]]));
   spy('.case-section');
 }
-/* 하단 다른 프로젝트 — 목록 페이지의 INDEX 행과 같은 형식 */
+/* 하단 다른 프로젝트 — 카드형 (2026-12-07 사용자 지정, 참고 genchsoy "Other Projects").
+   사진은 목록 페이지와 같은 규칙: 4:3 으로 따로 만든 -card 가 있으면 그것, 없으면 -wide. 사진이 없는 프로젝트는 글자 판 */
+const OP_IMG={'korail-talk':'card','dmd-graduation':'card','lotte-cinema':'wide','mould':'wide'};
 document.querySelector('#other-projects-list').innerHTML=projects
   .filter(item=>item.id!==project.id)
-  .map(item=>`
-    <article class="project-row">
-      <a class="project-row__link" href="project-detail.html?project=${item.id}" aria-label="${item.title} 상세 페이지로 이동">
-        <span class="project-row__cats">${item.type.split(' · ').map(cat=>`<span>${cat}</span>`).join('')}</span>
-        <span class="project-row__year">${item.period}</span>
-        <span class="project-row__name">${item.title}<i aria-hidden="true">↗</i></span>
-        <span class="project-row__desc">${item.summary}</span>
+  .map(item=>{
+    const name=item.title.split('|')[0].trim();
+    const media=OP_IMG[item.id]?`<img src="images/${item.id}-${OP_IMG[item.id]}.jpg" alt="" loading="lazy" decoding="async">`:`<span class="op-ph">${name}</span>`;
+    return `
+    <article class="op-card">
+      <a class="op-link" href="project-detail.html?project=${item.id}" aria-label="${name} 상세 페이지로 이동">
+        <span class="op-media">${media}</span>
+        <span class="op-meta"><span class="op-tags">${item.type.split(' · ').map(cat=>`<span>${cat}</span>`).join('')}</span><span class="op-year">${item.period}</span></span>
+        <span class="op-name"><b>${name}</b><i aria-hidden="true">↗</i></span>
+        <span class="op-desc">${item.summary}</span>
       </a>
-    </article>`).join('');
+    </article>`;}).join('');
 const topButton=document.querySelector('#top-button');topButton.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));const updateTopButton=()=>topButton.classList.toggle('is-visible',scrollY>700);addEventListener('scroll',updateTopButton,{passive:true});updateTopButton();

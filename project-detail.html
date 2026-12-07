@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="주시원 UX/UI · 서비스 기획자 프로젝트 상세 페이지">
   <title>PROJECT DETAIL — SIWON JOO</title>
-  <link rel="stylesheet" href="detail.css?v=192">
-  <link rel="stylesheet" href="system.css?v=192">
-  <link rel="stylesheet" href="project.css?v=192">
-  <link rel="stylesheet" href="tokens.css?v=192">
-  <link rel="stylesheet" href="motion.css?v=192">
-  <link rel="stylesheet" href="contact.css?v=192">
-  <link rel="stylesheet" href="mobile.css?v=192">
+  <link rel="stylesheet" href="detail.css?v=194">
+  <link rel="stylesheet" href="system.css?v=194">
+  <link rel="stylesheet" href="project.css?v=194">
+  <link rel="stylesheet" href="tokens.css?v=194">
+  <link rel="stylesheet" href="motion.css?v=194">
+  <link rel="stylesheet" href="contact.css?v=194">
+  <link rel="stylesheet" href="mobile.css?v=194">
   <!-- 자바스크립트가 살아 있을 때만 나타나는 효과를 켠다 (죽으면 글이 그냥 보인다) -->
   <script>(function(d){d.documentElement.classList.add('js-motion');setTimeout(function(){if(!window.__motion)d.documentElement.classList.remove('js-motion');},3000);})(document);</script>
 </head>
@@ -52,13 +52,14 @@
       <div class="detail-sections" id="detail-sections"></div>
     </div>
 
-    <!-- 하단: 나머지 프로젝트를 목록과 같은 행 형식으로 (genchsoy "Other Projects") -->
-    <section class="other-projects" aria-labelledby="other-projects-title">
-      <div class="other-projects__head">
+    <!-- 하단 다른 프로젝트 (2026-12-07 사용자 지정) — genchsoy "Other Projects" 카드형:
+         회색 띠 머리 → 4칸 카드(사진 · 분류 칩 + 기간 · 이름 ↗ · 한 줄 요약) -->
+    <section class="other-projects op" aria-labelledby="other-projects-title">
+      <div class="op-head">
         <h2 id="other-projects-title">다른 프로젝트</h2>
         <span aria-hidden="true">↓</span>
       </div>
-      <div class="project-index-list" id="other-projects-list"></div>
+      <div class="op-grid" id="other-projects-list"></div>
     </section>
   </main>
 
@@ -94,8 +95,8 @@
       <p>UX/UI &middot; 서비스 기획자</p>
     </div>
   </footer>
-  <script src="project-detail.js?v=192"></script>
-  <script src="contact.js?v=192" defer></script>
-  <script src="motion.js?v=192"></script>
+  <script src="project-detail.js?v=194"></script>
+  <script src="contact.js?v=194" defer></script>
+  <script src="motion.js?v=194"></script>
 </body>
 </html>

@@ -360,20 +360,35 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   .bd-cap{transition:none}
 }
 
-/* ── 3D 말 — 쪽 제목 위에 선다 (2026-12-07 사용자 지정) ────────────────
-   three.js 로 한 번 구워 둔 투명 webp(scratchpad r3d/render.html). 가운데 검은 KNIGHT 가
-   앞으로 나오고 흰 ROOK · BISHOP 이 양옆에 선다. 그림자는 그림 안에 같이 구워져 있다. */
-.bd-set{display:flex;justify-content:center;align-items:flex-end;height:360px;margin-bottom:26px}
-.bd-set img{display:block;width:auto;flex:none;
-  animation:bdRise 1s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i) * .14s + .15s)}
-.bd-set__r{height:270px;margin-right:-84px}
-.bd-set__k{height:350px;position:relative;z-index:1}
-.bd-set__b{height:300px;margin-left:-92px}
-@keyframes bdRise{from{opacity:0;transform:translateY(32px)}}
+/* ── 3D 말 + 납작한 도형 — 쪽 제목 뒤를 꾸민다 (2026-12-07 사용자 지정 2차) ─────────
+   참고: 스위스 · 바우하우스 포스터 — 도형은 격자 위에 납작하게, 입체는 하나만 앞에.
+   - 큰 회색 원: 가운데 KNIGHT 뒤 · 검은 네모: ROOK 뒤 · 2×2 체크 칸 + 선 고리: BISHOP 뒤
+   - 가로 한 줄: 말이 선 바닥(판의 선). 제목은 원 아랫자락에 겹친다
+   말 그림은 tools/board-3d/render.html (three.js · CSG) 로 구웠다. 그림자는 그림 안에 있다. */
+.bd-set{position:relative;width:800px;height:440px;margin:0 auto 14px}
+.bd-set > *{position:absolute;display:block}
+.bd-set__o{left:190px;top:0;width:420px;height:420px;border-radius:50%;background:#EDEDED}
+.bd-set__q{left:118px;top:214px;width:164px;height:164px;background:var(--ink)}
+.bd-set__c{left:606px;top:64px;width:128px;height:128px;
+  background:conic-gradient(var(--ink) 0 25%,#fff 0 50%,var(--ink) 0 75%,#fff 0) 0 0/100% 100%;
+  box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bd-set__ring{left:626px;top:186px;width:176px;height:176px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bd-set__ln{left:40px;top:400px;width:720px;height:1.5px;background:var(--ink)}
+.bd-set img{width:auto;bottom:38px;
+  animation:bdRise 1s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i) * .14s + .2s)}
+.bd-set__r{height:236px;left:196px}
+.bd-set__k{height:318px;left:322px;z-index:1}
+.bd-set__b{height:300px;left:460px}
+.bd-set__o,.bd-set__q,.bd-set__c,.bd-set__ring,.bd-set__ln{animation:bdFade .9s ease both}
+.bd-set__q{animation-delay:.08s}.bd-set__c{animation-delay:.16s}.bd-set__ring{animation-delay:.24s}
+@keyframes bdRise{from{opacity:0;transform:translateY(28px)}}
+@keyframes bdFade{from{opacity:0}}
+/* 제목이 원 위에 오도록 */
+.bd-eyebrow,.bd-title h1,.bd-lead{position:relative;z-index:2}
 @media (max-width:900px){
-  .bd-set{justify-content:flex-start;height:190px;margin-bottom:18px}
-  .bd-set__r{height:146px;margin-right:-46px}
-  .bd-set__k{height:188px}
-  .bd-set__b{height:162px;margin-left:-50px}
+  .bd-set{transform:scale(.6);transform-origin:0 0;margin:0 0 calc(440px * -.4 + 8px)}
 }
-@media (prefers-reduced-motion:reduce){.bd-set img{animation:none}}
+@media (max-width:620px){
+  .bd-set{transform:scale(.43);margin-bottom:calc(440px * -.57 + 8px)}
+}
+@media (prefers-reduced-motion:reduce){.bd-set > *{animation:none}}
