@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="주시원 MY BOARD — 체스 말의 이동 범위로 읽는 역량">
   <title>MY BOARD — SIWON JOO</title>
-  <link rel="stylesheet" href="detail.css?v=194">
-  <link rel="stylesheet" href="system.css?v=194">
-  <link rel="stylesheet" href="board.css?v=194">
-  <link rel="stylesheet" href="tokens.css?v=194">
-  <link rel="stylesheet" href="motion.css?v=194">
-  <link rel="stylesheet" href="contact.css?v=194">
-  <link rel="stylesheet" href="mobile.css?v=194">
+  <link rel="stylesheet" href="detail.css?v=195">
+  <link rel="stylesheet" href="system.css?v=195">
+  <link rel="stylesheet" href="board.css?v=195">
+  <link rel="stylesheet" href="tokens.css?v=195">
+  <link rel="stylesheet" href="motion.css?v=195">
+  <link rel="stylesheet" href="contact.css?v=195">
+  <link rel="stylesheet" href="mobile.css?v=195">
   <!-- 자바스크립트가 살아 있을 때만 나타나는 효과를 켠다 (죽으면 글이 그냥 보인다) -->
   <script>(function(d){d.documentElement.classList.add('js-motion');setTimeout(function(){if(!window.__motion)d.documentElement.classList.remove('js-motion');},3000);})(document);</script>
 </head>
@@ -57,22 +57,25 @@
 
           <!-- 쪽 제목 — 말과 말 사이 빈 자리(ROOK 오른쪽 · BISHOP 왼쪽 · KNIGHT 위)에
                배경처럼 놓는다. 판을 움직이면 제목도 같이 흐른다 -->
-          <header class="bd-title" style="left:1504px;top:150px;width:800px">
-            <!-- 3D 말 + 납작한 도형 (2026-12-07 사용자 지정 2차) — 스위스 · 바우하우스식: 도형은 판 뒤에 깔고,
-                 말 하나(KNIGHT)가 주인공으로 서고, 제목은 원 아랫자락에 겹친다. 말은 three.js 로 구운 투명 그림 -->
+          <!-- 쪽 제목 (2026-12-07 사용자 지정 3차) — 뒤: 검은 원 무대 · 궤도 선 · 체크 조각 / 가운데: 제목(원 경계를 지나며 색이 뒤집힌다)
+               / 앞: 실제 조각된 3D 말 — 흰 KNIGHT 가 주인공, 검은 ROOK 이 기울어 떨어지고, 검은 BISHOP 이 멀리서 굴러 흐릿하다.
+               말 원본은 Khronos glTF Sample "A Beautiful Game"(CC BY 4.0) — tools/board-3d/glb.html 로 구웠다 -->
+          <header class="bd-title" style="left:1380px;top:96px;width:1060px">
             <div class="bd-set" aria-hidden="true">
+              <i class="bd-set__grid"></i>
+              <i class="bd-set__orbit"><b></b></i>
               <i class="bd-set__o"></i>
-              <i class="bd-set__q"></i>
-              <i class="bd-set__c"></i>
-              <i class="bd-set__ring"></i>
-              <i class="bd-set__ln"></i>
-              <img class="bd-set__r" style="--i:0" src="images/board/piece-rook.webp" width="735" height="787" alt="" decoding="async">
-              <img class="bd-set__k" style="--i:1" src="images/board/piece-knight.webp" width="735" height="958" alt="" decoding="async">
-              <img class="bd-set__b" style="--i:2" src="images/board/piece-bishop.webp" width="735" height="979" alt="" decoding="async">
+              <img class="bd-set__r" style="--i:0" src="images/board/piece-rook-b.webp" width="487" height="775" alt="" decoding="async">
+              <img class="bd-set__k" style="--i:1" src="images/board/piece-knight-w.webp" width="479" height="853" alt="" decoding="async">
+              <img class="bd-set__b" style="--i:2" src="images/board/piece-bishop-b.webp" width="583" height="651" alt="" decoding="async">
+              <span class="bd-set__tag is-r"><b>R</b>실행력</span>
+              <span class="bd-set__tag is-n"><b>N</b>확장성 · 도전</span>
+              <span class="bd-set__tag is-b"><b>B</b>발견 · 유연함</span>
             </div>
             <p class="bd-eyebrow">04 / MY BOARD</p>
             <h1 id="bd-title">MY BOARD</h1>
             <p class="bd-lead">저의 다양한 역량들을 확인해보세요!</p>
+            <p class="bd-credit">3D 말 원본 · A Beautiful Game (ASWF · Ed Mackey, CC BY 4.0)</p>
           </header>
 
           <!-- ── ROOK · 실행력 — 가로 세로 십자 ───────────────────────── -->
@@ -240,8 +243,8 @@
     </div>
   </footer>
 
-  <script src="board.js?v=194"></script>
-  <script src="contact.js?v=194" defer></script>
-  <script src="motion.js?v=194"></script>
+  <script src="board.js?v=195"></script>
+  <script src="contact.js?v=195" defer></script>
+  <script src="motion.js?v=195"></script>
 </body>
 </html>
