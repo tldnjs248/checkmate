@@ -192,7 +192,7 @@ document.documentElement.dataset.project=project.id;
    2026-11-18 (사용자 지정) 커버 칸은 18:7(1440x560) 이다.
    띠 사진도 전부 18:7 로 다시 만들어서 한 군데도 잘리지 않는다. */
 const COVER=new Set(['lotte-cinema','korail-talk','mould','dmd-graduation']);
-if(COVER.has(project.id)){const c=document.querySelector('#detail-cover');c.className='detail-cover has-image';c.innerHTML=`<img src="images/${project.id}-band.jpg" alt="" decoding="async">`;}
+if(COVER.has(project.id)){const c=document.querySelector('#detail-cover');c.className='detail-cover has-image';c.innerHTML=`<img src="images/${project.id}-band.jpg?v=211" alt="" decoding="async">`;}
 else{/* 2026-12-08 QA — 커버 사진이 없는 프로젝트(CHECKMATE)는 '이미지 준비 중' 대신 다른 프로젝트 카드(.op-ph)와 같은 검정 이름 판 */const c=document.querySelector('#detail-cover');c.className='detail-cover is-mark';c.innerHTML=`<span>${project.title.split('|')[0].trim()}</span>`;}
 document.querySelector('#project-number').textContent=project.number;document.querySelector('#detail-title').textContent=project.title;document.querySelector('#detail-summary').textContent=project.summary;document.title=`${project.title} — SIWON JOO`;
 /* 산출물 — 2026-11-20 프로젝트마다 실제 파일을 붙였다 (docs/).
@@ -294,12 +294,12 @@ if(project.report){
 }
 /* 하단 다른 프로젝트 — 카드형 (2026-12-07 사용자 지정, 참고 genchsoy "Other Projects").
    사진은 목록 페이지와 같은 규칙: 4:3 으로 따로 만든 -card 가 있으면 그것, 없으면 -wide. 사진이 없는 프로젝트는 글자 판 */
-const OP_IMG={'korail-talk':'card','dmd-graduation':'card','lotte-cinema':'wide','mould':'wide'};
+const OP_IMG={'korail-talk':'card','dmd-graduation':'card','lotte-cinema':'card','mould':'wide'};
 document.querySelector('#other-projects-list').innerHTML=projects
   .filter(item=>item.id!==project.id)
   .map(item=>{
     const name=item.title.split('|')[0].trim();
-    const media=OP_IMG[item.id]?`<img src="images/${item.id}-${OP_IMG[item.id]}.jpg?v=210" alt="" loading="lazy" decoding="async">`:`<span class="op-ph">${name}</span>`;
+    const media=OP_IMG[item.id]?`<img src="images/${item.id}-${OP_IMG[item.id]}.jpg?v=211" alt="" loading="lazy" decoding="async">`:`<span class="op-ph">${name}</span>`;
     return `
     <article class="op-card">
       <a class="op-link" href="project-detail.html?project=${item.id}" aria-label="${name} 상세 페이지로 이동">
