@@ -197,7 +197,9 @@ document.querySelector('#project-number').textContent=project.number;document.qu
 /* 산출물 — 2026-11-20 프로젝트마다 실제 파일을 붙였다 (docs/).
    파일이 없는 종류는 단추를 아예 그리지 않는다. 눌러도 아무 일 없는 단추는 두지 않는다. */
 const DOC={
-  'korail-talk':[['보고서 보기','docs/코레일톡_예약관리_개선보고서.pdf']],
+  'korail-talk':[['보고서 보기','docs/코레일톡_예약관리_개선보고서.pdf'],
+                 /* 2026-12-08 (사용자 지정) 상단에서도 바로 — PDF 가 없어 상세 안의 화면설계서 뷰어(#sdv)를 연다 */
+                 ['화면설계서 보기','#sd','sd']],
   /* 2026-11-23 웹 쇼잉 — 실제로 돌아가는 사이트라 문서 단추와 테두리로 구분한다 */
   'mould':[['기획서 보기','docs/MOULD_공간경험_서비스기획서.pdf'],
            ['웹 쇼잉 보러가기','https://busy-venus-155131.framer.app/','live']],
@@ -209,7 +211,10 @@ const DOC={
 };
 const docs=DOC[project.id]||[];
 document.querySelector('#project-docs').innerHTML=docs
-  .map(([label,href,kind])=>`<a class="report-button${kind?' '+kind:''}" href="${href}" target="_blank" rel="noopener">${label} <i aria-hidden="true">↗</i></a>`)
+  .map(([label,href,kind])=>kind==='sd'
+    /* 뷰어 단추 — case.js 가 [data-sd] 를 모두 찾아 여는 동작을 붙인다 */
+    ?`<button class="report-button" type="button" data-sd="0">${label}</button>`
+    :`<a class="report-button${kind?' '+kind:''}" href="${href}" target="_blank" rel="noopener">${label} <i aria-hidden="true">↗</i></a>`)
   .join('');
 if(!docs.length)document.querySelector('#project-docs').hidden=true;
 /* 핵심 판단 — 근거로 방향을 바꾼 프로젝트에만 노출한다 */
