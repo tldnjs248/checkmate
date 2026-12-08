@@ -563,3 +563,12 @@ strong,b{font-weight:600;}
 .sk-row{grid-template-columns:120px 140px minmax(0,1.1fr) minmax(0,1fr) 72px;}
 @media (max-width:1100px){.sk-row{grid-template-columns:80px 110px minmax(0,1fr) minmax(0,1fr) 64px;}}
 @media (max-width:760px){.sk-row{grid-template-columns:52px minmax(0,1fr) auto;}}
+/* 2026-12-08 다듬기 (사용자 지정) — 묶음 제목(TOOL & AI · EXPERIENCE)이 그 아래 라벨(TOOL 03)과
+   같은 단이라 위계가 안 섰다 → 블록 제목 단(--t-sub 27)으로 올린다.
+   제목 밑 검정 선은 메인에 없는 장치라 걷는다. 해가 바뀌는 곳의 진한 선도 보통 선으로 */
+.sk-blk__k{padding-bottom:0;border-bottom:0;font-size:var(--t-sub);font-weight:var(--fw-strong);
+  letter-spacing:var(--ls-tight);line-height:1.2;}
+.sk-groups{margin-top:var(--s4);}
+.sk-tl{margin-top:var(--s3);}
+.sk-row.is-first:not(:first-child){border-top:0;margin-top:0;}
+@media (max-width:760px){.sk-blk__k{font-size:var(--t-title);}}
