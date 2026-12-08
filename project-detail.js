@@ -197,7 +197,7 @@ document.querySelector('#project-number').textContent=project.number;document.qu
 /* 산출물 — 2026-11-20 프로젝트마다 실제 파일을 붙였다 (docs/).
    파일이 없는 종류는 단추를 아예 그리지 않는다. 눌러도 아무 일 없는 단추는 두지 않는다. */
 const DOC={
-  'korail-talk':[['보고서 보기','docs/코레일톡_예약관리_개선보고서.pdf'],
+  'korail-talk':[['보고서 보기','docs/코레일톡_예약관리_개선보고서.pdf?v=2'],
                  /* 2026-12-08 (사용자 지정) 상단에서도 바로 — PDF 가 없어 상세 안의 화면설계서 뷰어(#sdv)를 연다 */
                  ['화면설계서 보기','#sd','sd']],
   /* 2026-11-23 웹 쇼잉 — 실제로 돌아가는 사이트라 문서 단추와 테두리로 구분한다 */
