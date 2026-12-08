@@ -17,6 +17,7 @@
      경력 설명 문장은 짧은 낱말로 줄였다(이력서 원문은 그대로).
      옛 .skill-cards 격자 규칙이 닿지 않게 그릴 자리의 class 를 .sk 로 바꿔 단다.
      모양은 tokens.css 맨 뒤 `역량 · 경험` 절.
+   2026-12-09 (사용자 지정) 묶음 라벨(TOOL 03 · AI 04)을 뺌 — 두 묶음 사이 간격으로만 나눈다.
    ══════════════════════════════════════════════════════════════ */
 const skillTools = [
   { group: 'TOOL', items: [
@@ -52,7 +53,6 @@ if (skillHost) {
   let n = 0;
   const tools = skillTools.map((g) => `
     <div class="sk-group" style="--n:${g.items.length}">
-      <p class="sk-group__k">${g.group}<span>${pad2(g.items.length)}</span></p>
       <ul class="sk-tiles">${g.items.map((t) => `
         <li class="sk-tile"><span class="sk-tile__no">${pad2(++n)}</span><b>${t.name}</b><span class="sk-tile__use">${segs(t.use)}</span></li>`).join('')}
       </ul>

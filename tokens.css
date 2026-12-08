@@ -510,8 +510,8 @@ strong,b{font-weight:600;}
 .sk-tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--s2);
   margin:0;padding:0;list-style:none;}
 .sk-tile{display:flex;flex-direction:column;min-height:184px;padding:var(--s4);
-  background:var(--surface);border-radius:var(--r-outer);transition:background-color .2s ease;}
-.sk-tile:hover{background:var(--surface-2);}
+  background:var(--surface);border-radius:var(--r-outer);}
+/* 2026-12-09 (사용자 지정) 눌리지 않는 타일이라 호버 색 바뀜을 뺌 — 누를 수 있는 것처럼 보였다 */
 .sk-tile__no{font-size:var(--t-label);color:var(--ink-3);font-variant-numeric:tabular-nums;}
 .sk-tile b{margin-top:var(--s5);font-size:var(--t-title);font-weight:var(--fw-strong);
   letter-spacing:var(--ls-tight);line-height:1.2;color:var(--ink);}
@@ -588,3 +588,14 @@ strong,b{font-weight:600;}
    어두운 썸네일(롯데시네마 · MOULD · LET'S SYNC · CHECKMATE)에서 위 모서리가 각져 보였다.
    목록 카드(.project-card__thumb)와 상세 하단 다른 프로젝트(.op-media) 모두 카드와 같은 값으로 위만 둥글게. */
 .project-card__thumb,.op-media{border-radius:var(--r-outer) var(--r-outer) 0 0;overflow:hidden}
+
+/* 2026-12-09 (사용자 지정) 메인 AWARDS 강조 — 소개 쪽 수상 줄과 같은 트로피를 앞에 두고 상 이름만 굵게 */
+.about__facts dd .aw{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:10px;align-items:start;word-break:keep-all}
+.about__facts dd .aw + .aw{margin-top:8px}
+.about__facts dd .aw-i{width:20px;height:20px;margin-top:2px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.about__facts dd .aw strong{font-weight:var(--fw-strong)}
+/* 묶음 라벨을 뺐으니 휴대폰 두 칸 배열에서 Excel 옆이 비지 않게 일곱 장을 한 줄기로 흘린다 */
+@media (max-width:760px){
+  .sk-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);}
+  .sk-group,.sk-tiles{display:contents;}
+}
