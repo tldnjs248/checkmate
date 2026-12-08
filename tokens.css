@@ -583,3 +583,8 @@ strong,b{font-weight:600;}
 .project-card__link:hover .project-card__mark{opacity:.92}
 .detail-cover.is-mark{display:grid;place-items:center;background:var(--ink);color:#fff}
 .detail-cover.is-mark span{font-size:clamp(36px,4vw,72px);font-weight:700;letter-spacing:.04em}
+
+/* 2026-12-09 (사용자 지적) 카드 그림 모서리 — 카드는 4px 로 둥근데 그림 칸이 0 이라
+   어두운 썸네일(롯데시네마 · MOULD · LET'S SYNC · CHECKMATE)에서 위 모서리가 각져 보였다.
+   목록 카드(.project-card__thumb)와 상세 하단 다른 프로젝트(.op-media) 모두 카드와 같은 값으로 위만 둥글게. */
+.project-card__thumb,.op-media{border-radius:var(--r-outer) var(--r-outer) 0 0;overflow:hidden}
