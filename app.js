@@ -180,7 +180,7 @@ document.querySelector('#work').innerHTML = `
     ${WORK.map((w, i) => `
     <article class="work__entry" id="work-${i}">
       <a class="work__media" href="${href(w.id)}" tabindex="-1" aria-hidden="true">
-        <img src="images/${w.id}-wide.jpg?v=214" alt=""${i === 0 ? '' : ' loading="lazy"'} decoding="async">
+        <img src="images/${w.id}-wide.jpg?v=215" alt=""${i === 0 ? '' : ' loading="lazy"'} decoding="async">
         ${motion(w.id)}
       </a>
       <div class="work__head">
