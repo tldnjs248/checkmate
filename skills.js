@@ -79,7 +79,7 @@ if (skillHost) {
       <div class="sk-groups">${tools}</div>
     </section>
     <section class="sk-blk" aria-label="교내활동과 경력">
-      <h3 class="sk-blk__k">EXPERIENCE<span class="sk-legend"><i>교내</i><i class="is-career">경력</i></span></h3>
+      <h3 class="sk-blk__k">EXPERIENCE</h3>
       <ol class="sk-tl">${rows}</ol>
     </section>`;
 }

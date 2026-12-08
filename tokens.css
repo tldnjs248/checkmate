@@ -572,3 +572,7 @@ strong,b{font-weight:600;}
 .sk-tl{margin-top:var(--s3);}
 .sk-row.is-first:not(:first-child){border-top:0;margin-top:0;}
 @media (max-width:760px){.sk-blk__k{font-size:var(--t-title);}}
+/* 2026-12-08 (사용자 지정) — 범례는 걷고, 교내 / 경력 꼬리표는 단추 모양 없이 회색 글자로 */
+.sk-row__kind,.sk-row__kind.is-career{height:auto;padding:0;border:0;background:none;
+  font-size:var(--t-small);color:var(--ink-3);}
+@media (max-width:760px){.sk-row__kind,.sk-row__kind.is-career{height:auto;padding:0;font-size:13px;}}
