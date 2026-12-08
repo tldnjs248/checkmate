@@ -193,6 +193,7 @@ document.documentElement.dataset.project=project.id;
    띠 사진도 전부 18:7 로 다시 만들어서 한 군데도 잘리지 않는다. */
 const COVER=new Set(['lotte-cinema','korail-talk','mould','dmd-graduation']);
 if(COVER.has(project.id)){const c=document.querySelector('#detail-cover');c.className='detail-cover has-image';c.innerHTML=`<img src="images/${project.id}-band.jpg" alt="" decoding="async">`;}
+else{/* 2026-12-08 QA — 커버 사진이 없는 프로젝트(CHECKMATE)는 '이미지 준비 중' 대신 다른 프로젝트 카드(.op-ph)와 같은 검정 이름 판 */const c=document.querySelector('#detail-cover');c.className='detail-cover is-mark';c.innerHTML=`<span>${project.title.split('|')[0].trim()}</span>`;}
 document.querySelector('#project-number').textContent=project.number;document.querySelector('#detail-title').textContent=project.title;document.querySelector('#detail-summary').textContent=project.summary;document.title=`${project.title} — SIWON JOO`;
 /* 산출물 — 2026-11-20 프로젝트마다 실제 파일을 붙였다 (docs/).
    파일이 없는 종류는 단추를 아예 그리지 않는다. 눌러도 아무 일 없는 단추는 두지 않는다. */
@@ -298,7 +299,7 @@ document.querySelector('#other-projects-list').innerHTML=projects
   .filter(item=>item.id!==project.id)
   .map(item=>{
     const name=item.title.split('|')[0].trim();
-    const media=OP_IMG[item.id]?`<img src="images/${item.id}-${OP_IMG[item.id]}.jpg?v=208" alt="" loading="lazy" decoding="async">`:`<span class="op-ph">${name}</span>`;
+    const media=OP_IMG[item.id]?`<img src="images/${item.id}-${OP_IMG[item.id]}.jpg?v=209" alt="" loading="lazy" decoding="async">`:`<span class="op-ph">${name}</span>`;
     return `
     <article class="op-card">
       <a class="op-link" href="project-detail.html?project=${item.id}" aria-label="${name} 상세 페이지로 이동">

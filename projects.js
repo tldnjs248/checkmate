@@ -85,7 +85,7 @@ const COVER = new Set(['lotte-cinema', 'korail-talk', 'mould', 'dmd-graduation']
    아래 프로젝트는 4:3 로 따로 만든 사진이 있어 잘리지 않고 제 크기로 들어간다.
    없는 프로젝트는 메인과 같은 -wide.jpg 를 그대로 쓴다. (2026-11-18 사용자 지정) */
 const CARD = new Set(['korail-talk', 'dmd-graduation']);
-const cover = (id) => `images/${id}${CARD.has(id) ? '-card' : '-wide'}.jpg?v=208`; /* 그림을 같은 이름으로 바꿔 끼울 때 캐시를 넘기려 판 번호를 붙인다 */
+const cover = (id) => `images/${id}${CARD.has(id) ? '-card' : '-wide'}.jpg?v=209`; /* 그림을 같은 이름으로 바꿔 끼울 때 캐시를 넘기려 판 번호를 붙인다 */
 
 const state = { type: 'all', output: 'all' };
 const grid = document.querySelector('#project-grid');
@@ -150,7 +150,7 @@ function render() {
       <article class="project-card">
         <a class="project-card__link" href="project-detail.html?project=${project.id}" aria-label="${project.name} 상세 페이지로 이동">
           <div class="project-card__thumb">
-            ${COVER.has(project.id) ? `<img class="project-card__img" src="${cover(project.id)}" alt="" loading="lazy" decoding="async">` : '<span class="project-card__ph">이미지 준비 중입니다</span>'}
+            ${COVER.has(project.id) ? `<img class="project-card__img" src="${cover(project.id)}" alt="" loading="lazy" decoding="async">` : `<span class="project-card__mark">${project.name.split("|")[0].trim()}</span>`}
             <span class="project-card__index">${String(index + 1).padStart(2, '0')}</span>
             <span class="project-card__view">VIEW PROJECT ↗</span>
           </div>

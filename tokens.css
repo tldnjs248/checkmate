@@ -576,3 +576,10 @@ strong,b{font-weight:600;}
 .sk-row__kind,.sk-row__kind.is-career{height:auto;padding:0;border:0;background:none;
   font-size:var(--t-small);color:var(--ink-3);}
 @media (max-width:760px){.sk-row__kind,.sk-row__kind.is-career{height:auto;padding:0;font-size:13px;}}
+/* 2026-12-08 QA — 커버 사진이 없는 프로젝트의 자리. '이미지 준비 중' 글을 걷고
+   상세 하단 다른 프로젝트 카드(.op-ph)와 같은 검정 이름 판으로 */
+.project-card__mark{position:absolute;inset:0;display:grid;place-items:center;background:var(--ink);
+  color:#fff;font-size:clamp(22px,2vw,32px);font-weight:700;letter-spacing:.04em;transition:opacity .18s ease}
+.project-card__link:hover .project-card__mark{opacity:.92}
+.detail-cover.is-mark{display:grid;place-items:center;background:var(--ink);color:#fff}
+.detail-cover.is-mark span{font-size:clamp(36px,4vw,72px);font-weight:700;letter-spacing:.04em}
