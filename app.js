@@ -190,12 +190,12 @@ document.querySelector('#work').innerHTML = `
       <p class="work__desc">${w.description}</p>
       <dl class="work__blocks">
         ${w.blocks.map(([key, label, lines]) => `
-        <div${key === "CHECK" || key === "MOVE" ? " class=\"is-fold\"" : ""}>
+        <div class="is-fold">
           <dt><b>${key}</b><span>${label}</span></dt>
           <dd>${lines.map((t) => `<p>${t}</p>`).join('')}</dd>
         </div>`).join('')}
       </dl>
-      <button class="work__more" type="button" aria-expanded="false"><span>확인한 문제 · 결정적인 수 보기</span><i aria-hidden="true"></i></button>
+      <button class="work__more" type="button" aria-expanded="false"><span>자세히 보기</span><i aria-hidden="true"></i></button>
     </article>`).join('')}
   </div>`;
 
@@ -289,13 +289,14 @@ if ('onscrollend' in window) {
   addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(snapNearest, 140); }, { passive: true });
 }
 
-/* 휴대폰에서 접어 둔 CHECK · MOVE 펴기 (2026-12-06, mobile.css 5) */
+/* 휴대폰에서 접어 둔 블록 펴기 (2026-12-06, mobile.css 5)
+   2026-12-08 (사용자 지정) 담당 역할(POSITION) · 결과(CHECKMATE)도 접는다 — 휴대폰에서는 제목 · 설명만 보이고 나머지는 자세히 보기로 */
 document.querySelectorAll(".work__more").forEach((btn) => {
   btn.addEventListener("click", () => {
     const entry = btn.closest(".work__entry");
     const open = entry.classList.toggle("is-open");
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.querySelector("span").textContent = open ? "접기" : "확인한 문제 · 결정적인 수 보기";
+    btn.querySelector("span").textContent = open ? "접기" : "자세히 보기";
   });
 });
 

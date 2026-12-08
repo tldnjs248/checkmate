@@ -299,7 +299,7 @@ document.querySelector('#other-projects-list').innerHTML=projects
   .filter(item=>item.id!==project.id)
   .map(item=>{
     const name=item.title.split('|')[0].trim();
-    const media=OP_IMG[item.id]?`<img src="images/${item.id}-${OP_IMG[item.id]}.jpg?v=209" alt="" loading="lazy" decoding="async">`:`<span class="op-ph">${name}</span>`;
+    const media=OP_IMG[item.id]?`<img src="images/${item.id}-${OP_IMG[item.id]}.jpg?v=210" alt="" loading="lazy" decoding="async">`:`<span class="op-ph">${name}</span>`;
     return `
     <article class="op-card">
       <a class="op-link" href="project-detail.html?project=${item.id}" aria-label="${name} 상세 페이지로 이동">
