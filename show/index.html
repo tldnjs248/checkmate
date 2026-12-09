@@ -119,27 +119,64 @@ b,strong{font-weight:700}
 #s3 .big{font-size:var(--t-display);line-height:1.25;font-weight:700;letter-spacing:-.04em}
 #s3 .over{font-size:64px;line-height:1.3;font-weight:700;letter-spacing:-.04em}
 #s3 .over em{font-style:normal;box-shadow:inset 0 -18px 0 var(--surface-2)}
-#s3 .stat{position:absolute;left:140px;top:250px;width:760px;text-align:left}
-#s3 .stat .lb{font-size:var(--t-label);font-weight:600;color:var(--ink-3)}
-#s3 .num{display:flex;align-items:baseline;gap:18px;margin-top:10px}
-#s3 .num b{font-size:240px;line-height:1;font-weight:700;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-#s3 .num span{font-size:64px;font-weight:700;color:var(--ink-3);letter-spacing:-.03em}
-#s3 .stat p{margin-top:28px;font-size:var(--t-sub);line-height:1.45;font-weight:600;letter-spacing:-.025em;color:var(--ink-2)}
-#s3 .stat p b{box-shadow:inset 0 -14px 0 var(--surface-2)}
-#s3 .ticks{display:flex;gap:10px;margin-top:44px;transform:perspective(900px) rotateX(24deg);transform-origin:0 100%;transform-style:preserve-3d}
-#s3 .ticks i{width:44px;height:44px;border-radius:3px;border:1px solid var(--line);background:var(--surface-2);transform:scale(.6);opacity:0;transition:transform .7s var(--spring),opacity .4s,background .5s,border-color .5s,box-shadow .7s var(--e)}
-#s3.b2 .ticks i{transform:none;opacity:1;transition-delay:calc(.5s + var(--i) * 60ms)}
-#s3.b2 .ticks i.k{background:var(--ink);border-color:var(--ink);transform:translateY(-10px);box-shadow:0 18px 16px -8px rgba(10,10,10,.28)}
-#s3 .ticks i{box-shadow:0 0 0 transparent}
-#s3 .qcard{position:absolute;left:1000px;top:250px;width:780px;padding:64px 64px 56px;background:var(--paper);border:1px solid var(--line);border-radius:4px;text-align:left;box-shadow:0 2px 6px rgba(10,10,10,.04),0 60px 100px -40px rgba(10,10,10,.26)}
-#s3 .qcard.r.v{transform:perspective(1600px) rotateY(-11deg) rotateX(4deg);animation:floaty 7s ease-in-out infinite}
-@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -14px}}
-#s3 .stat{transform:perspective(1600px) rotateY(6deg);transform-origin:0 50%}
-#s3 .qcard .lb{font-size:var(--t-label);font-weight:600;color:var(--ink-3)}
-#s3 .qcard q{display:block;margin-top:24px;quotes:none;font-size:52px;line-height:1.3;font-weight:700;letter-spacing:-.04em}
-#s3 .qcard cite{display:block;margin-top:32px;font-style:normal;font-size:var(--t-small);font-weight:600;color:var(--ink-3)}
-#s3 .qcard .more{margin-top:36px;padding-top:28px;border-top:1px solid var(--line);font-size:var(--t-body);line-height:1.55;color:var(--ink-2)}
-#s3 .qcard .more span{display:block;margin-top:6px;font-size:var(--t-label);font-weight:600;color:var(--ink-3)}
+/* 바뀌는 카드 — 떠 있는 한 장, 면이 위로 넘어간다 */
+#s3 .mcard{position:absolute;left:140px;top:150px;width:1640px;height:760px;perspective:2200px}
+#s3 .mcard.r.sp.v{transform:none;animation:floaty 8s ease-in-out infinite}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -12px}}
+#s3 .face{position:absolute;inset:0;display:grid;grid-template-columns:760px 1fr;gap:64px;align-items:start;padding:72px 76px;background:var(--paper);border:1px solid var(--line);border-radius:4px;text-align:left;
+  box-shadow:0 2px 6px rgba(10,10,10,.04),0 70px 120px -50px rgba(10,10,10,.28);
+  transform-origin:50% 50% -260px;backface-visibility:hidden;opacity:0;transform:rotateX(-70deg);transition:transform 1.15s var(--e),opacity .6s var(--e)}
+#s3.b2 .f1{opacity:1;transform:none}
+#s3.b3 .f1{opacity:0;transform:rotateX(70deg)}
+#s3.b3 .f2{opacity:1;transform:none}
+#s3.b4 .f2{opacity:0;transform:rotateX(70deg)}
+#s3.b4 .f3{opacity:1;transform:none}
+#s3 .face .lb{font-size:var(--t-label);font-weight:600;color:var(--ink-3);letter-spacing:.01em}
+#s3 .face .lb span{margin-left:12px;color:var(--ink);font-variant-numeric:tabular-nums}
+#s3 .face h3{margin-top:20px;font-size:64px;line-height:1.25;font-weight:700;letter-spacing:-.045em;word-break:keep-all}
+#s3 .face h3 em{font-style:normal;box-shadow:inset 0 -16px 0 var(--surface-2)}
+#s3 .num{display:flex;align-items:baseline;gap:14px;margin-top:40px}
+#s3 .num b{font-size:132px;line-height:1;font-weight:700;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+#s3 .num span{font-size:44px;font-weight:700;color:var(--ink-3);letter-spacing:-.03em}
+#s3 .sub{margin-top:18px;font-size:var(--t-body);line-height:1.5;font-weight:600;letter-spacing:-.02em;color:var(--ink-2)}
+#s3 .sub b{box-shadow:inset 0 -10px 0 var(--surface-2)}
+#s3 .ticks{display:flex;gap:9px;margin-top:30px;transform:perspective(900px) rotateX(24deg);transform-origin:0 100%;transform-style:preserve-3d}
+#s3 .ticks i{width:38px;height:38px;border-radius:3px;border:1px solid var(--line);background:var(--surface-2);transform:scale(.6);opacity:0;box-shadow:0 0 0 transparent;transition:transform .7s var(--spring),opacity .4s,background .5s,border-color .5s,box-shadow .7s var(--e)}
+#s3.b2 .ticks i{transform:none;opacity:1;transition-delay:calc(.7s + var(--i) * 60ms)}
+#s3.b2 .ticks i.k{background:var(--ink);border-color:var(--ink);transform:translateY(-8px);box-shadow:0 16px 14px -8px rgba(10,10,10,.28)}
+#s3 .quote{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:56px 56px;background:var(--surface);border-radius:4px}
+#s3 .quote q{display:block;margin-top:20px;quotes:none;font-size:44px;line-height:1.3;font-weight:700;letter-spacing:-.04em;word-break:keep-all}
+#s3 .quote cite{display:block;margin-top:26px;font-style:normal;font-size:var(--t-small);font-weight:600;color:var(--ink-3)}
+#s3 .quote .more{margin-top:32px;padding-top:26px;border-top:1px solid var(--line);font-size:var(--t-body);line-height:1.55;color:var(--ink-2)}
+#s3 .quote .more span{display:block;margin-top:6px;font-size:var(--t-label);font-weight:600;color:var(--ink-3)}
+/* 2 — 수많은 회색 포트폴리오 사이에서 하나만 먹색으로 떠오른다 */
+#s3 .crowd{align-self:center;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;transform:perspective(1200px) rotateX(18deg) rotateY(-10deg)}
+#s3 .crowd i{height:72px;border-radius:3px;background:var(--surface-2);transition:background .6s,transform .8s var(--spring),box-shadow .8s var(--e)}
+#s3 .crowd i.me{background:var(--ink);color:var(--invert);font-style:normal;font-size:var(--t-label);font-weight:700;display:flex;align-items:flex-end;padding:0 0 10px 12px}
+#s3.b3 .crowd i.me{transform:translateY(-14px) scale(1.06);box-shadow:0 26px 24px -12px rgba(10,10,10,.35);transition-delay:.9s}
+#s3 .crowd i.me{transform:none;box-shadow:0 0 0 transparent}
+/* 3 — 결과물과 과정이 나란히 */
+#s3 .both{align-self:center;position:relative;height:500px;perspective:1400px}
+#s3 .both figure{position:absolute;width:440px;height:330px;border-radius:4px;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 40px 70px -30px rgba(10,10,10,.3)}
+#s3 .both .res{left:0;top:0;transform:rotateY(14deg)}
+#s3 .both .res img{width:100%;height:100%;object-fit:cover;display:block}
+#s3 .both .pro{right:0;bottom:0;padding:44px 40px;background:var(--surface);transform:rotateY(-14deg)}
+#s3 .both .pro i{display:block;height:14px;margin-bottom:22px;border-radius:2px;background:var(--line)}
+#s3 .both .pro i:nth-child(1){width:60%;background:var(--ink-3)}#s3 .both .pro i:nth-child(3){width:80%}#s3 .both .pro i:nth-child(5){width:45%}
+#s3 .both figcaption{position:absolute;left:20px;bottom:18px;padding:6px 12px;border-radius:3px;background:var(--ink);color:var(--invert);font-size:var(--t-label);font-weight:700}
+
+/* ③-2 세 방향 — 원호 모양으로 떠 있는 카드 */
+#s3b .dspace{position:absolute;inset:0;perspective:1300px;perspective-origin:50% 60%}
+#s3b .dpos{position:absolute;left:var(--x);top:420px;width:520px;transform-style:preserve-3d;transform:translateZ(var(--z)) rotateY(var(--ry))}
+#s3b .bob{animation:bob var(--t) ease-in-out infinite;animation-delay:calc(var(--t) * -.4)}
+#s3b .dcard{height:440px;padding:44px 46px;border-radius:4px;background:var(--paper);border:1px solid var(--line);text-align:left;
+  box-shadow:0 2px 6px rgba(10,10,10,.04),0 50px 90px -34px rgba(10,10,10,.25)}
+#s3b .dcard.r{transform:translateY(70px) scale(.9)}
+#s3b .dcard.r.v{transform:none;transition:opacity .9s var(--e),transform 1.4s var(--spring),filter 1s var(--e)}
+#s3b .dn{display:block;font-size:var(--t-label);font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+#s3b h4{margin-top:16px;margin-bottom:auto;font-size:44px;line-height:1.2;font-weight:700;letter-spacing:-.04em}
+#s3b .dcard{display:flex;flex-direction:column}
+#s3b .dcard p{font-size:var(--t-body);line-height:1.5;font-weight:500;color:var(--ink-2);word-break:keep-all;padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
 
 /* ④ 나의 수 — 답 카드 → 세 타일 */
 /* 공간 — 원근 · 천천히 도는 카메라 · 옅은 체스판 바닥 · 멀수록 흐림 */
@@ -230,7 +267,7 @@ b,strong{font-weight:700}
 
   <header class="hd" id="hd">
     <p class="brand"><b>CHECKMATE</b><span>주시원</span></p>
-    <nav class="nav" id="nav"><span>질문</span><span>문제</span><span>나의 수</span><span>컨셉</span></nav>
+    <nav class="nav" id="nav"><span>질문</span><span>문제</span><span>방향</span><span>나의 수</span><span>컨셉</span></nav>
   </header>
 
   <!-- ① 이 판, 누가 잘 둔 걸까요 -->
@@ -278,7 +315,7 @@ b,strong{font-weight:700}
   </section>
 
   <!-- ③ 포트폴리오도 똑같습니다 -->
-  <section class="sc" id="s3" data-ch="1" data-beats="2">
+  <section class="sc" id="s3" data-ch="1" data-beats="4">
     <div class="layer">
       <p class="big r" data-out="1">포트폴리오도 똑같습니다.</p>
       <div class="grid" data-keep-out="2" id="grid3">
@@ -293,23 +330,66 @@ b,strong{font-weight:700}
     <div class="layer">
       <p class="over r" data-b="1" data-out="2">완성된 화면만으로는<br>제가 <em>어떻게 생각하고 일하는지</em><br>보이지 않습니다.</p>
     </div>
-    <div class="stat">
-      <p class="lb r" data-b="2">기획 · UX 채용 공고</p>
-      <div class="num r" data-b="2" style="--d:1"><b data-v="0,0,8">0</b><span>/ 11</span></div>
-      <p class="r" data-b="2" style="--d:2">포트폴리오를 요구한 공고 11곳 중 8곳이<br>결과물보다 <b>판단 과정</b>을 물었습니다.</p>
-      <div class="ticks" id="ticks"></div>
+    <!-- 카드 한 장이 Enter 마다 위로 넘어가며 바뀐다: 왜 → 기억 → 잘 보여야 -->
+    <div class="mcard r sp" data-b="2" id="mcard">
+      <div class="face f1">
+        <div class="col">
+          <p class="lb">포트폴리오가 해야 할 일 <span>1 / 3</span></p>
+          <h3>기업은 <em>‘왜?’</em>를<br>알고 싶어 합니다.</h3>
+          <div class="num"><b data-v="0,0,8,8,8">0</b><span>/ 11</span></div>
+          <p class="sub">포트폴리오를 요구한 공고 11곳 중 8곳이<br>결과물보다 <b>판단 과정</b>을 물었습니다.</p>
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="quote">
+          <p class="lb">공고 원문</p>
+          <q>‘왜 그렇게 판단하였는지’를 포함해 소개해주세요.</q>
+          <cite>카카오엔터테인먼트 · 서비스 기획</cite>
+          <p class="more">“어떤 문제가 왜 발생했는지 … 고민했던 흔적들을 담아주세요.”<span>자란다 · UX 기획</span></p>
+        </div>
+      </div>
+      <div class="face f2">
+        <div class="col">
+          <p class="lb">포트폴리오가 해야 할 일 <span>2 / 3</span></p>
+          <h3>수많은 포트폴리오 중,<br>저를 <em>기억</em>시켜야 합니다.</h3>
+        </div>
+        <div class="crowd" id="crowd"></div>
+      </div>
+      <div class="face f3">
+        <div class="col">
+          <p class="lb">포트폴리오가 해야 할 일 <span>3 / 3</span></p>
+          <h3>결과물과 과정 모두<br><em>잘 보여야</em> 합니다.</h3>
+        </div>
+        <div class="both">
+          <figure class="res"><img src="img/korail-talk-card.jpg" alt=""><figcaption>결과물</figcaption></figure>
+          <figure class="pro"><i></i><i></i><i></i><i></i><i></i><figcaption>과정</figcaption></figure>
+        </div>
+      </div>
     </div>
-    <div class="qcard r sp" data-b="2" style="--d:4">
-      <p class="lb">공고 원문</p>
-      <q>‘왜 그렇게 판단하였는지’를 포함해 소개해주세요.</q>
-      <cite>카카오엔터테인먼트 · 서비스 기획</cite>
-      <p class="more">“어떤 문제가 왜 발생했는지 … 고민했던 흔적들을 담아주세요.”<span>자란다 · UX 기획</span></p>
+    <p class="src r" data-b="2" data-out="3">출처 · 원티드 · 그리팅의 서비스 기획 · UX 기획 · PM 공고 21건 본문 직접 열람 — 그중 포트폴리오를 요구한 11건 기준 (2022–2026 게시)</p>
+  </section>
+
+  <!-- ③-2 그래서 가져갈 세 가지 방향 -->
+  <section class="sc" id="s3b" data-ch="2" data-beats="0">
+    <div class="sh">
+      <span class="no r">01</span>
+      <p class="lb r" style="--d:1">DIRECTION</p>
+      <h2 class="r" style="--d:2">그래서, 세 가지 방향을 세웠습니다</h2>
     </div>
-    <p class="src r" data-b="2">출처 · 원티드 · 그리팅의 서비스 기획 · UX 기획 · PM 공고 21건 본문 직접 열람 — 그중 포트폴리오를 요구한 11건 기준 (2022–2026 게시)</p>
+    <div class="dspace">
+      <div class="dpos" style="--x:140px;--z:-90px;--ry:20deg;--t:7s"><div class="bob"><div class="dcard r" style="--d:4">
+        <span class="dn">01</span><h4>컨셉</h4>
+        <p>나의 특성이 드러나는 명확한 아이덴티티 구축</p><p>역량 · 작업 태도를 바탕으로 나만의 컨셉 도출</p></div></div></div>
+      <div class="dpos" style="--x:700px;--z:40px;--ry:0deg;--t:8s"><div class="bob"><div class="dcard r" style="--d:6">
+        <span class="dn">02</span><h4>콘텐츠 구성</h4>
+        <p>서로 다른 강점을 보여주는 대표 프로젝트</p><p>관심 회사군에 맞는 역량과 방향성을 선별하여 구성</p></div></div></div>
+      <div class="dpos" style="--x:1260px;--z:-90px;--ry:-20deg;--t:7.5s"><div class="bob"><div class="dcard r" style="--d:8">
+        <span class="dn">03</span><h4>선정 매체 · 웹사이트</h4>
+        <p>사이트 자체로 UX/UI 역량 강조</p><p>빠른 탐색이 쉽고 다양한 미디어 활용 가능</p></div></div></div>
+    </div>
   </section>
 
   <!-- ④ 저는 어떤 수를 두는 사람일까요 -->
-  <section class="sc" id="s4" data-ch="2" data-beats="3">
+  <section class="sc" id="s4" data-ch="3" data-beats="3">
     <div class="sh">
       <span class="no r">02</span>
       <p class="lb r" style="--d:1">ASKED 11 PEOPLE</p>
@@ -339,7 +419,7 @@ b,strong{font-weight:700}
   </section>
 
   <!-- ⑤ CHECK + MATE → CHECKMATE -->
-  <section class="sc still" id="s5" data-ch="3" data-beats="1">
+  <section class="sc still" id="s5" data-ch="4" data-beats="1">
     <img class="bg" src="media/wide.png" alt="" onerror="this.remove()">
     <div class="sh">
       <span class="no">02</span>
@@ -380,6 +460,8 @@ document.querySelectorAll('.tile .sq').forEach(el => {
   const n = +el.dataset.n;
   el.innerHTML = Array.from({length:11}, (_, i) => `<i class="${i < n ? 'f' : ''}" style="--i:${i}"></i>`).join('');
 });
+/* ③ 2면 — 포트폴리오 35장 중 하나 */
+$('#crowd').innerHTML = Array.from({length:35}, (_, i) => i === 17 ? '<i class="me">주시원</i>' : '<i></i>').join('');
 /* 화살표 길이 */
 document.querySelectorAll('#s2 .mv path:not(.tip)').forEach(p => p.style.setProperty('--l', (p.getTotalLength() + .1).toFixed(2)));
 
