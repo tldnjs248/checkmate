@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CHECKMATE — 발표 웹 쇼잉</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="media/hero_first.webp?v=4" fetchpriority="high">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 발표 앞부분 웹 쇼잉 v3 — 2026-12-09
    대본: 이 판 누가 잘 뒀을까 → 기보 → 포트폴리오도 같다 → 나는 어떤 수를 두나 → CHECKMATE → 그래서 이렇게 만들었다 → 시연
@@ -173,7 +175,7 @@ b,strong{font-weight:700}
 #s3b .dcard{height:440px;padding:44px 46px;border-radius:4px;background:var(--paper);border:1px solid var(--line);text-align:left;
   box-shadow:0 2px 6px rgba(10,10,10,.04),0 50px 90px -34px rgba(10,10,10,.25)}
 #s3b .dcard.r{transform:translateY(70px) scale(.9)}
-#s3b .dcard.r.v{transform:none;transition:opacity .9s var(--e),transform 1.4s var(--spring),filter 1s var(--e)}
+#s3b .dcard.r.v{transform:none;transition:opacity .6s var(--e),transform .9s var(--spring),filter .6s var(--e)}
 #s3b .dn{display:block;font-size:var(--t-label);font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
 #s3b h4{margin-top:16px;margin-bottom:auto;font-size:44px;line-height:1.2;font-weight:700;letter-spacing:-.04em}
 #s3b .dcard{display:flex;flex-direction:column}
@@ -189,6 +191,7 @@ b,strong{font-weight:700}
   -webkit-mask-image:radial-gradient(50% 50% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(50% 50% at 50% 30%,#000,transparent 75%);opacity:.9}
 #s4 .pos{position:absolute;left:var(--x);top:var(--y);width:340px;transform-style:preserve-3d;transform:translateZ(var(--z)) rotateY(var(--ry)) rotateX(var(--rx,0deg))}
 #s4 .pos.big{width:520px}
+#s4 .bob,#s3b .bob,#s4 .world{will-change:transform}
 #s4 .bob{animation:bob var(--t) ease-in-out infinite;animation-delay:calc(var(--t) * -.37)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 #s4 .card{padding:26px 30px 30px;border-radius:4px;background:var(--paper);border:1px solid var(--line);text-align:left;
@@ -206,8 +209,8 @@ b,strong{font-weight:700}
 #s4 .card .who{transition:opacity .6s var(--e)}
 #s4.b1 mark{background:var(--ink);color:var(--invert)}
 #s4 .card.r{transform:translateY(60px) scale(.9)}
-#s4 .card.r.v{transform:none;transition:opacity .9s var(--e),transform 1.4s var(--spring),filter 1s var(--e),background 1.1s var(--e) .25s,border-color 1.1s var(--e) .25s,box-shadow 1.1s var(--e) .25s}
-#s4 .far .card.r.v{filter:blur(2.2px);opacity:.72}
+#s4 .card.r.v{transform:none;transition:opacity .6s var(--e),transform .9s var(--spring),filter .7s var(--e),background 1.1s var(--e) .25s,border-color 1.1s var(--e) .25s,box-shadow 1.1s var(--e) .25s}
+#s4 .far .card.r.v{filter:blur(1.4px);opacity:.75}
 #s4.b1 .far .card.r.v{filter:blur(0);opacity:1}
 .tiles{position:absolute;left:140px;top:400px;width:1640px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .tile{position:relative;height:380px;padding:40px 44px;border-radius:4px;background:var(--ink);color:var(--invert);text-align:left;overflow:hidden}
@@ -273,18 +276,18 @@ b,strong{font-weight:700}
 
   <!-- ① 이 판, 누가 잘 둔 걸까요 -->
   <section class="sc still" id="s1" data-ch="0" data-beats="1">
-    <video class="media" id="v1" src="media/hero.mp4?v=3" muted playsinline preload="auto"></video>
+    <video class="media" id="v1" src="media/hero.mp4?v=4" poster="media/hero_first.webp?v=4" muted playsinline preload="auto"></video>
     <div class="say">
-      <p class="a r" data-w="1.6">결정적인 결과, 어떻게 나온 걸까요?</p>
+      <p class="a r" data-w="1">결정적인 결과, 어떻게 나온 걸까요?</p>
       <p class="b r" data-b="1">마지막 장면만 봐서는 알 수 없습니다.</p>
     </div>
   </section>
 
   <!-- ② 기보 -->
   <section class="sc still" id="s2" data-ch="0" data-beats="2">
-    <video class="media" id="v2" src="media/rise.mp4?v=3" poster="media/hero_last.png?v=3" muted playsinline preload="auto"></video>
+    <video class="media" id="v2" data-src="media/rise.mp4?v=4" poster="media/hero_last.webp?v=4" muted playsinline preload="auto"></video>
     <div class="top">
-      <img class="media" src="media/rise_last.png?v=3" alt="">
+      <img class="media" src="media/rise_last.webp?v=4" alt="">
       <svg class="arrows" viewBox="0 0 8 8" aria-hidden="true">
         <defs>
           <marker id="hw" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker>
@@ -323,9 +326,9 @@ b,strong{font-weight:700}
         <figure class="r" style="--d:1" data-out="2"><img src="img/korail-talk-card.jpg" alt=""></figure>
         <figure class="r" style="--d:2" data-out="2"><img src="img/mould-wide.jpg" alt=""></figure>
         <figure class="r" style="--d:3" data-out="2"><img src="img/lotte-cinema-card.jpg" alt=""></figure>
-        <figure class="r" style="--d:2" data-out="2"><img src="img/thumb-korail-report.png" alt=""></figure>
+        <figure class="r" style="--d:2" data-out="2"><img src="img/thumb-korail-report.webp" alt=""></figure>
         <figure class="r" style="--d:3" data-out="2"><img src="img/dmd-graduation-card.jpg" alt=""></figure>
-        <figure class="r" style="--d:4" data-out="2"><img src="img/thumb-space.png" alt=""></figure>
+        <figure class="r" style="--d:4" data-out="2"><img src="img/thumb-space.webp" alt=""></figure>
       </div>
     </div>
     <div class="layer">
@@ -421,7 +424,7 @@ b,strong{font-weight:700}
 
   <!-- ⑤ CHECK + MATE → CHECKMATE -->
   <section class="sc still" id="s5" data-ch="4" data-beats="1">
-    <img class="bg" src="media/wide.png" alt="" onerror="this.remove()">
+    <img class="bg" src="media/wide.webp" alt="" onerror="this.remove()">
     <div class="sh">
       <span class="no">02</span>
       <p class="lb">ASKED 11 PEOPLE</p>
@@ -483,6 +486,9 @@ function countTo(el, to, wait){
 /* 영상 — 없으면 정지 컷으로 */
 const v1 = $('#v1'), v2 = $('#v2'), s2 = $('#s2');
 function playFrom0(v){ try { v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); } catch (e) {} }
+/* 둘째 영상 — 첫 영상이 다 받아지면(또는 2초 뒤) 받기 시작 */
+let v2go = false; const loadV2 = () => { if (v2go) return; v2go = true; v2.src = v2.dataset.src; v2.preload = 'auto'; v2.load(); };
+v1.addEventListener('canplaythrough', loadV2); setTimeout(loadV2, 2000);
 v2.addEventListener('ended', () => s2.classList.add('ready'));
 v2.addEventListener('error', () => s2.classList.add('ready'));
 v1.addEventListener('error', () => {});
@@ -503,7 +509,7 @@ function render(fwd){
       if (vis && !was) {
         const d = +(el.style.getPropertyValue('--d') || 0);
         const w = el.dataset.w !== undefined ? +el.dataset.w : 0;
-        el.style.transitionDelay = ((entering ? .45 + w : leaving ? .4 : .08) + d * .1) + 's';
+        el.style.transitionDelay = ((entering ? .2 + w : leaving ? .3 : .05) + d * .06) + 's';
       } else if (was) el.style.transitionDelay = '0s';
       el.classList.toggle('v', vis);
       el.classList.toggle('gone', !vis && on && B >= out);
@@ -516,7 +522,7 @@ function render(fwd){
   /* ① · ② 영상 */
   if (cur.id === 's1' && entering) playFrom0(v1);
   if (cur.id === 's2') {
-    if (entering && fwd && !reduce) { s2.classList.remove('ready'); playFrom0(v2); setTimeout(() => s2.classList.add('ready'), 2600); }
+    if (entering && fwd && !reduce) { loadV2(); s2.classList.remove('ready'); playFrom0(v2); setTimeout(() => s2.classList.add('ready'), 2600); }
     else s2.classList.add('ready');
     const wait = entering && fwd ? 2300 : 0;
     document.querySelectorAll('#s2 .mv').forEach(g => {
@@ -618,7 +624,7 @@ addEventListener('keydown', e => {
 
 const m = location.hash.match(/^#(\d+)\.(\d+)$/);
 if (m) { S = Math.min(scenes.length, +m[1]) - 1; B = Math.min(+scenes[S].dataset.beats, +m[2]); }
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => render(true)));
+Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 500))]).then(() => requestAnimationFrame(() => render(true)));
 </script>
 </body>
 </html>
