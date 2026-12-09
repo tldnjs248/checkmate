@@ -206,7 +206,9 @@ const DOC={
            ['웹 쇼잉 보러가기','https://busy-venus-155131.framer.app/','live']],
   'lotte-cinema':[['기획서 보기','docs/롯데시네마_특별관탐색_개선기획서.pdf']],
   /* 2026-12-09 (사용자 지정) CHECKMATE — 기말평가 최종 결과보고서 66장(원본 30MB → 쪽마다 그림으로 다시 그려 5.5MB) */
-  'portfolio-site':[['기획안 보기','docs/CHECKMATE_포트폴리오웹사이트_기획안.pdf?v=1']],
+  'portfolio-site':[['기획안 보기','docs/CHECKMATE_포트폴리오웹사이트_기획안.pdf?v=1'],
+                    /* 2026-12-09 (사용자 지정) 코레일톡처럼 상단에서 바로 상세 안 화면설계서 뷰어(#sdv)를 연다 */
+                    ['화면설계서 보기','#sd','sd']],
   /* 2026-11-21 LET'S SYNC — 원본이 65MB · 74MB 라 쪽마다 그림으로 다시 그려 줄였다 */
   'dmd-graduation':[['기획서 보기','docs/LETSSYNC_졸업전시브랜딩_기획서.pdf'],
                     ['화면설계서 보기','docs/LETSSYNC_졸업전시웹_화면설계서.pdf'],
