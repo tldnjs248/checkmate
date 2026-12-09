@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CHECKMATE — 발표 웹 쇼잉</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="../fonts.css?v=217">
 <link rel="preload" as="image" href="media/hero_first.webp?v=4" fetchpriority="high">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <style>
 /* 발표 앞부분 웹 쇼잉 v3 — 2026-12-09
    대본: 이 판 누가 잘 뒀을까 → 기보 → 포트폴리오도 같다 → 나는 어떤 수를 두나 → CHECKMATE → 그래서 이렇게 만들었다 → 시연
@@ -25,13 +25,13 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#fff;overflow:hidden}
-body{font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:var(--ink);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+body{font-family:Pretendard,"Pretendard Variable",-apple-system,sans-serif;color:var(--ink);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
 .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:var(--paper)}
 b,strong{font-weight:700}
 
 /* ── 사이트와 같은 머리띠 ── */
 .hd{position:absolute;left:0;right:0;top:0;height:80px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 140px;border-bottom:1px solid transparent;transition:border-color .6s,background .6s}
-.hd.line{border-bottom-color:var(--line);background:rgba(255,255,255,.86);backdrop-filter:blur(10px)}
+.hd.line{border-bottom-color:var(--line);background:rgba(255,255,255,.95)}
 .brand{display:flex;gap:10px;align-items:baseline;font-size:var(--t-label);font-weight:600;color:var(--ink-2)}
 .brand b{font-weight:700;letter-spacing:-.01em}
 .nav{display:flex;gap:64px;font-size:var(--t-small);font-weight:500;color:var(--ink-3)}
@@ -52,7 +52,7 @@ b,strong{font-weight:700}
 .abs{position:absolute}
 
 /* 떠오르기 — .r 은 data-b 박자에 나타나고 data-out 박자에 사라진다 */
-.r{opacity:0;transform:translateY(36px);filter:blur(10px);transition:opacity .7s var(--e),transform 1.1s var(--e),filter .9s var(--e)}
+.r{opacity:0;transform:translateY(36px);filter:blur(6px);transition:opacity .7s var(--e),transform 1.1s var(--e),filter .9s var(--e)}
 .r.v{opacity:1;transform:none;filter:blur(0)}
 .r.gone{transform:translateY(-28px);transition-duration:.4s,.55s,.45s}
 .r.sp{transform:translateY(40px) scale(.92)}
@@ -186,7 +186,7 @@ b,strong{font-weight:700}
 #s4 .space{position:absolute;inset:0;perspective:1000px;perspective-origin:50% 55%;pointer-events:none}
 #s4 .world{position:absolute;inset:0;transform-style:preserve-3d;animation:drift 18s ease-in-out infinite}
 @keyframes drift{0%,100%{transform:rotateY(-6deg) rotateX(2deg)}50%{transform:rotateY(6deg) rotateX(-2deg)}}
-#s4 .floor{position:absolute;left:-1040px;top:1000px;width:4000px;height:2400px;transform-origin:50% 0;transform:rotateX(88deg) translateZ(-40px);
+#s4 .floor{position:absolute;left:-240px;top:1000px;width:2400px;height:1400px;transform-origin:50% 0;transform:rotateX(88deg) translateZ(-40px);
   background:repeating-conic-gradient(#EDEDED 0 25%,transparent 0 50%) 0 0/200px 200px;
   -webkit-mask-image:radial-gradient(50% 50% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(50% 50% at 50% 30%,#000,transparent 75%);opacity:.9}
 #s4 .pos{position:absolute;left:var(--x);top:var(--y);width:340px;transform-style:preserve-3d;transform:translateZ(var(--z)) rotateY(var(--ry)) rotateX(var(--rx,0deg))}
@@ -261,6 +261,9 @@ b,strong{font-weight:700}
 #s5 .slogan small{display:block;margin-top:18px;font-size:var(--t-body);font-weight:500;color:var(--ink-3)}
 
 
+.sc:not(.is-on) *{animation-play-state:paused!important}
+/* 끊김 3 — 카드처럼 큰 덩어리는 흐림 없이 위치 · 투명도로만 떠오르게 (흐림 전환이 가장 무겁다) */
+#s4 .card.r:not(.v),#s3b .dcard.r:not(.v),#s3 .mcard.r:not(.v),#s3 .grid figure.r:not(.v),#tiles4 .tile.r:not(.v){filter:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
 }
