@@ -26,12 +26,16 @@
    사용자 지정으로 넣지 않은 것
      웹 화면 캡처   "세부 내용 보고 넣는 게 낫겠으니 일단 사진 안 넣기"
      AI 절 시각자료 "일단 없이 만들어 보고 필요 시 계획을 잡는다"
-     화면설계서 뷰어 포폴 웹 완성 후 업데이트판이 나오면 채운다 — 지금은 자리만 둔다
-                    (그래서 window.CASE_SD 와 #sdv 틀을 쓰지 않는다)
+
+   화면설계서 뷰어(2026-12-09) — 코레일톡과 같은 양식(.sdp 카드 + #sdv 겹창, 조작은 case.js).
+     그림 images/checkmate/sd/sd_01~47.webp = 웹 화면설계서 v0.6 47장(2880×1620)
+     다시 뽑기: scratchpad/sdshots.cjs <화면설계서 html> <images/checkmate/sd>
 
    받침 틀(#lb)은 갤러리를 안 써도 반드시 둔다 — case.js 90줄이 LB.el 을
    확인 없이 쓰기 때문에, 없으면 그 뒤 동작이 통째로 멈춘다.
    ═════════════════════════════════════════════════ */
+
+window.CASE_SD = [{"title":"CHECKMATE 포트폴리오 웹사이트 기획 · 웹 화면설계서","src":"images/checkmate/sd/sd_01.webp"},{"title":"문서 정보 · 문서 이력","src":"images/checkmate/sd/sd_02.webp"},{"title":"문서 정보 · 목차","src":"images/checkmate/sd/sd_03.webp"},{"title":"문서 정보 · 읽는 법 (범례)","src":"images/checkmate/sd/sd_04.webp"},{"title":"문서 정보 · Gesture Behaviors","src":"images/checkmate/sd/sd_05.webp"},{"title":"구조 · 흐름 · 정보구조도","src":"images/checkmate/sd/sd_06.webp"},{"title":"구조 · 흐름 · 화면 목록 (1/2)","src":"images/checkmate/sd/sd_07.webp"},{"title":"구조 · 흐름 · 화면 목록 (2/2)","src":"images/checkmate/sd/sd_08.webp"},{"title":"구조 · 흐름 · 서비스 흐름도 기호 정의","src":"images/checkmate/sd/sd_09.webp"},{"title":"구조 · 흐름 · 서비스 흐름도","src":"images/checkmate/sd/sd_10.webp"},{"title":"공통 정의 · 기본 레이아웃 (1/3)","src":"images/checkmate/sd/sd_11.webp"},{"title":"공통 정의 · 기본 레이아웃 (2/3)","src":"images/checkmate/sd/sd_12.webp"},{"title":"공통 정의 · 기본 레이아웃 (3/3)","src":"images/checkmate/sd/sd_13.webp"},{"title":"공통 정의 · GNB","src":"images/checkmate/sd/sd_14.webp"},{"title":"공통 정의 · UI 요소 (1/2)","src":"images/checkmate/sd/sd_15.webp"},{"title":"공통 정의 · UI 요소 (2/2)","src":"images/checkmate/sd/sd_16.webp"},{"title":"공통 정의 · Modal (1/2)","src":"images/checkmate/sd/sd_17.webp"},{"title":"공통 정의 · Modal (2/2)","src":"images/checkmate/sd/sd_18.webp"},{"title":"공통 정의 · Transition (1/2)","src":"images/checkmate/sd/sd_19.webp"},{"title":"공통 정의 · Transition (2/2)","src":"images/checkmate/sd/sd_20.webp"},{"title":"공통 정의 · 기본 정책 (1/3)","src":"images/checkmate/sd/sd_21.webp"},{"title":"공통 정의 · 기본 정책 (2/3)","src":"images/checkmate/sd/sd_22.webp"},{"title":"공통 정의 · 기본 정책 (3/3)","src":"images/checkmate/sd/sd_23.webp"},{"title":"공통 정의 · 오류 처리 (1/2)","src":"images/checkmate/sd/sd_24.webp"},{"title":"공통 정의 · 오류 처리 (2/2)","src":"images/checkmate/sd/sd_25.webp"},{"title":"화면 정의 · 메인 (1/4)","src":"images/checkmate/sd/sd_26.webp"},{"title":"화면 정의 · 메인 (2/4)","src":"images/checkmate/sd/sd_27.webp"},{"title":"화면 정의 · 메인 (3/4)","src":"images/checkmate/sd/sd_28.webp"},{"title":"화면 정의 · 메인 (4/4)","src":"images/checkmate/sd/sd_29.webp"},{"title":"화면 정의 · 프로젝트 리스트","src":"images/checkmate/sd/sd_30.webp"},{"title":"화면 정의 · 프로젝트 상세 (1/8)","src":"images/checkmate/sd/sd_31.webp"},{"title":"화면 정의 · 프로젝트 상세 (2/8)","src":"images/checkmate/sd/sd_32.webp"},{"title":"화면 정의 · 프로젝트 상세 (3/8)","src":"images/checkmate/sd/sd_33.webp"},{"title":"화면 정의 · 프로젝트 상세 (4/8)","src":"images/checkmate/sd/sd_34.webp"},{"title":"화면 정의 · 프로젝트 상세 (5/8)","src":"images/checkmate/sd/sd_35.webp"},{"title":"화면 정의 · 프로젝트 상세 (6/8)","src":"images/checkmate/sd/sd_36.webp"},{"title":"화면 정의 · 프로젝트 상세 (7/8)","src":"images/checkmate/sd/sd_37.webp"},{"title":"화면 정의 · 프로젝트 상세 (8/8)","src":"images/checkmate/sd/sd_38.webp"},{"title":"화면 정의 · 이미지 뷰어","src":"images/checkmate/sd/sd_39.webp"},{"title":"화면 정의 · 화면설계서 뷰어","src":"images/checkmate/sd/sd_40.webp"},{"title":"화면 정의 · 소개 (1/2)","src":"images/checkmate/sd/sd_41.webp"},{"title":"화면 정의 · 소개 (2/2)","src":"images/checkmate/sd/sd_42.webp"},{"title":"화면 정의 · My Board","src":"images/checkmate/sd/sd_43.webp"},{"title":"화면 정의 · 문의하기 (1/2)","src":"images/checkmate/sd/sd_44.webp"},{"title":"화면 정의 · 문의하기 (2/2)","src":"images/checkmate/sd/sd_45.webp"},{"title":"General Rule (1/2)","src":"images/checkmate/sd/sd_46.webp"},{"title":"General Rule (2/2)","src":"images/checkmate/sd/sd_47.webp"}];
 
 window.CASE_TOC = [
   ["s1", "프로젝트 개요"],
@@ -56,7 +60,7 @@ window.CASE_PAGE = [
 "  <p class=\"hq rv\"><span>완성된 결과물만으로는</span><br>제가 어떤 사람이고 어떻게 생각하며 일하는지가 보이지 않습니다.</p>",
 "  <p class=\"hq-l rv\">해결</p>",
 "  <div class=\"af\">",
-"    <div class=\"tile rv\"><p class=\"tile-k\">01</p><p class=\"tile-n\">직접 설계</p><p class=\"tile-t\">정보구조와 화면설계서 49쪽을 직접 작성</p></div>",
+"    <div class=\"tile rv\"><p class=\"tile-k\">01</p><p class=\"tile-n\">직접 설계</p><p class=\"tile-t\">정보구조와 화면설계서 47쪽을 직접 작성</p></div>",
 "    <div class=\"tile rv\" style=\"--k:1\"><p class=\"tile-k\">02</p><p class=\"tile-n\">AI 활용 5단계</p><p class=\"tile-t\">도구 연결부터 에이전트 분업까지</p></div>",
 "    <div class=\"tile rv\" style=\"--k:2\"><p class=\"tile-k\">03</p><p class=\"tile-n\">끝까지 실행</p><p class=\"tile-t\">기획에서 멈추지 않고 배포까지 직접</p></div>",
 "  </div>",
@@ -96,7 +100,7 @@ window.CASE_PAGE = [
 "    <dl class=\"kv\">",
 "      <dt>기간</dt><dd>2026.09 — 12</dd>",
 "      <dt>역할</dt><dd>콘셉트 기획 · 정보구조 설계 · 화면설계 · 콘텐츠 작성 · AI 협업 설계 · 웹사이트 구현</dd>",
-"      <dt>산출물</dt><dd>웹사이트 다섯 쪽 · 화면설계서 49쪽</dd>",
+"      <dt>산출물</dt><dd>웹사이트 다섯 쪽 · 화면설계서 47쪽</dd>",
 "    </dl>",
 "  </div>",
 "</section>",
@@ -204,7 +208,7 @@ window.CASE_PAGE = [
 "      <thead><tr><th>단계</th><th>누가</th><th>근거</th></tr></thead>",
 "      <tbody>",
 "        <tr><th>리서치</th><td>직접</td><td>사례 조사 · 자기탐색 · 설문 — 웹 검색 3회</td></tr>",
-"        <tr><th>설계</th><td>직접 정하고 AI 가 문서화</td><td>지시 123건 · 화면설계서 49쪽</td></tr>",
+"        <tr><th>설계</th><td>직접 정하고 AI 가 문서화</td><td>지시 123건 · 화면설계서 47쪽</td></tr>",
 "        <tr><th>구현</th><td>AI 가 만들고 직접 검수</td><td>지시 97건 · 에이전트 5개 동시</td></tr>",
 "      </tbody>",
 "    </table></div>",
@@ -322,11 +326,11 @@ window.CASE_PAGE = [
 "  </div>",
 "  <div class=\"bk2\">",
 "    <p class=\"ey rv\">화면설계서</p>",
-"    <h3 class=\"bh rv\">49쪽 · 버전 0.1에서 0.5까지</h3>",
-"    <p class=\"bl rv\">기본 규칙과 공통 UI 부터 쓰고, 정보구조도 · 흐름도 · 화면 목록을 더한 뒤 화면별 설계로 내려갔습니다. 지금 사이트는 이 문서보다 앞서 있어, 완성 뒤 문서를 사이트에 맞춰 다시 낼 예정입니다.</p>",
-"    <div class=\"ck-soon rv\">",
-"      <b>화면설계서 전체 보기</b>",
-"      <span>업데이트 예정 · 사이트 완성 뒤 개정판을 여기서 넘겨볼 수 있게 합니다</span>",
+"    <h3 class=\"bh rv\">47쪽 · 버전 0.1에서 0.6까지</h3>",
+"    <div class=\"box sdp rv\">",
+"      <button class=\"sdp-im\" type=\"button\" data-sd=\"0\" aria-label=\"화면설계서 전체 보기\"><span class=\"sdp-st\"><img src=\"images/checkmate/sd/sd_26.webp\" alt=\"\" loading=\"lazy\" draggable=\"false\"><img src=\"images/checkmate/sd/sd_31.webp\" alt=\"\" loading=\"lazy\" draggable=\"false\"><img src=\"images/checkmate/sd/sd_06.webp\" alt=\"\" loading=\"lazy\" draggable=\"false\"></span></button>",
+"      <div><p>기본 규칙과 공통 UI 부터 쓰고, 정보구조도 · 흐름도 · 화면 목록을 더한 뒤 화면별 설계로 내려갔습니다. 완성한 사이트에 맞춰 문서 정보 · 구조 · 흐름 · 공통 정의 · 화면 정의 · General Rule까지 47장으로 다시 냈습니다.</p>",
+"        <button class=\"go press\" type=\"button\" data-sd=\"0\">화면설계서 전체 보기<svg class=\"i\"><use href=\"#i-right\"/></svg></button></div>",
 "    </div>",
 "  </div>",
 "</section>",
@@ -376,6 +380,19 @@ window.CASE_PAGE = [
 "    <button class=\"lb-nav next glass press\" type=\"button\" aria-label=\"다음 이미지\"><svg class=\"i\"><use href=\"#i-right\"/></svg></button>",
 "    <div class=\"lb-cap\"><span class=\"lb-t\"></span><div class=\"gal-dots glass\" role=\"tablist\" aria-label=\"이미지 고르기\"></div></div>",
 "  </div>",
+"</div>",
+"<div class=\"sdv\" id=\"sdv\" hidden role=\"dialog\" aria-modal=\"true\" aria-label=\"화면설계서 크게 보기\">",
+"  <div class=\"sdv-top\">",
+"    <h2>화면설계서</h2>",
+"    <span class=\"cnt\">1 / 47</span>",
+"    <button class=\"sdv-x press\" type=\"button\" aria-label=\"닫기\"><svg class=\"i\"><use href=\"#i-x\"/></svg></button>",
+"  </div>",
+"  <div class=\"sdv-mid\">",
+"    <button class=\"pd prev press\" type=\"button\" aria-label=\"이전 장\"><svg class=\"i\"><use href=\"#i-left\"/></svg></button>",
+"    <div class=\"sdv-pg\"><img alt=\"\" decoding=\"async\"></div>",
+"    <button class=\"pd next press\" type=\"button\" aria-label=\"다음 장\"><svg class=\"i\"><use href=\"#i-right\"/></svg></button>",
+"  </div>",
+"  <div class=\"sdv-rail\" aria-label=\"화면설계서 장 고르기\"></div>",
 "</div>",
 "<div id=\"sr-live\" aria-live=\"polite\" style=\"position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap\"></div>"
 ].join("\n");
