@@ -6,10 +6,10 @@ const projects = [
   {
     id:'korail-talk',number:'01',
     title:'코레일톡 | 사용자 검증을 통한 예약 승차권 조회 UX/UI 개선',
-    summary:'흩어져 있던 예약 승차권 조회 기능을 한곳으로 모아, 찾는 시간을 24.5초에서 6.4초로 줄였습니다.',
+    summary:'흩어져 있던 예약 승차권 조회 기능을 한곳으로 모아, 탐색 시간을 24.5초에서 6.4초로 줄였습니다.',
     type:'UX 개선',period:'2026.03 — 07',
-    call:['좌석 자동배정','예약 승차권 조회'],
-    role:'문헌 조사 · 아이트래킹 · 사용성 평가 분석 · 개선 범위 전환 제안',
+    call:'예약 승차권 조회의 정보 구조 문제를 확인하고 개선',
+    role:'문헌 조사 · 사용성 평가 공동 설계 · 사용성 테스트 분석 · 개선안 설계',
     deliverable:'보고서 · 스토리보드',outputs:['report','storyboard'],
     /* 2026-11-18 (사용자 지정) 본문을 보고서 구조로 통째로 바꿨다.
        내용은 case-korail-talk.js, 생김새는 case.css, 조작은 case.js 가 맡는다.
@@ -52,10 +52,10 @@ const projects = [
     id:'mould',number:'02',
     title:'MOULD | 공간을 개인화하는 몰입형 미디어 기반 주거 경험 서비스',
     summary:'사용자 요구와 기술의 적용 · 운영 조건을 함께 검토해 개인화 주거 서비스의 구조를 설계했습니다. 서비스 콘셉트를 공간별 경험과 태블릿 UX, 영상 시나리오로 연결해 구현 가능성과 전달력을 갖춘 제안으로 구체화했습니다.',
-    type:'서비스 기획 · 브랜드 / 경험',period:'2026.03 — 07',
-    call:['화려한 기술','적용 가능성 · 운영 지속성'],
-    role:'팀장 · 사용자 조사 · 서비스 구조 설계 · 공간 경험 · 영상 시나리오',
-    deliverable:'기획서',outputs:['plan'],
+    type:'영상 기획 · 서비스 기획 · 브랜드 / 경험',period:'2026.03 — 07',
+    call:'화려한 기술, 보여지는 것뿐만 아니라 적용 가능성 · 운영 지속성을 고려한 설계',
+    role:'팀장 · 배경 조사 · 서비스 구조 설계 · 공간 경험 · 영상 시나리오',
+    deliverable:'기획서 · 영상',outputs:['plan'],
     /* 2026-11-18 본문을 보고서 구조로 — 내용과 목차는 case-mould.js 가 들고 온다 */
     report:true,
     sections:[
@@ -196,34 +196,40 @@ if(COVER.has(project.id)){const c=document.querySelector('#detail-cover');c.clas
 else{/* 2026-12-08 QA — 커버 사진이 없는 프로젝트(CHECKMATE)는 '이미지 준비 중' 대신 다른 프로젝트 카드(.op-ph)와 같은 검정 이름 판 */const c=document.querySelector('#detail-cover');c.className='detail-cover is-mark';c.innerHTML=`<span>${project.title.split('|')[0].trim()}</span>`;}
 document.querySelector('#project-number').textContent=project.number;document.querySelector('#detail-title').textContent=project.title;document.querySelector('#detail-summary').textContent=project.summary;document.title=`${project.title} — SIWON JOO`;
 /* 산출물 — 2026-11-20 프로젝트마다 실제 파일을 붙였다 (docs/).
-   파일이 없는 종류는 단추를 아예 그리지 않는다. 눌러도 아무 일 없는 단추는 두지 않는다. */
+   파일이 없는 종류는 단추를 아예 그리지 않는다. 눌러도 아무 일 없는 단추는 두지 않는다.
+   2026-12-13 (사용자 지정) 보고서 · 기획서 · 기획안도 새 창 대신 화면설계서와 같은 뷰어(#sdv)로 연다.
+   쪽 그림은 images/docs/<키>/p001.webp …(PDF 를 쪽마다 그려 둔 것), 뷰어 위 띠에서 원본 PDF 를 받는다.
+   화면설계서 그림이 상세 본문에 있는 프로젝트(CASE_SD)는 dir 없이 'sd' 키로 둔다.
+   세로로 긴 한 장 문서는 scroll:true 로 세로로 읽는다(지금은 쓰는 곳 없음 — 롯데시네마 기획안을 36쪽 판으로 바꿈, 2026-12-13). */
 const DOC={
-  'korail-talk':[['보고서 보기','docs/코레일톡_예약관리_개선보고서.pdf?v=2'],
-                 /* 2026-12-08 (사용자 지정) 상단에서도 바로 — PDF 가 없어 상세 안의 화면설계서 뷰어(#sdv)를 연다 */
-                 ['화면설계서 보기','#sd','sd']],
+  'korail-talk':[{label:'보고서 보기',key:'report',title:'보고서',dir:'korail-report',n:21,file:'docs/코레일톡_예약관리_개선보고서.pdf?v=2'},
+                 {label:'화면설계서 보기',key:'sd',title:'화면설계서',file:'docs/코레일톡_예약승차권조회_화면설계서.pdf'}],
   /* 2026-11-23 웹 쇼잉 — 실제로 돌아가는 사이트라 문서 단추와 테두리로 구분한다 */
-  'mould':[['기획서 보기','docs/MOULD_공간경험_서비스기획서.pdf'],
-           ['웹 쇼잉 보러가기','https://busy-venus-155131.framer.app/','live']],
-  'lotte-cinema':[['기획서 보기','docs/롯데시네마_특별관탐색_개선기획서.pdf']],
+  'mould':[{label:'기획서 보기',key:'plan',title:'기획서',dir:'mould-plan',n:26,file:'docs/MOULD_공간경험_서비스기획서.pdf'},
+           {label:'웹 쇼잉 보러가기',href:'https://busy-venus-155131.framer.app/',live:true}],
+  'lotte-cinema':[{label:'기획안 보기',key:'plan',title:'기획안',dir:'lotte-plan',n:36,file:'docs/롯데시네마_특별관개선_기획안.pdf'}],
   /* 2026-12-09 (사용자 지정) CHECKMATE — 기말평가 최종 결과보고서 66장(원본 30MB → 쪽마다 그림으로 다시 그려 5.5MB) */
-  'portfolio-site':[['기획안 보기','docs/CHECKMATE_포트폴리오웹사이트_기획안.pdf?v=1'],
-                    /* 2026-12-09 (사용자 지정) 코레일톡처럼 상단에서 바로 상세 안 화면설계서 뷰어(#sdv)를 연다 */
-                    ['화면설계서 보기','#sd','sd']],
+  'portfolio-site':[{label:'기획안 보기',key:'plan',title:'기획안',dir:'checkmate-plan',n:66,file:'docs/CHECKMATE_포트폴리오웹사이트_기획안.pdf?v=1'},
+                    {label:'화면설계서 보기',key:'sd',title:'화면설계서',file:'docs/CHECKMATE_포트폴리오웹_화면설계서.pdf'}],
   /* 2026-11-21 LET'S SYNC — 원본이 65MB · 74MB 라 쪽마다 그림으로 다시 그려 줄였다 */
-  'dmd-graduation':[['기획서 보기','docs/LETSSYNC_졸업전시브랜딩_기획서.pdf'],
-                    ['화면설계서 보기','docs/LETSSYNC_졸업전시웹_화면설계서.pdf'],
-                    ['웹 쇼잉 보러가기','https://www.digital-media.kr/degreeshow/2026/','live']]
+  'dmd-graduation':[{label:'기획서 보기',key:'plan',title:'기획서',dir:'sync-plan',n:72,file:'docs/LETSSYNC_졸업전시브랜딩_기획서.pdf'},
+                    {label:'화면설계서 보기',key:'sd',title:'화면설계서',dir:'sync-sd',n:80,file:'docs/LETSSYNC_졸업전시웹_화면설계서.pdf'},
+                    {label:'웹 쇼잉 보러가기',href:'https://www.digital-media.kr/degreeshow/2026/',live:true}]
 };
 const docs=DOC[project.id]||[];
+/* case.js 가 읽는 뷰어 목록 — 쪽 그림 주소를 여기서 만든다. 'sd' 에 dir 이 없으면 case.js 가 CASE_SD 를 붙인다 */
+window.CASE_DOCS={};
+docs.filter(d=>d.key).forEach(d=>{window.CASE_DOCS[d.key]={title:d.title,file:d.file,scroll:!!d.scroll,
+  pages:d.dir?Array.from({length:d.n},(_,i)=>({title:'',src:`images/docs/${d.dir}/p${String(i+1).padStart(3,'0')}.webp`})):null}});
 document.querySelector('#project-docs').innerHTML=docs
-  .map(([label,href,kind])=>kind==='sd'
-    /* 뷰어 단추 — case.js 가 [data-sd] 를 모두 찾아 여는 동작을 붙인다 */
-    ?`<button class="report-button" type="button" data-sd="0">${label}</button>`
-    :`<a class="report-button${kind?' '+kind:''}" href="${href}" target="_blank" rel="noopener">${label} <i aria-hidden="true">↗</i></a>`)
+  .map(d=>d.key
+    /* 뷰어 단추 — case.js 가 [data-doc] 을 모두 찾아 여는 동작을 붙인다 */
+    ?`<button class="report-button" type="button" data-doc="${d.key}">${d.label}</button>`
+    :`<a class="report-button live" href="${d.href}" target="_blank" rel="noopener">${d.label} <i aria-hidden="true">↗</i></a>`)
   .join('');
 if(!docs.length)document.querySelector('#project-docs').hidden=true;
 /* 핵심 판단 — 근거로 방향을 바꾼 프로젝트에만 노출한다 */
-document.querySelector('#project-facts').innerHTML=`<div><dt>프로젝트 유형</dt><dd>${project.type}</dd></div><div><dt>기간</dt><dd>${project.period}</dd></div>${project.call?`<div class="fact-call"><dt>핵심 판단</dt><dd><span class="call-from">${project.call[0]}</span><span class="call-arrow" aria-hidden="true">→</span><span class="call-to">${project.call[1]}</span></dd></div>`:''}<div><dt>담당 범위</dt><dd>${project.role}</dd></div><div><dt>산출물</dt><dd>${project.deliverable}</dd></div>`;
+document.querySelector('#project-facts').innerHTML=`<div><dt>프로젝트 유형</dt><dd>${project.type}</dd></div><div><dt>기간</dt><dd>${project.period}</dd></div>${project.call?`<div class="fact-call"><dt>핵심 판단</dt><dd>${typeof project.call==='string'?project.call:`<span class="call-from">${project.call[0]}</span><span class="call-arrow" aria-hidden="true">→</span><span class="call-to">${project.call[1]}</span>`}</dd></div>`:''}<div><dt>담당 범위</dt><dd>${project.role}</dd></div><div><dt>산출물</dt><dd>${project.deliverable}</dd></div>`;
 /* 이미지 자리 — 더미 글자가 보이지 않는 세 가지만 쓴다 */
 /* 이미지 자리 — 오류 화면이 아니라 준비 중인 자리임이 읽히도록 안내를 함께 둔다 */
 const ph=(cls,label)=>`<div class="${cls} placeholder"><span class="ph-label">${label}</span><span class="ph-note">이미지 준비 중입니다</span></div>`;

@@ -245,19 +245,40 @@ if(rd&&RD&&RD.series&&RD.series.length){var sv=$('svg',rd),tg=$('.rd-tg',rd),rs=
   RD.series.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.textContent=s.name;b.setAttribute('aria-pressed',k===0?'true':'false');tg.appendChild(b);bs.push(b);
     b.addEventListener('click',function(){touched=true;if(k!==sel||!shown)pick(k);shown=true})});
   var touched=false,shown=false;draw(zero);seen(rd,function(){if(!touched){pick(0);shown=true}},.35)}
-var SD=window.CASE_SD||[],V=$('#sdv');
-if(V&&SD.length){var pg=$('.sdv-pg',V),im=$('img',pg),rail=$('.sdv-rail',V),cnt=$('.cnt',V),ttl=$('h2',V),i0=0,from=null,open=false;
-  SD.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(k+1)+'쪽 '+s.title);var m=document.createElement('img');m.alt='';m.loading='lazy';m.src=s.src;b.appendChild(m);b.addEventListener('click',function(){go(k)});rail.appendChild(b)});
-  var rb=$$('button',rail);
-  function go(k,instant){k=Math.max(0,Math.min(SD.length-1,k));var same=k===i0&&im.getAttribute('src');i0=k;cnt.textContent=(k+1)+' / '+SD.length;ttl.textContent='화면설계서 · '+SD[k].title;
+/* 문서 뷰어 — 2026-12-13 (사용자 지정) 화면설계서만 열던 뷰어를 보고서 · 기획서 · 기획안까지 같이 쓴다.
+   문서 목록은 project-detail.js 가 window.CASE_DOCS 로 넘긴다: {키:{title, pages:[{title,src}], file}}.
+   화면설계서 그림(CASE_SD)은 'sd' 키로 들어온다. 단추는 [data-doc="키"], 예전 [data-sd] 는 'sd' 를 연다.
+   위 띠 오른쪽에 원본 파일 다운로드. 뷰어 틀이 없는 쪽은 여기서 만들어 kc-layer 에 붙인다. */
+var DOCS=window.CASE_DOCS||{};if(window.CASE_SD&&window.CASE_SD.length&&DOCS.sd&&!DOCS.sd.pages)DOCS.sd.pages=window.CASE_SD;
+if(window.CASE_SD&&window.CASE_SD.length&&!DOCS.sd)DOCS.sd={title:'화면설계서',pages:window.CASE_SD};
+var V=$('#sdv');
+if(!V&&Object.keys(DOCS).length){V=document.createElement('div');V.className='sdv';V.id='sdv';V.hidden=true;V.setAttribute('role','dialog');V.setAttribute('aria-modal','true');
+  V.innerHTML='<div class="sdv-top"><h2></h2><span class="cnt"></span><button class="sdv-x press" type="button" aria-label="닫기"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sdv-mid"><button class="pd prev press" type="button" aria-label="이전 장"><svg class="i"><use href="#i-left"/></svg></button><div class="sdv-pg"><img alt="" decoding="async"></div><button class="pd next press" type="button" aria-label="다음 장"><svg class="i"><use href="#i-right"/></svg></button></div><div class="sdv-rail"></div>';
+  ($('.kc-layer')||document.body).appendChild(V)}
+if(V&&Object.keys(DOCS).length){var pg=$('.sdv-pg',V),im=$('img',pg),rail=$('.sdv-rail',V),cnt=$('.cnt',V),ttl=$('h2',V),i0=0,from=null,open=false,D=null,DK='',rb=[];
+  /* 세로로 긴 한 장 문서(scroll:true)는 넘기지 않고 세로로 읽는 판에 조각 그림을 이어 붙인다 */
+  var sc=document.createElement('div');sc.className='sdv-sc';sc.tabIndex=0;sc.hidden=true;$('.sdv-mid',V).appendChild(sc);
+  /* 다운로드 단추 — 닫기 단추 앞에 */
+  var dl=document.createElement('a');dl.className='sdv-dl press';dl.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v10.5M7.5 10.5 12 15l4.5-4.5M5.5 19h13"/></svg><span>다운로드</span>';$('.sdv-top',V).insertBefore(dl,$('.sdv-x',V));
+  function load(key){if(DK===key)return;DK=key;D=DOCS[key];rail.innerHTML='';
+    V.setAttribute('aria-label',D.title+' 크게 보기');rail.setAttribute('aria-label',D.title+' 쪽 고르기');
+    if(D.file){dl.hidden=false;dl.href=D.file;dl.setAttribute('download',decodeURIComponent(D.file.split('/').pop().split('?')[0]));dl.setAttribute('aria-label',D.title+' PDF 다운로드')}else dl.hidden=true;
+    V.classList.toggle('is-scroll',!!D.scroll);sc.hidden=!D.scroll;sc.innerHTML='';
+    if(D.scroll){D.pages.forEach(function(s,k){var m=document.createElement('img');m.alt=k?'':D.title;m.loading=k<2?'eager':'lazy';m.decoding='async';m.src=s.src;sc.appendChild(m)});rb=[];im.removeAttribute('src');i0=-1;return}
+    D.pages.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(k+1)+'쪽'+(s.title?' '+s.title:''));var m=document.createElement('img');m.alt='';m.loading='lazy';m.src=s.src;b.appendChild(m);b.addEventListener('click',function(){go(k)});rail.appendChild(b)});
+    rb=$$('button',rail);im.removeAttribute('src');i0=-1}
+  function go(k,instant){if(D.scroll){ttl.textContent=D.title;cnt.textContent='';return}var P=D.pages;k=Math.max(0,Math.min(P.length-1,k));var same=k===i0&&im.getAttribute('src');i0=k;cnt.textContent=(k+1)+' / '+P.length;ttl.textContent=D.title+(P[k].title?' · '+P[k].title:'');
     rb.forEach(function(b,j){if(j===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
     var b=rb[k];rail.scrollTo({left:b.offsetLeft-(rail.clientWidth-b.offsetWidth)/2,behavior:instant||RM?'auto':'smooth'});
-    $('.pd.prev',V).disabled=k===0;$('.pd.next',V).disabled=k===SD.length-1;
-    if(same)return;if(instant||RM){im.src=SD[k].src;im.alt=SD[k].title;return}
-    pg.classList.add('sw');setTimeout(function(){im.src=SD[k].src;im.alt=SD[k].title;pg.classList.remove('sw')},150)}
-  function show(k){from=document.activeElement;V.hidden=false;open=true;window.__lock&&window.__lock(true);go(k||0,true);requestAnimationFrame(function(){V.classList.add('on')});$('.sdv-x',V).focus({preventScroll:true})}
+    $('.pd.prev',V).disabled=k===0;$('.pd.next',V).disabled=k===P.length-1;
+    /* 다음 쪽을 미리 받아 둔다 — 넘길 때 빈 판이 덜 보이게 */
+    if(P[k+1]){var nx=new Image();nx.src=P[k+1].src}
+    if(same)return;if(instant||RM){im.src=P[k].src;im.alt=D.title+' '+(k+1)+'쪽';return}
+    pg.classList.add('sw');setTimeout(function(){im.src=P[k].src;im.alt=D.title+' '+(k+1)+'쪽';pg.classList.remove('sw')},150)}
+  function show(key,k){if(!DOCS[key]||!DOCS[key].pages)return;from=document.activeElement;load(key);V.hidden=false;open=true;window.__lock&&window.__lock(true);go(k||0,true);if(D.scroll)sc.scrollTop=0;requestAnimationFrame(function(){V.classList.add('on')});$('.sdv-x',V).focus({preventScroll:true})}
   function hide(){if(!open)return;open=false;V.classList.remove('on');window.__lock&&window.__lock(false);setTimeout(function(){if(!open)V.hidden=true},280);if(from&&from.focus)from.focus({preventScroll:true})}
-  $$('[data-sd]').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.sd||0)})});
+  $$('[data-doc]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.doc,0)})});
+  $$('[data-sd]').forEach(function(b){b.addEventListener('click',function(){show('sd',+b.dataset.sd||0)})});
   $('.sdv-x',V).addEventListener('click',hide);$('.pd.prev',V).addEventListener('click',function(){go(i0-1)});$('.pd.next',V).addEventListener('click',function(){go(i0+1)});
   addEventListener('keydown',function(e){if(!open)return;if(e.key==='Escape'){e.stopImmediatePropagation();hide()}else if(e.key==='ArrowRight'){e.preventDefault();go(i0+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(i0-1)}},true);
   if(window.__trap)window.__trap(V);

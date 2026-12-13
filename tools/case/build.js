@@ -275,7 +275,7 @@ html = html.replace(/(src|data-src)="(gal|sd|scr)\//g, '$1="images/korail/$2/');
    회고 세 칸은 사용자가 따로 보내 주기로 해서 [빈칸] 그대로 둔다 */
 html = html.replace(
   '<dt>기간</dt><dd><span class="bk">[빈칸]</span></dd><dt>내 역할</dt><dd><span class="bk">[빈칸]</span></dd>',
-  '<dt>기간</dt><dd>2026.03 — 07</dd><dt>내 역할</dt><dd>문헌 조사 · 아이트래킹 · 사용성 평가 분석 · 개선 범위 전환 제안</dd>');
+  '<dt>기간</dt><dd>2026.03 — 07</dd><dt>내 역할</dt><dd>문헌 조사 · 사용성 평가 공동 설계 · 사용성 테스트 분석 · 개선안 설계</dd>');
 
 /* 화면설계서 뷰어 — 내보낸 파일에 틀이 빠져 있어 새로 만든다 */
 const SDV = `
