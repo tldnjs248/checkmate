@@ -37,7 +37,7 @@ const skillTools = [
 const skillTimeline = [
   { year: '2026', when: '09', name: 'AI 동아리 AIM', use: '바이브 코딩 웹 제작', kind: '교내' },
   { year: '2026', when: '09', name: '2026 졸업작품 전시위원회 브랜딩팀', use: '브랜딩 기획 · 콘텐츠 · 운영 방향', kind: '교내' },
-  { year: '2026', when: '07', name: '혁신지원사업 ESG RE:ACT', role: '팀장', use: 'AI 윤리 카드뉴스 제작', kind: '교내' },
+  { year: '2026', when: '07', name: '혁신지원사업 ESG RE:ACT', use: 'AI 윤리 카드뉴스 제작', kind: '교내' },
   { year: '2026', when: '03', name: '기획 동아리 초안', use: '학과 SNS 카드뉴스 제작', kind: '교내' },
   { year: '2026', when: '01 – 03', name: 'yugen 잠실점', use: '매장 운영 · 고객 응대', kind: '경력' },
   { year: '2025', when: '09', name: '2025 졸업작품 전시회 전시팀', use: '전시 운영 지원', kind: '교내' },
