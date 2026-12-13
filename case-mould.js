@@ -41,7 +41,7 @@ window.CASE_PAGE = [
   "<header class=\"hd\">",
   "  <!-- 문제 → 해결 → 성과 (2026-12-01 사용자 지정) — 문제 한 문장은 앞 절 회색 · 뒤 절 검정, 앞 절 뒤에서 줄을 나눈다 -->",
   "  <p class=\"hq-l rv\">문제</p>",
-  "  <p class=\"hq rv\"><span>사람들은 집에서 휴식 이상의 경험을 원하지만,</span><br>고정된 인테리어로는 그 경험을 바꿔 줄 수 없습니다.</p>",
+  "  <p class=\"hq rv\"><span>집에서 원하는 경험은 매일 달라지지만,</span><br>공간을 바꾸려면 공사와 비용이 들어 집은 늘 같은 모습에 머뭅니다.</p>",
   "  <p class=\"hq-l rv\">해결</p>",
   "  <div class=\"af\">",
   "    <div class=\"tile rv\"><p class=\"tile-k\">01</p><p class=\"tile-n\">테마 버튼 하나</p><p class=\"tile-t\">색 · 빛 · 영상 · 소리가 한 번에 함께 바뀝니다</p></div>",
