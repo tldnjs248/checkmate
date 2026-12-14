@@ -1,0 +1,205 @@
+/* ══ AI 쪽 — v7 (2026-12-13 사용자 지정) ════════════════════════════
+   새 틀을 만들지 않는다. 사이트에 이미 있는 틀을 그대로 쓴다.
+   · 머리      = v6 시안 모양(큰 한 문장 + 여섯 칸 띠) — 사용자가 이쪽이 낫다고 함
+   · 다섯 단계 = 세로 다섯 줄(누르지 않음, 습관이 가장 큼) — v12 사용자 지정
+   · 프롬프트 네 칸 = 메인 HOW I PLAY 카드(.play__step) — 회색 칸, 320 | 나머지, 줄은 150 | 나머지
+   · 기준 여섯 = About 수행 스타일 카드(.playstyle .skill-card) — 세 칸, 사이 18
+   · 프로젝트별 = 탭(Projects 필터 버튼 말씨) + 머리줄 한 번뿐인 표 — v11 사용자 확정
+   값은 모두 위 원본을 헤드리스 Chrome 으로 잰 값이다(1440 폭).
+   위계: 절 번호 21 → 절 제목 38 → 카드 이름 21 → 굵은 한 줄 17/600 → 본문 17 → 라벨 13 */
+
+.ai-page main{max-width:1920px;margin:0 auto;}
+.ai-page main :is(h3,h4){margin-bottom:0;}
+.ai-step__name,.ai-card__name,.ai-fl__hb{margin-bottom:0;}
+
+/* ── 나타나기 — motion.css 와 같은 값 ── */
+.js-motion :where(.ai-rv){opacity:0;transform:translateY(var(--m-rise));
+  transition:opacity var(--m-in) var(--m-e),transform var(--m-in) var(--m-e);transition-delay:var(--reveal-delay,0ms);}
+.js-motion .ai-rv.is-in{opacity:1;transform:none;}
+
+/* ── 01 머리 — v6 시안 모양으로 되돌림(사용자 지정 2026-12-13) ── */
+.ai-hero{padding:116px var(--gutter) var(--s7);border-bottom:1px solid var(--line);}
+.ai-hero__head{display:flex;align-items:baseline;gap:16px;}
+.ai-hero .eyebrow{position:static;font-size:16px;color:#8a8a8a;}
+.ai-hero h1{margin:0;font-size:var(--t-display);line-height:1.05;font-weight:700;letter-spacing:-.045em;color:var(--ink);}
+.ai-hero__claim{margin-top:var(--s6);font-size:var(--t-head);line-height:1.3;font-weight:600;letter-spacing:var(--ls-tight);color:var(--ink);}
+.ai-hero__lead{margin-top:var(--s4);max-width:640px;font-size:var(--t-body);line-height:1.82;color:var(--ink-2);word-break:keep-all;}
+
+/* 기획 전 과정 띠 — 화면에 들어오면 선이 왼쪽에서 그어지고 칸이 차례로 뜬다 */
+.ai-range{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;}
+.ai-range::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ink);transform-origin:left;transform:scaleX(var(--draw,1));transition:transform 1100ms var(--m-e);}
+.js-motion .ai-range:not(.is-in){--draw:0;}
+.ai-range li{padding:var(--s4) var(--s4) 0 0;}
+.ai-range li i{display:block;font-style:normal;font-size:var(--t-label);color:var(--ink-3);}
+.ai-range li b{display:block;margin-top:var(--s2);font-size:var(--t-title);font-weight:600;letter-spacing:var(--ls-tight);color:var(--ink);word-break:keep-all;}
+.ai-range li p{margin-top:var(--s2);font-size:var(--t-small);line-height:1.6;color:var(--ink-2);word-break:keep-all;}
+.js-motion .ai-range li{opacity:0;transform:translateY(var(--m-rise));transition:opacity var(--m-in) var(--m-e),transform var(--m-in) var(--m-e);transition-delay:calc(var(--i) * 90ms + 300ms);}
+.js-motion .ai-range.is-in li{opacity:1;transform:none;}
+
+/* ── 절 공통 — 번호 · 영문 라벨은 About 절 라벨(.section-label)과 같은 값 ── */
+.ai-sec{padding:var(--s7) var(--gutter);border-bottom:1px solid var(--line);}
+.ai-label{display:flex;align-items:baseline;gap:14px;}
+.ai-label span{font-size:var(--t-title);line-height:1;font-weight:600;letter-spacing:var(--ls-tight);color:var(--ink);}
+.ai-label h2{margin:0;font-size:var(--t-label);font-weight:600;letter-spacing:var(--ls-wide);text-transform:uppercase;color:var(--ink-3);}
+.ai-title{margin-top:var(--s4);font-size:var(--t-head);line-height:1.35;font-weight:600;letter-spacing:var(--ls-tight);color:var(--ink);}
+.ai-lead{margin-top:var(--s3);max-width:760px;font-size:var(--t-body);line-height:1.7;color:var(--ink-2);word-break:keep-all;}
+
+/* ── 01 아래 — 프로젝트 상세와 같은 틀 (project.css · detail.css 를 잰 값) ──
+   1680 미만: 안여백 max(--gutter, (100% − 1440)/2) · 목차 220 | 사이 40 | 본문, 위 88 · 아래 120.
+   1680 이상: 세 칸(왼 여백 · 본문 1180 · 오른 여백) — 본문이 화면 가운데, 목차는 왼 여백 칸.
+   절 사이 300 · 절 머리 → 내용 56 (상세 글자 네 단 규칙과 같음). 절 사이 선은 두지 않는다. */
+.ai-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s5);padding:88px max(var(--gutter),(100% - 1440px) / 2) 120px;}
+@media (min-width:1680px){
+  .ai-layout{padding-inline:var(--gutter);grid-template-columns:minmax(252px,1fr) minmax(0,1180px) minmax(252px,1fr);gap:0;}
+  .ai-index{grid-column:1;width:220px;justify-self:start;}
+  .ai-sections{grid-column:2;}
+}
+.ai-sections{min-width:0;}
+.ai-sections .ai-sec{padding:0;border:0;scroll-margin-top:116px;}
+.ai-sections .ai-sec+.ai-sec{padding-top:300px;}
+.ai-sections .ai-flow,.ai-sections .ai-cards,.ai-sections .ai-tabs{margin-top:56px;}
+/* 목차 — 상세 쪽 목차(.project-index)와 같은 값 */
+.ai-index{position:sticky;top:116px;align-self:start;}
+.ai-index>p{margin-bottom:var(--s3);font-size:var(--t-label);font-weight:600;letter-spacing:var(--ls-wide);color:var(--ink-3);}
+.ai-index nav{display:flex;flex-direction:column;border-top:1px solid var(--line);}
+.ai-index a{position:relative;display:block;padding:12px 0 12px 16px;border-bottom:1px solid var(--line);font-size:var(--t-label);line-height:1.5;font-weight:600;color:var(--ink-3);text-decoration:none;transition:color 150ms linear;}
+.ai-index a::before{content:"";position:absolute;left:0;top:50%;width:0;height:1px;background:var(--ink);transition:width 150ms linear;}
+.ai-index a:hover,.ai-index a.is-active{color:var(--ink);}
+.ai-index a:hover::before,.ai-index a.is-active::before{width:9px;}
+.ai-index a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+
+/* ── 02 다섯 단계 — 세로 다섯 줄 (v12, 사용자 지정: 가로 다섯 칸은 좁아 안 읽힘) ──
+   한 줄 = HOW I PLAY 카드와 같은 회색 칸(안여백 40 · 24, 사이 12).
+   안은 두 칸: 위에서 아래로 번호 · 이름 · 습관 27 · 설명 · 쓰는 곳 | 근거(결과 · 실제 프롬프트, 왼쪽 선) 300.
+   메시지인 습관이 가장 크고, 근거는 오른쪽 끝에 작게. 화면에 들어오면 줄이 차례로 뜬다. */
+.ai-flow{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;gap:var(--s3);}
+.ai-flow li{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:var(--s5);padding:var(--s5) var(--s4);border-radius:var(--r-outer);background:var(--surface);transition:background-color 150ms;}
+.ai-flow li:hover{background:var(--surface-2);}
+.js-motion .ai-flow li{opacity:0;transform:translateY(var(--m-rise));transition:opacity var(--m-in) var(--m-e),transform var(--m-in) var(--m-e),background-color 150ms;transition-delay:calc(var(--i) * 90ms),calc(var(--i) * 90ms),0ms;}
+.js-motion .ai-flow.is-in li{opacity:1;transform:none;}
+.ai-fl__no{font-size:var(--t-label);line-height:1.5;font-weight:600;letter-spacing:var(--ls-wide);color:var(--ink-3);}
+.ai-fl__nm{margin-top:var(--s1);font-size:var(--t-body);line-height:1.5;font-weight:600;color:var(--ink-2);}
+.ai-fl__hb{margin:var(--s1) 0 0;font-size:var(--t-sub);line-height:1.3;font-weight:600;letter-spacing:var(--ls-tight);color:var(--ink);word-break:keep-all;}
+/* 위에서 아래로 — 번호 · 이름 · 습관 다음에 본문 */
+.ai-fl__d{margin-top:var(--s3);max-width:620px;font-size:var(--t-body);line-height:1.7;color:var(--ink-2);word-break:keep-all;}
+.ai-fl__use{margin-top:var(--s3);font-size:var(--t-small);line-height:1.5;color:var(--ink-2);word-break:keep-all;}
+.ai-fl__use i{display:inline-flex;align-items:center;height:22px;margin-right:8px;padding:0 8px;border-radius:var(--r-outer);box-shadow:inset 0 0 0 1px var(--ink-3);font-style:normal;font-size:var(--t-label);font-weight:600;color:var(--ink-2);vertical-align:1px;}
+/* 근거 — 오른쪽 끝, 왼쪽 선으로 본문과 나눈다 */
+.ai-fl__ev{padding-left:var(--s4);border-left:1px solid var(--line);}
+.ai-fl__k{font-size:var(--t-label);line-height:1.5;font-weight:600;letter-spacing:var(--ls-wide);color:var(--ink-3);}
+.ai-fl__q{margin-top:var(--s1);font-size:var(--t-small);line-height:1.7;color:var(--ink-2);word-break:keep-all;}
+
+/* ── 프롬프트 네 칸 — 메인 HOW I PLAY 카드 ── */
+.ai-play{display:grid;gap:var(--s3);margin-top:var(--s5);}
+.ai-step{display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:var(--s5);padding:var(--s5) var(--s4);background:var(--surface);border-radius:var(--r-outer);}
+.ai-step__no{font-size:var(--t-label);line-height:1.5;font-weight:600;letter-spacing:var(--ls-wide);color:var(--ink-3);}
+.ai-step__name{margin-top:var(--s1);font-size:var(--t-title);line-height:1.42;font-weight:600;color:var(--ink);}
+.ai-step__lead{margin-top:var(--s1);font-size:var(--t-body);line-height:1.5;font-weight:600;color:var(--ink);}
+.ai-step__desc{margin-top:var(--s3);padding-right:var(--s5);font-size:var(--t-body);line-height:1.7;color:var(--ink-2);word-break:keep-all;}
+/* 오른쪽 줄 — 좌우 24 씩 물러나 올렸을 때 생기는 바탕이 글자에 붙지 않게 한다(메인과 같음) */
+.ai-step ul{margin:0 calc(var(--s4) * -1);padding:0;list-style:none;}
+.ai-step li{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:var(--s4);align-items:baseline;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);border-radius:var(--r-inner);transition:background-color 150ms;}
+.ai-step li:last-child{border-bottom-color:transparent;}
+.ai-step li:hover{background:var(--surface-2);}
+.ai-step li b{font-size:var(--t-body);line-height:1.6;font-weight:600;color:var(--ink);}
+.ai-step li span{font-size:var(--t-body);line-height:1.6;color:var(--ink-2);word-break:keep-all;}
+.ai-step li strong{font-weight:600;color:var(--ink);}
+
+/* ── 03 기준 여섯 — About 수행 스타일 카드 ── */
+.ai-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:var(--s5);}
+.ai-card{display:flex;flex-direction:column;padding:30px 34px 34px;background:var(--surface);border-radius:var(--r-outer);}
+.ai-card__no{font-size:var(--t-body);line-height:1.4;font-weight:600;color:var(--ink-3);}
+.ai-card__name{margin-top:var(--s3);font-size:var(--t-title);line-height:1.5;font-weight:600;letter-spacing:var(--ls-tight);color:var(--ink);}
+.ai-card__body{margin-top:var(--s2);font-size:var(--t-body);line-height:1.6;color:var(--ink-2);word-break:keep-all;}
+/* 실제 프롬프트 — 따로 열지 않고 같은 칸 아래에 둔다. 강조하지 않는다 */
+.ai-card__prompt{margin-top:auto;padding-top:var(--s4);}
+.ai-card__prompt p{padding-top:var(--s3);border-top:1px solid var(--line);font-size:var(--t-small);line-height:1.6;color:var(--ink-3);word-break:keep-all;}
+.ai-card__prompt span{display:block;margin-bottom:var(--s1);font-size:var(--t-label);font-weight:600;letter-spacing:var(--ls-wide);color:var(--ink-3);}
+
+/* ── 04 프로젝트별 — 탭 + 표 (v11, 사용자 확정) ──
+   한 번에 한 프로젝트만. 머리줄은 한 번만 두고, 칸마다 무게를 다르게 준다:
+   맡긴 일(이름 굵게 + 작은 회색) · 제가 정한 기준(검정 본문) · 결과(굵게).
+   탭은 Projects 필터 버튼과 같은 말씨(회색 바탕 → 올리면 한 단 진하게 → 고르면 검정)를 크게 쓴 것 */
+.ai-tabs{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5);}
+.ai-tabs button{display:inline-flex;align-items:center;gap:var(--s2);height:44px;padding:0 var(--s4);border:0;border-radius:var(--r-outer);background:var(--surface);font:inherit;font-size:var(--t-body);font-weight:600;color:var(--ink-2);cursor:pointer;transition:background-color 150ms,color 150ms;}
+.ai-tabs button span{font-size:var(--t-label);color:var(--ink-3);transition:color 150ms;}
+.ai-tabs button:hover{background:var(--surface-2);color:var(--ink);}
+.ai-tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);}
+.ai-tabs button[aria-selected=true] span{color:var(--line);}
+.ai-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+
+.ai-pp{margin-top:var(--s5);outline:none;}
+.ai-pp.is-in{animation:aiPpIn var(--m-in) var(--m-e) both;}
+@keyframes aiPpIn{from{opacity:0;transform:translateY(var(--m-rise));}}
+.ai-pp__head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);}
+.ai-pp__head h4{margin:0;font-size:var(--t-sub);line-height:1.3;font-weight:600;letter-spacing:var(--ls-tight);color:var(--ink);}
+.ai-pp__head p{margin-top:var(--s1);font-size:var(--t-small);color:var(--ink-3);}
+.ai-pp__head a{flex:none;font-size:var(--t-small);font-weight:600;color:var(--ink-2);text-decoration:none;transition:color 150ms;}
+.ai-pp__head a:hover,.ai-pp__head a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:4px;}
+/* 핵심 숫자 셋 — 표를 안 읽어도 규모가 보이게 */
+
+.ai-tb{width:100%;margin-top:var(--s5);border-collapse:collapse;table-layout:fixed;}
+.ai-tb th{padding:0 var(--s4) var(--s3) 0;border-bottom:2px solid var(--ink);text-align:left;font-size:var(--t-label);font-weight:600;letter-spacing:var(--ls-wide);color:var(--ink-3);}
+.ai-tb th:nth-child(1){width:34%;}
+.ai-tb th:nth-child(2){width:38%;}
+.ai-tb td{padding:var(--s4) var(--s5) var(--s4) 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:var(--t-body);line-height:1.6;word-break:keep-all;}
+.ai-tb td:last-child,.ai-tb th:last-child{padding-right:0;}
+.ai-tb tbody tr{transition:background-color 150ms;}
+.ai-tb tbody tr:hover{background:var(--surface);}
+.ai-tb__ph{display:inline-flex;align-items:center;height:22px;margin-right:var(--s2);padding:0 8px;vertical-align:2px;border-radius:var(--r-outer);box-shadow:inset 0 0 0 1px var(--line);font-size:var(--t-label);font-weight:600;color:var(--ink-3);}
+.ai-tb td b{display:block;font-weight:600;color:var(--ink);}
+.ai-tb td small{display:block;margin-top:var(--s2);font-size:var(--t-small);line-height:1.6;color:var(--ink-3);}
+/* 기준 · 결과는 이름 아래 설명과 같은 단(15 · 회색). 첫 줄은 설명 첫 줄과 같은 높이(이름 한 줄 17×1.6 + 사이 8) */
+.ai-tb td.ai-tb__m,.ai-tb td.ai-tb__o{padding-top:calc(var(--s4) + var(--t-body) * 1.6 + var(--s2));font-size:var(--t-small);color:var(--ink-3);}
+
+/* ── 화면이 좁을 때 ── */
+@media (max-width:1100px){
+  .ai-range{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--s4);}
+  /* 근거 칸은 아래로 내려 두 칸 폭을 쓴다 */
+  .ai-layout{grid-template-columns:minmax(0,1fr);padding:64px var(--gutter) 96px;}
+  .ai-index{display:none;}
+  .ai-sections .ai-sec+.ai-sec{padding-top:200px;}
+  .ai-flow li{grid-template-columns:minmax(0,1fr);row-gap:var(--s4);}
+  .ai-fl__ev{grid-column:1 / -1;padding:var(--s4) 0 0;border-left:0;border-top:1px solid var(--line);}
+  .ai-step{grid-template-columns:240px minmax(0,1fr);}
+  .ai-cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ai-tb th:nth-child(1){width:36%;}
+  .ai-tb th:nth-child(2){width:36%;}
+}
+@media (max-width:760px){
+  .ai-sec{padding:var(--s5) 20px;}
+  .ai-title{font-size:var(--t-sub);}
+  .ai-hero{padding-top:96px;}
+  .ai-hero h1{font-size:40px;}
+  .ai-hero__claim{margin-top:var(--s5);font-size:var(--t-sub);}
+  .ai-range{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ai-layout{padding:40px 20px 64px;}
+  .ai-sections .ai-sec+.ai-sec{padding-top:120px;}
+  .ai-sections .ai-flow,.ai-sections .ai-cards,.ai-sections .ai-tabs{margin-top:var(--s5);}
+  .ai-flow li{padding:var(--s4) var(--s3);row-gap:var(--s3);}
+  .ai-fl__hb{font-size:var(--t-title);}
+  .ai-step{grid-template-columns:1fr;row-gap:var(--s4);padding:var(--s4) var(--s3);}
+  .ai-step__desc{padding-right:0;}
+  .ai-step ul{margin:0 calc(var(--s3) * -1);}
+  .ai-step li{grid-template-columns:1fr;row-gap:var(--s1);padding:var(--s3);}
+  .ai-cards{grid-template-columns:1fr;}
+  .ai-card{padding:var(--s4);}
+  .ai-tabs button{height:40px;padding:0 var(--s3);font-size:var(--t-small);}
+  .ai-pp__head{flex-direction:column;gap:var(--s2);}
+  /* 표는 줄마다 카드 하나 — 이름 → 기준 → 결과 */
+  .ai-tb,.ai-tb tbody,.ai-tb tr,.ai-tb td{display:block;width:auto;}
+  .ai-tb thead{display:none;}
+  .ai-tb tr{padding:var(--s4) 0;border-bottom:1px solid var(--line);}
+  .ai-tb tbody tr:first-child{border-top:2px solid var(--ink);}
+  .ai-tb td,.ai-tb td.ai-tb__m,.ai-tb td.ai-tb__o{padding:0;border:0;}
+  .ai-tb td+td{margin-top:var(--s3);}
+  .ai-tb__m::before,.ai-tb__o::before{display:block;margin-bottom:2px;font-size:var(--t-label);font-weight:600;letter-spacing:var(--ls-wide);color:var(--ink-3);}
+  .ai-tb__m::before{content:"제가 정한 기준";}
+  .ai-tb__o::before{content:"결과";}
+}
+@media (prefers-reduced-motion:reduce){
+  .js-motion :where(.ai-rv),.js-motion .ai-range li,.js-motion .ai-flow li{opacity:1;transform:none;transition:none;}
+  .js-motion .ai-range:not(.is-in){--draw:1;}
+  .ai-step li,.ai-tabs button,.ai-tb tbody tr{transition:none;}
+  .ai-pp.is-in{animation:none;}
+}
