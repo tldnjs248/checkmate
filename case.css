@@ -2923,3 +2923,11 @@ html.rv-js .kc .bt .rv.in .bq{transition:opacity 500ms var(--ease-out) 700ms,tra
 .kc .ret-l li:last-child{padding-bottom:0}
 .kc .ret-l b{display:block;font:var(--f-l);font-weight:600;color:var(--label-3)}
 .kc .ret-l span{display:block;margin-top:4px;font:var(--f-b);color:var(--label-2);text-wrap:pretty;word-break:keep-all}
+
+/* ── 코레일톡 06 회고 — 세 칸의 소항목 줄을 가로로 맞춘다 (2026-12-14 사용자 지정 "보기 좋게 정리") ──
+   라벨(실패 경험 …) · 제목 · 소항목 셋이 카드마다 같은 높이에서 시작하도록 subgrid 로 줄을 공유한다.
+   카드가 세로로 쌓이는 좁은 화면(900 이하)과 subgrid 를 모르는 브라우저는 예전처럼 그대로. */
+@media (min-width:901px){@supports (grid-template-rows:subgrid){
+  .kc .ret>div{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+  .kc .ret-l{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+}}
