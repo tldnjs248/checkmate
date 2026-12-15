@@ -1,0 +1,22 @@
+/* 사용자 리서치 — 원본 siv: 왼쪽 글 + 오른쪽 현장 사진 벽(기울어진 여섯 줄이 위아래로 천천히 흐름) */
+.kc .lc-research-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6);align-items:stretch}
+.kc .lc-research-x{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.kc .lc-research-b{margin-top:var(--s4)}
+.kc .lc-research-m{margin-top:var(--s5);font:var(--f-l);color:var(--label-3);display:flex;flex-wrap:wrap;gap:0 12px}
+.kc .lc-research-m b{font-weight:inherit;color:var(--label)}
+/* 사진 벽 */
+.kc .lc-research-w{position:relative;height:clamp(420px,44vw,620px);overflow:hidden;overflow:clip;contain:paint;border-radius:var(--r-outer);background:var(--surface)}
+.kc .lc-research-r{position:absolute;left:-28%;top:-38%;width:156%;height:176%;transform:rotate(-14deg);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.kc .lc-research-c{overflow:hidden;min-height:0}
+.kc .lc-research-t{display:flex;flex-direction:column;animation:lc-research-up calc(var(--t,60s)*2) linear infinite;animation-play-state:paused;will-change:transform}
+.kc .lc-research-t.dn{animation-name:lc-research-dn}
+.kc .lc-research.on .lc-research-t{animation-play-state:running}
+.kc .lc-research-t img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;margin-bottom:12px;border-radius:var(--r-outer);background:var(--surface-2)}
+@keyframes lc-research-up{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
+@keyframes lc-research-dn{from{transform:translate3d(0,-50%,0)}to{transform:translate3d(0,0,0)}}
+@media (prefers-reduced-motion:reduce){.kc .lc-research-t{animation:none}}
+@media (max-width:900px){
+  .kc .lc-research-g{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .kc .lc-research-w{height:clamp(320px,90vw,460px)}
+  .kc .lc-research-r{left:-40%;width:180%}
+}

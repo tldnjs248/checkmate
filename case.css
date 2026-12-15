@@ -2924,6 +2924,18 @@ html.rv-js .kc .bt .rv.in .bq{transition:opacity 500ms var(--ease-out) 700ms,tra
 .kc .ret-l b{display:block;font:var(--f-l);font-weight:600;color:var(--label-3)}
 .kc .ret-l span{display:block;margin-top:4px;font:var(--f-b);color:var(--label-2);text-wrap:pretty;word-break:keep-all}
 
+/* ── 발표 웹 쇼잉 (CHECKMATE 개요, 2026-12-13 사용자 지정) ──
+   미리보기 카드는 화면설계서 카드(.sdp) 틀을 그대로 쓰고 그림만 한 장. 누르면 .shv(문서 뷰어와 같은 어두운 판) 안 16:9 iframe. */
+.kc .shw-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 640ms var(--spring)}
+@media (hover:hover){.kc .shw-im:hover img{transform:scale(1.03)}}
+.kc .shw-play{position:absolute;left:50%;top:50%;translate:-50% -50%;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:var(--ink,#111);color:#fff;font:var(--f-l);font-weight:600;white-space:nowrap;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.kc .shw-play svg{width:18px;height:18px;fill:currentColor}
+.kc .shv .sdv-mid{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+.kc .shv .sdv-pg{width:min(100%,calc((100vh - 64px - 48px) * 16 / 9))}
+.kc .shv-pg iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.kc .shv .pd:disabled{opacity:.3;cursor:default}
+@media (max-width:640px){.kc .shv .sdv-top .cnt{display:none}.kc .shv .sdv-x{margin-left:auto}}
+
 /* ── 코레일톡 06 회고 — 세 칸의 소항목 줄을 가로로 맞춘다 (2026-12-14 사용자 지정 "보기 좋게 정리") ──
    라벨(실패 경험 …) · 제목 · 소항목 셋이 카드마다 같은 높이에서 시작하도록 subgrid 로 줄을 공유한다.
    카드가 세로로 쌓이는 좁은 화면(900 이하)과 subgrid 를 모르는 브라우저는 예전처럼 그대로. */

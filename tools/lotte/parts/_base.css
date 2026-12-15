@@ -1,0 +1,32 @@
+/* ── 롯데시네마 상세 공통 부품 (팀 발표 웹 movie-research-slide 를 옮긴 판, 2026-12-16) ──
+   모든 선택자는 .kc 안. 글자는 네 단(--f-h · --f-s · --f-b · --f-l)만, 색은 역할 색만.
+   설명 표시(화면 위 상자 · 짚는 선)만 빨강 --hot(#E5484D). 그림자 없음, 모서리 var(--r-outer)=4 */
+
+/* 폰 화면 틀 — 원본 tp/frame.webp(1350×2760) 안에 화면을 넣는다 */
+.kc .lc-ph{position:relative;width:100%;aspect-ratio:1350/2760}
+.kc .lc-scr{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;overflow:hidden;background:#000;border-radius:14.5% / 6.67%;isolation:isolate}
+.kc .lc-scr>img,.kc .lc-scr>video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.kc .lc-scr>svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.kc .lc-scr .dim{fill:rgba(10,10,10,.42)}
+.kc .lc-scr .box{fill:none;stroke:var(--hot);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.kc .lc-frm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+/* 단추 — 원본 .ivbtn(외곽선 알약)을 내 단추 모양(모서리 4)으로 */
+.kc .lc-btns{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.kc .lc-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-outer);background:var(--paper);font:var(--f-l);font-weight:600;color:var(--label);text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s}
+.kc .lc-btn:hover{background:var(--surface);border-color:var(--ink-3)}
+.kc .lc-btn::after{content:"→";font-weight:400}
+.kc .lc-btn[target="_blank"]::after{content:"↗"}
+
+/* 결과 보기 창 — 원본의 iframe 미리보기(.ivpop)를 옮김 */
+.lc-ov{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:4vh 4vw;background:rgba(10,10,10,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.lc-ov.on{opacity:1;visibility:visible;transition:opacity .25s}
+.lc-ov-d{display:flex;flex-direction:column;width:min(1600px,100%);height:100%;background:var(--paper);border-radius:var(--r-outer);overflow:hidden}
+.lc-ov-h{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.lc-ov-t{flex:1;min-width:0;font:600 var(--t-title)/1.4 Pretendard,sans-serif;color:var(--ink)}
+.lc-ov-t small{display:block;font:500 var(--t-label)/1.5 Pretendard,sans-serif;color:var(--ink-3)}
+.lc-ov-a{font:500 var(--t-label)/1 Pretendard,sans-serif;color:var(--ink-3);text-decoration:none}
+.lc-ov-a:hover{color:var(--ink)}
+.lc-ov-x{width:40px;height:40px;border:0;border-radius:var(--r-outer);background:var(--surface);font-size:20px;color:var(--ink);cursor:pointer}
+.lc-ov-f{flex:1;width:100%;border:0;background:var(--paper)}
+html.lc-ovopen{overflow:hidden}

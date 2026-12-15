@@ -1,0 +1,9 @@
+/* 협업 방식 — 옛 상세 s6 을 그대로. 표 모양은 case.css 의 .tw · .tb · .tb.dlog.
+   팀원 이름은 팀원 A · B · C 로 가리고, 내가 맡은 줄만 진하게 */
+.kc .tb.lc-co-wbs{table-layout:fixed;min-width:820px}
+.kc .tb.lc-co-wbs th,.kc .tb.lc-co-wbs td{white-space:normal;vertical-align:top;word-break:keep-all}
+.kc .tb.lc-co-wbs thead th:nth-child(1){width:30%}
+.kc .tb.lc-co-wbs thead th:nth-child(2){width:88px}
+.kc .tb.lc-co-wbs thead th:nth-child(4){width:132px}
+.kc .tb.lc-co-wbs td:last-child{white-space:nowrap}
+.kc .tb.lc-co-wbs tr.me td:nth-child(2){color:var(--label);font-weight:600}

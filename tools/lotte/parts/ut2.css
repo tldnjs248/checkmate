@@ -1,0 +1,23 @@
+/* 2 · 3차 사용성 테스트 공통(ut2 · ut3) — 원본 #siu2 · #siu3(.upw2): 왼쪽 글 + 오른쪽 곧게 선 폰 두 대
+   원본 1020×1080 무대에서 x125·y65 / x545·y185, 폭 370 */
+.kc .lc-uv-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s6);align-items:center}
+.kc .lc-uv-x{min-width:0}
+.kc .lc-uv-b{margin-top:var(--s4)}
+.kc .lc-uv-m{margin-top:var(--s5);font:var(--f-l);color:var(--label-3);display:flex;flex-wrap:wrap;gap:0 12px}
+.kc .lc-uv-m b{font-weight:inherit;color:var(--label)}
+.kc .lc-uv-s{position:relative;aspect-ratio:1020/960;min-width:0}
+.kc .lc-uv-p{position:absolute;width:36.3%}
+.kc .lc-uv-p1{left:10%;top:0}
+.kc .lc-uv-p2{left:53%;top:12.5%}
+.kc .lc-uv-sc{background:#fff}
+.kc .lc-uv-sc.lc-uv-app{--sb:#E9E9ED}
+.kc .lc-uv-sc::before{content:"";position:absolute;left:0;top:0;right:0;height:5.8%;z-index:1;background:var(--sb,#fff) url(lc/di/sbar_k.png) 0 0/100% 100% no-repeat}
+.kc .lc-uv-sc>video{top:5.8%;height:94.2%;object-position:50% 0}
+/* 떠오르기 — 스크립트가 .lc-uv-a 를 달 때만 */
+.kc .lc-uv-a .lc-uv-p{opacity:0;transform:translateY(80px);transition:opacity .55s,transform .9s cubic-bezier(.16,1,.3,1)}
+.kc .lc-uv-a .lc-uv-p2{transition-delay:.15s}
+.kc .lc-uv-a.on .lc-uv-p{opacity:1;transform:none}
+@media (max-width:900px){
+  .kc .lc-uv-g{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .kc .lc-uv-s{width:min(100%,520px);margin:0 auto}
+}

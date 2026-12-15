@@ -1,0 +1,28 @@
+/* 팀 회고 — 원본 #srt. 말풍선 카드 셋(꼬리가 아래 단체 사진을 가리킴) + 단체 사진 + 전문 세 칸 대화창(원본 .rtpop) */
+.kc .lc-rt-bw{margin-top:var(--s-4)}
+.kc .lc-rt-qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-3);margin-top:var(--s-6)}
+.kc .lc-rt-q{position:relative;padding:var(--s-5);border-radius:var(--r-outer);background:var(--surface)}
+.kc .lc-rt-l{font:var(--f-l);color:var(--label-3)}
+.kc .lc-rt-l span{margin-right:8px;font-weight:700;color:var(--label);font-variant-numeric:tabular-nums}
+.kc .lc-rt-1{margin-top:var(--s-2);font:var(--f-s);color:var(--label);text-wrap:pretty}
+.kc .lc-rt-2{margin-top:var(--s-2);font:var(--f-b);color:var(--label-2);text-wrap:pretty}
+/* 전문 대화창 */
+.kc .lc-rt-d{width:min(1200px,calc(100vw - 48px));max-width:none;max-height:min(86vh,900px);padding:0;border:0;border-radius:var(--r-outer);background:var(--paper);color:var(--label);overflow:hidden}
+.kc .lc-rt-d[open]{display:flex;flex-direction:column}
+.kc .lc-rt-d::backdrop{background:rgba(10,10,10,.55)}
+.kc .lc-rt-dh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.kc .lc-rt-dh p{font:var(--f-s);color:var(--label)}
+.kc .lc-rt-x{width:40px;height:40px;border:0;border-radius:var(--r-outer);background:var(--surface);font-size:20px;line-height:1;color:var(--label);cursor:pointer}
+.kc .lc-rt-x:hover{background:var(--line)}
+.kc .lc-rt-db{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5);padding:var(--s-5);overflow:auto}
+.kc .lc-rt-c{min-width:0}
+.kc .lc-rt-tx{margin-top:var(--s-2);font:var(--f-b);color:var(--label-2);word-break:keep-all;text-wrap:pretty}
+html:has(.lc-rt-d[open]){overflow:hidden}
+@media (max-width:1024px){
+  .kc .lc-rt-q{padding:var(--s-4)}
+}
+@media (max-width:760px){
+  .kc .lc-rt-qs{grid-template-columns:1fr;gap:var(--s-3)}
+  .kc .lc-rt-db{grid-template-columns:1fr;padding:var(--s-4)}
+  .kc .lc-rt-d{width:calc(100vw - 24px);max-height:90vh}
+}

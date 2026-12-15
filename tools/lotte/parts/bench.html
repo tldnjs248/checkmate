@@ -1,0 +1,69 @@
+<!-- 벤치마킹(원본 #sbm): Enter 세 단계를 블록 셋으로 — ① 개선 방향 카드 셋 ② 벤치마킹 앱 화면 다섯(방향별 머리 아래) ③ 개선한 화면 일곱(돌림판 · 누르는 순서 재생) -->
+<div class="bk2 lc-bench lc-bench-b1" data-lc="bench">
+ <p class="ey rv">벤치마킹</p>
+ <h3 class="bh rv">요구사항을 세 가지 개선 방향으로 정리했습니다</h3>
+ <div class="lc-bench-dirs">
+  <div class="lc-bench-dc rv" style="--k:0">
+   <p class="lc-bench-dn">특별관 탐색</p>
+   <p class="lc-bench-dg">특별관의 차이를 이해하고 선택하도록</p>
+   <div class="lc-bench-ds"><p class="lc-bench-lb">1차에서 막힌 곳</p><p class="lc-bench-tk"><span>T3</span><b>스페셜관 비교</b></p><ul class="lc-bench-pl"><li>스페셜관의 설명이 사이드 메뉴에만 있음</li><li>예매 시간표에선 차이를 볼 수 없음</li></ul></div>
+   <div class="lc-bench-ds"><p class="lc-bench-lb">요구사항</p><ul class="lc-bench-rl"><li><span>R-01</span>특별관별 차이를 이해하고 관람 목적에 맞게 비교</li><li><span>R-02</span>고른 특별관의 영화 · 회차를 다시 찾지 않고 예매까지</li></ul></div>
+  </div>
+  <div class="lc-bench-dc rv" style="--k:1">
+   <p class="lc-bench-dn">영화 탐색</p>
+   <p class="lc-bench-dg">원하는 영화를 찾아 예매로 이어지도록</p>
+   <div class="lc-bench-ds"><p class="lc-bench-lb">1차에서 막힌 곳</p><p class="lc-bench-tk"><span>T1</span><b>영화 탐색</b></p><ul class="lc-bench-pl"><li>검색 아이콘이 없음</li><li>포스터를 눌러도 예매로 바로 넘어가지 않음</li></ul></div>
+   <div class="lc-bench-ds"><p class="lc-bench-lb">요구사항</p><ul class="lc-bench-rl"><li><span>R-03</span>알고 있는 영화명 · 지역 · 극장으로 상영정보 찾기</li><li><span>R-06</span>프로모션보다 탐색 · 예매 정보를 먼저 인지</li></ul></div>
+  </div>
+  <div class="lc-bench-dc rv" style="--k:2">
+   <p class="lc-bench-dn">영화관 탐색</p>
+   <p class="lc-bench-dg">같은 조건으로 영화관과 회차를 비교하도록</p>
+   <div class="lc-bench-ds"><p class="lc-bench-lb">1차에서 막힌 곳</p><p class="lc-bench-tk"><span>T2</span><b>관람 장소 비교</b></p><ul class="lc-bench-pl"><li>영화관 칸을 열어야 바뀜</li><li>원하는 지역의 지점명을 알아야 예매가 가능</li></ul><p class="lc-bench-tk"><span>T5</span><b>좌석 선택</b></p><ul class="lc-bench-pl"><li>인접 좌석이 없으면 회차 · 인원을 다시 고름</li></ul></div>
+   <div class="lc-bench-ds"><p class="lc-bench-lb">요구사항</p><ul class="lc-bench-rl"><li><span>R-04</span>영화 · 날짜 조건을 유지하며 영화관 · 회차 비교</li><li><span>R-05</span>회차별 시간 · 상영관 · 잔여석을 구분</li><li><span>R-07</span>회차를 바꿔도 기존 선택 유지</li></ul></div>
+  </div>
+ </div>
+</div>
+<div class="bk2 lc-bench lc-bench-b2" data-lc="bench">
+ <p class="ey rv">벤치마킹</p>
+ <h3 class="bh rv">벤치마킹한 앱에서 개선 방향에 맞는 화면을 찾았습니다</h3>
+ <div class="lc-bench-rail">
+  <div class="lc-bench-bm">
+   <p class="lc-bench-gh rv" style="grid-column:1 / span 1">특별관 탐색</p><p class="lc-bench-gh rv" style="grid-column:2 / span 2;--k:1">영화 탐색</p><p class="lc-bench-gh rv" style="grid-column:4 / span 2;--k:2">영화관 탐색</p>
+   <figure class="lc-bench-pc rv" style="--k:0"><div class="lc-ph"><div class="lc-scr"><img src="lc/bm/cgv_sp.jpg" alt="CGV 특별관 유형 카테고리 화면" loading="lazy"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H390V845H0ZM14 110H384A6 6 0 0 1 390 116V180A6 6 0 0 1 384 186H14A6 6 0 0 1 8 180V116A6 6 0 0 1 14 110ZM14 208H384A6 6 0 0 1 390 214V294A6 6 0 0 1 384 300H14A6 6 0 0 1 8 294V214A6 6 0 0 1 14 208ZM14 336H384A6 6 0 0 1 390 342V436A6 6 0 0 1 384 442H14A6 6 0 0 1 8 436V342A6 6 0 0 1 14 336Z"/><rect x="8" y="110" width="382" height="76" rx="6" class="box"/><rect x="8" y="208" width="382" height="92" rx="6" class="box"/><rect x="8" y="336" width="382" height="106" rx="6" class="box"/></svg></div><img class="lc-frm" src="lc/tp/frame.webp" alt=""></div><figcaption><p class="lc-bench-app">CGV</p><h4>특별관 유형 카테고리</h4><ul><li>특별관을 기술 · 프리미엄 · 테마로 묶어 보여 줌</li><li>어떤 특별관이 있는지 먼저 알 수 있음</li></ul></figcaption></figure>
+   <figure class="lc-bench-pc rv" style="--k:1"><div class="lc-ph"><div class="lc-scr"><img src="lc/bm/cgv_search.jpg" alt="CGV 영화 검색 화면" loading="lazy"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H390V845H0ZM16 112H374A6 6 0 0 1 380 118V156A6 6 0 0 1 374 162H16A6 6 0 0 1 10 156V118A6 6 0 0 1 16 112Z"/><rect x="10" y="112" width="370" height="50" rx="6" class="box"/></svg></div><img class="lc-frm" src="lc/tp/frame.webp" alt=""></div><figcaption><p class="lc-bench-app">CGV</p><h4>영화 검색</h4><ul><li>영화 · 이벤트 · 특별관 이름으로 검색</li><li>메뉴 구조를 몰라도 아는 이름으로 예매 시작</li></ul></figcaption></figure>
+   <figure class="lc-bench-pc rv" style="--k:2"><div class="lc-ph"><div class="lc-scr"><img src="lc/bm/cineq_sp.jpg" alt="씨네Q 특별상영 탭 화면" loading="lazy"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H390V845H0ZM15 315H339A6 6 0 0 1 345 321V349A6 6 0 0 1 339 355H15A6 6 0 0 1 9 349V321A6 6 0 0 1 15 315ZM15 359H168A6 6 0 0 1 174 365V661A6 6 0 0 1 168 667H15A6 6 0 0 1 9 661V365A6 6 0 0 1 15 359Z"/><rect x="9" y="315" width="336" height="40" rx="6" class="box"/><rect x="9" y="359" width="165" height="308" rx="6" class="box"/></svg></div><img class="lc-frm" src="lc/tp/frame.webp" alt=""></div><figcaption><p class="lc-bench-app">씨네Q</p><h4>GV · 특별상영 탭</h4><ul><li>관람 목적에 따라 상영작을 나눠 보여 줌</li><li>영화 제목을 몰라도 관람 목적에서 고름</li></ul></figcaption></figure>
+   <figure class="lc-bench-pc rv" style="--k:3"><div class="lc-ph"><div class="lc-scr"><img src="lc/bm/mega_multi.jpg" alt="메가박스 여러 극장 회차 화면" loading="lazy"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H390V845H0ZM15 285H217A6 6 0 0 1 223 291V319A6 6 0 0 1 217 325H15A6 6 0 0 1 9 319V291A6 6 0 0 1 15 285ZM11 462H378A6 6 0 0 1 384 468V646A6 6 0 0 1 378 652H11A6 6 0 0 1 5 646V468A6 6 0 0 1 11 462Z"/><rect x="9" y="285" width="214" height="40" rx="6" class="box"/><rect x="5" y="462" width="379" height="190" rx="6" class="box"/></svg></div><img class="lc-frm" src="lc/tp/frame.webp" alt=""></div><figcaption><p class="lc-bench-app">메가박스</p><h4>복수 극장 선택</h4><ul><li>극장을 최대 5곳까지 함께 고름</li><li>고른 극장의 회차를 한 화면에서 비교함</li></ul></figcaption></figure>
+   <figure class="lc-bench-pc rv" style="--k:4"><div class="lc-ph"><div class="lc-scr"><img src="lc/bm/baemin_area.jpg" alt="배달의민족 지역 기반 가게 목록 화면" loading="lazy"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H390V845H0ZM15 106H102A6 6 0 0 1 108 112V131A6 6 0 0 1 102 137H15A6 6 0 0 1 9 131V112A6 6 0 0 1 15 106ZM84 592H172A6 6 0 0 1 178 598V621A6 6 0 0 1 172 627H84A6 6 0 0 1 78 621V598A6 6 0 0 1 84 592Z"/><rect x="9" y="106" width="99" height="31" rx="6" class="box"/><rect x="78" y="592" width="100" height="35" rx="6" class="box"/></svg></div><img class="lc-frm" src="lc/tp/frame.webp" alt=""></div><figcaption><p class="lc-bench-app">배달의민족</p><h4>지역 기반 결과</h4><ul><li>고른 지역을 맨 위에 두고 결과를 보여 줌</li><li>거리 조건(2km 이내)으로 가까운 곳만 봄</li></ul></figcaption></figure>
+  </div>
+ </div>
+</div>
+<div class="bk2 lc-bench lc-bench-b3" data-lc="bench">
+ <p class="ey rv">벤치마킹</p>
+ <h3 class="bh rv">개선 방향에 맞춰 롯데시네마 화면을 개선했습니다</h3>
+ <div class="lc-btns lc-bench-btns rv"><a class="lc-btn" href="https://hangnar.github.io/lotte-usability-test/tobe.html" target="_blank" rel="noopener">2차 프로토타입 체험</a></div>
+ <div class="lc-bench-car rv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="개선한 롯데시네마 화면 일곱">
+  <div class="lc-bench-nav">
+   <p class="lc-bench-g" aria-live="polite"><b>특별관 탐색</b><span><em>01</em> / 07</span></p>
+   <div class="lc-bench-dots" role="tablist"><button type="button" role="tab" aria-label="01 특별관 차이 알아보기" aria-selected="true" class="cur"></button><button type="button" role="tab" aria-label="02 좌석 시야 미리 보기"></button><button type="button" role="tab" aria-label="03 검색으로 바로 찾기"></button><button type="button" role="tab" aria-label="04 관람 목적으로 찾기"></button><button type="button" role="tab" aria-label="05 지역으로 영화관 찾기"></button><button type="button" role="tab" aria-label="06 영화관 나란히 비교"></button><button type="button" role="tab" aria-label="07 좌석이 없을 때 다른 영화관"></button></div>
+  </div>
+  <div class="lc-bench-stage">
+   <div class="lc-bench-tc cur" data-i="0"><div class="lc-ph"><div class="lc-scr"><img src="lc/di/tb/a3_cmp.png" alt="특별관 차이 알아보기 개선 화면" loading="lazy"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H390V845H0ZM16 350H374A6 6 0 0 1 380 356V388A6 6 0 0 1 374 394H16A6 6 0 0 1 10 388V356A6 6 0 0 1 16 350ZM16 398H374A6 6 0 0 1 380 404V718A6 6 0 0 1 374 724H16A6 6 0 0 1 10 718V404A6 6 0 0 1 16 398Z"/><rect x="10" y="350" width="370" height="44" rx="6" class="box"/><rect x="10" y="398" width="370" height="326" rx="6" class="box"/></svg></div><img class="lc-frm" src="lc/tp/frame.webp" alt=""></div></div>
+   <div class="lc-bench-tc" data-i="1"><div class="lc-ph"><div class="lc-scr"><img src="lc/di/tb/b2_view.png" alt="좌석 시야 미리 보기 개선 화면" loading="lazy"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H390V845H0ZM14 100H376A6 6 0 0 1 382 106V364A6 6 0 0 1 376 370H14A6 6 0 0 1 8 364V106A6 6 0 0 1 14 100ZM14 390H376A6 6 0 0 1 382 396V734A6 6 0 0 1 376 740H14A6 6 0 0 1 8 734V396A6 6 0 0 1 14 390Z"/><rect x="8" y="100" width="374" height="270" rx="6" class="box"/><rect x="8" y="390" width="374" height="350" rx="6" class="box"/></svg></div><img class="lc-frm" src="lc/tp/frame.webp" alt=""></div></div>
+   <div class="lc-bench-tc" data-i="2"><div class="lc-ph"><div class="lc-scr"><img src="lc/di/tb/d4_content.png" alt="검색으로 바로 찾기 개선 화면" loading="lazy"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H390V845H0ZM22 108H368A6 6 0 0 1 374 114V148A6 6 0 0 1 368 154H22A6 6 0 0 1 16 148V114A6 6 0 0 1 22 108ZM16 226H374A6 6 0 0 1 380 232V384A6 6 0 0 1 374 390H16A6 6 0 0 1 10 384V232A6 6 0 0 1 16 226Z"/><rect x="16" y="108" width="358" height="46" rx="6" class="box"/><rect x="10" y="226" width="370" height="164" rx="6" class="box"/></svg></div><img class="lc-frm" src="lc/tp/frame.webp" alt=""></div></div>
+   <div class="lc-bench-tc" data-i="3"><div class="lc-ph"><div class="lc-scr"><img src="lc/di/tb/f1_pt_sp.png" alt="관람 목적으로 찾기 개선 화면" loading="lazy"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H390V845H0ZM14 104H376A6 6 0 0 1 382 110V138A6 6 0 0 1 376 144H14A6 6 0 0 1 8 138V110A6 6 0 0 1 14 104ZM14 148H376A6 6 0 0 1 382 154V182A6 6 0 0 1 376 188H14A6 6 0 0 1 8 182V154A6 6 0 0 1 14 148Z"/><rect x="8" y="104" width="374" height="40" rx="6" class="box"/><rect x="8" y="148" width="374" height="40" rx="6" class="box"/></svg></div><img class="lc-frm" src="lc/tp/frame.webp" alt=""></div></div>
+   <div class="lc-bench-tc" data-i="4"><div class="lc-ph"><div class="lc-scr"><img src="lc/di/tb/g2_jamsil.png" alt="지역으로 영화관 찾기 개선 화면" loading="lazy"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H390V845H0ZM21 264H369A6 6 0 0 1 375 270V310A6 6 0 0 1 369 316H21A6 6 0 0 1 15 310V270A6 6 0 0 1 21 264ZM20 328H370A6 6 0 0 1 376 334V598A6 6 0 0 1 370 604H20A6 6 0 0 1 14 598V334A6 6 0 0 1 20 328Z"/><rect x="15" y="264" width="360" height="52" rx="6" class="box"/><rect x="14" y="328" width="362" height="276" rx="6" class="box"/></svg></div><img class="lc-frm" src="lc/tp/frame.webp" alt=""></div></div>
+   <div class="lc-bench-tc" data-i="5"><div class="lc-ph"><div class="lc-scr"><img src="lc/di/tb/h3_cmp.png" alt="영화관 나란히 비교 개선 화면" loading="lazy"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H390V845H0ZM20 162H372A6 6 0 0 1 378 168V200A6 6 0 0 1 372 206H20A6 6 0 0 1 14 200V168A6 6 0 0 1 20 162ZM296 210H370A6 6 0 0 1 376 216V228A6 6 0 0 1 370 234H296A6 6 0 0 1 290 228V216A6 6 0 0 1 296 210ZM18 402H372A6 6 0 0 1 378 408V642A6 6 0 0 1 372 648H18A6 6 0 0 1 12 642V408A6 6 0 0 1 18 402Z"/><rect x="14" y="162" width="364" height="44" rx="6" class="box"/><rect x="290" y="210" width="86" height="24" rx="6" class="box"/><rect x="12" y="402" width="366" height="246" rx="6" class="box"/></svg></div><img class="lc-frm" src="lc/tp/frame.webp" alt=""></div></div>
+   <div class="lc-bench-tc" data-i="6"><div class="lc-ph"><div class="lc-scr"><img src="lc/di/tb/i2_pop.png" alt="좌석이 없을 때 다른 영화관 개선 화면" loading="lazy"><svg viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true"><path class="dim" fill-rule="evenodd" d="M0 0H390V845H0ZM20 174H370A6 6 0 0 1 376 180V264A6 6 0 0 1 370 270H20A6 6 0 0 1 14 264V180A6 6 0 0 1 20 174ZM20 280H370A6 6 0 0 1 376 286V582A6 6 0 0 1 370 588H20A6 6 0 0 1 14 582V286A6 6 0 0 1 20 280Z"/><rect x="14" y="174" width="362" height="96" rx="6" class="box"/><rect x="14" y="280" width="362" height="308" rx="6" class="box"/></svg></div><img class="lc-frm" src="lc/tp/frame.webp" alt=""></div></div>
+   <button class="lc-bench-ar lc-bench-prev" type="button" aria-label="이전 화면">‹</button><button class="lc-bench-ar lc-bench-next" type="button" aria-label="다음 화면">›</button>
+  </div>
+  <div class="lc-bench-cap">
+   <div class="cur" data-i="0" data-g="특별관 탐색"><h4>특별관 차이 알아보기</h4><p>특별관별 화면 · 사운드 · 좌석 정보를</p><p>나란히 보며 스페셜관을 유형별로 비교함</p></div>
+   <div class="" data-i="1" data-g="특별관 탐색"><h4>좌석 시야 미리 보기</h4><p>고른 좌석의 시야를 예매 전 확인함</p><p>앞 열 · 뒤 열 좌석과 나란히 비교함</p></div>
+   <div class="" data-i="2" data-g="영화 탐색"><h4>검색으로 바로 찾기</h4><p>영화 · 이벤트 · 콘텐츠를 한 번에 찾아볼 수 있음</p><p>아는 이름만으로 예매를 시작함</p></div>
+   <div class="" data-i="3" data-g="영화 탐색"><h4>관람 목적으로 찾기</h4><p>스페셜관 · 특별상영 탭으로 나눠 보여 줌</p><p>영화 제목을 몰라도 관람 목적에서 고름</p></div>
+   <div class="" data-i="4" data-g="영화관 탐색"><h4>지역으로 영화관 찾기</h4><p>영화관 선택 시 지역명을 검색해 선택</p><p>인근 지역의 영화관을 함께 보여 줌</p></div>
+   <div class="" data-i="5" data-g="영화관 탐색"><h4>영화관 나란히 비교</h4><p>영화관 2–3곳을 한 번에 고르고</p><p>고른 영화관의 회차를 한 화면에서 비교함</p></div>
+   <div class="" data-i="6" data-g="영화관 탐색"><h4>좌석이 없을 때 다른 영화관</h4><p>고른 영화 · 날짜 · 인원을 유지하면서</p><p>가까운 영화관의 같은 조건 회차를 보여 줌</p></div>
+  </div>
+ </div>
+</div>

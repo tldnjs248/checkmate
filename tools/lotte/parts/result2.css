@@ -1,0 +1,86 @@
+/* 2 · 3차 사용성 테스트 결과 공통(result2 · result3) — 원본 #sr2 · #sr3. 원본 파랑 강조 칸 → --surface-2 + 굵게, 화면 위 설명만 --hot */
+.kc .lc-vr{--pw:236px;--cw:150px}
+.kc .lc-vr-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s5)}
+.kc .lc-vr-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.kc .lc-vr-tab{height:32px;padding:0 12px;border:0;border-radius:var(--r-outer);background:var(--surface);font:var(--f-l);font-weight:600;color:var(--label-3);cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}
+.kc .lc-vr-tab:hover{color:var(--label)}
+.kc .lc-vr-tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.kc .lc-vr-nav{display:flex;gap:6px;flex:none}
+.kc .lc-vr-nav button{width:40px;height:40px;border:1px solid var(--line);border-radius:var(--r-outer);background:var(--paper);font:var(--f-b);color:var(--label);cursor:pointer;transition:background-color .15s,border-color .15s}
+.kc .lc-vr-nav button:hover:not(:disabled){background:var(--surface);border-color:var(--ink-3)}
+.kc .lc-vr-nav button:disabled{opacity:.35;cursor:default}
+.kc .lc-vr-g{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--pw) + 28px + var(--cw));gap:var(--s5);margin-top:var(--s4);align-items:start}
+.kc .lc-vr-s .lc-vr-g{grid-template-columns:minmax(0,1fr) var(--pw)}
+.kc .lc-vr-l{min-width:0}
+/* 미션 문장 — 원본 제목 자리(탭마다 그 미션 문장으로) */
+.kc .lc-vr-h{font:var(--f-b);font-weight:500;color:var(--label);min-height:3em;word-break:keep-all}
+.kc .lc-vr-h span{display:block}
+.kc .lc-vr-h i{font-style:normal;font-weight:600;color:var(--label-3);margin-right:10px;font-variant-numeric:tabular-nums}
+/* 표 */
+.kc .lc-vr-tw{margin-top:var(--s3);overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-outer);background:var(--paper)}
+.kc .lc-vr-s .lc-vr-tw{margin-top:0}
+.kc .lc-vr-tb{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.kc .lc-vr-tb th,.kc .lc-vr-tb td{padding:10px 4px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--line);word-break:keep-all;transition:background-color .45s,color .45s,opacity .45s}
+.kc .lc-vr-tb tbody tr:last-child>*{border-bottom:0}
+.kc .lc-vr-tb thead th{background:var(--surface);font:var(--f-l);font-weight:600;color:var(--label)}
+.kc .lc-vr-tb thead th i{display:block;font-style:normal;color:var(--label-3)}
+.kc .lc-vr-tb thead th:first-child,.kc .lc-vr-tb th.rh{width:14%;text-align:left;padding-left:14px;font:var(--f-l);font-weight:600;color:var(--label)}
+.kc .lc-vr-tb td{font:var(--f-b);color:var(--label)}
+.kc .lc-vr-tb td small{font:var(--f-l);color:var(--label-3)}
+.kc .lc-vr-tb td em{display:block;font:var(--f-l);font-style:normal;color:var(--label-3)}
+.kc .lc-vr-tb td.op{font:var(--f-l);color:var(--label-2)}
+/* 인사이트가 짚는 칸 */
+.kc .lc-vr-tb.focus td[data-r]:not(.on):not(.soft){opacity:.32}
+.kc .lc-vr-tb.focus thead th[data-c]:not(.lit),.kc .lc-vr-tb.focus th.rh:not(.lit){color:var(--label-3)}
+.kc .lc-vr-tb td.on{background:var(--surface-2);font-weight:700}
+.kc .lc-vr-tb td.on em,.kc .lc-vr-tb td.on small{color:var(--label-2);font-weight:500}
+.kc .lc-vr-tb td.soft{background:var(--surface)}
+/* 인사이트 상자 */
+.kc .lc-vr-ib{margin-top:var(--s3);padding:20px 24px;border-radius:var(--r-outer);background:var(--surface);min-height:120px}
+.kc .lc-vr-ib h4{font:var(--f-s);color:var(--label);word-break:keep-all;text-wrap:balance}
+.kc .lc-vr-ib h4 .tk{color:var(--label-3);margin-right:10px}
+.kc .lc-vr-ib p{margin-top:6px;font:var(--f-b);color:var(--label-2);word-break:keep-all;text-wrap:pretty}
+.kc .lc-vr-ib p b{font-weight:600;color:var(--label)}
+.kc .lc-vr-gp{display:grid;grid-template-columns:7.5em 5.5em minmax(0,1fr);gap:12px;align-items:baseline}
+.kc .lc-vr-gp+.lc-vr-gp{margin-top:4px}
+.kc .lc-vr-gp b{font-weight:600;color:var(--label)}
+.kc .lc-vr-gp i{font-style:normal;color:var(--label-3)}
+.kc .lc-vr-gp>span{font-weight:400;color:var(--label-2)}
+.kc .lc-vr-h.sw,.kc .lc-vr-ib.sw{animation:lcVrIn .4s cubic-bezier(.32,.72,0,1)}
+@keyframes lcVrIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 폰 + 설명 */
+.kc .lc-vr-r{min-width:0}
+.kc .lc-vr-pw{position:relative;width:calc(var(--pw) + 28px + var(--cw))}
+.kc .lc-vr-s .lc-vr-pw{width:var(--pw)}
+.kc .lc-vr-pw .lc-ph{width:var(--pw)}
+.kc .lc-vr-scr{background:var(--paper)}
+.kc .lc-vr-scr>.lc-vr-im{opacity:0;transition:opacity .35s ease}
+.kc .lc-vr-scr>.lc-vr-im.on{opacity:1}
+.kc .lc-vr-scr .dim{transition:opacity .35s}
+.kc .lc-vr-scr .box{transition:opacity .35s}
+.kc .lc-vr-scr.pre .dim,.kc .lc-vr-scr.pre .box{opacity:0}
+.kc .lc-vr-co{position:absolute;inset:0;pointer-events:none;z-index:4}
+.kc .lc-vr-co svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.kc .lc-vr-ld{fill:none;stroke:var(--hot);stroke-width:1.5;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .3s ease}
+.kc .lc-vr-dt{fill:var(--hot);opacity:0;transition:opacity .2s ease}
+.kc .lc-vr-co g.in .lc-vr-ld{stroke-dashoffset:0;transition:stroke-dashoffset .4s cubic-bezier(.32,.72,0,1)}
+.kc .lc-vr-co g.in .lc-vr-dt{opacity:1;transition:opacity .2s ease .3s}
+.kc .lc-vr-cl{position:absolute;left:calc(var(--pw) + 38px);width:var(--cw);transform:translateY(-50%);font:var(--f-l);font-weight:600;color:var(--label);word-break:keep-all;text-wrap:balance;opacity:0;translate:-6px 0;transition:opacity .25s,translate .25s}
+.kc .lc-vr-cl.in{opacity:1;translate:0 0;transition:opacity .4s ease .3s,translate .5s cubic-bezier(.32,.72,0,1) .3s}
+.kc .lc-vr-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (min-width:1680px){.kc .lc-vr{--pw:256px;--cw:160px}}
+@media (max-width:1180px){
+  .kc .lc-vr-g,.kc .lc-vr-s .lc-vr-g{grid-template-columns:minmax(0,1fr)}
+  .kc .lc-vr-r{display:flex;justify-content:center}
+}
+@media (max-width:760px){
+  .kc .lc-vr-tb{min-width:620px}
+  .kc .lc-vr-s .lc-vr-tb{min-width:760px}
+  .kc .lc-vr-gp{grid-template-columns:auto minmax(0,1fr);gap:0 10px}
+  .kc .lc-vr-gp>span{grid-column:1/-1}
+}
+@media (max-width:520px){
+  .kc .lc-vr{--pw:176px;--cw:calc(100vw - 176px - 28px - 58px)}
+  .kc .lc-vr-bar{flex-wrap:wrap}
+  .kc .lc-vr-ib{padding:16px 18px}
+}

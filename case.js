@@ -285,6 +285,30 @@ if(V&&Object.keys(DOCS).length){var pg=$('.sdv-pg',V),im=$('img',pg),rail=$('.sd
   (function(){var x0=0,y0=0,on2=false;pg.addEventListener('pointerdown',function(e){on2=true;x0=e.clientX;y0=e.clientY});
     pg.addEventListener('pointerup',function(e){if(!on2)return;on2=false;var dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(i0+(dx<0?1:-1));else if(dy>90)hide()});
     pg.addEventListener('pointercancel',function(){on2=false})})()}
+/* 발표 웹 쇼잉 보기 — 2026-12-13 (사용자 지정) CHECKMATE 개요에서 기말 발표 오프닝(show/)을 그 자리에서 튼다.
+   [data-show] 단추 → 문서 뷰어와 같은 어두운 판 위에 16:9 iframe. 쇼잉은 ?embed=1 이라 마지막에 사이트로 넘어가지 않는다.
+   넘기기: 화면 누르기 · ← → · Enter · 이전/다음 단추(쇼잉이 알려 주는 처음/끝에 맞춰 잠근다). 닫으면 iframe 을 비워 영상을 멈춘다. */
+(function(){var bt=$$('[data-show]');if(!bt.length)return;
+  var W=document.createElement('div');W.className='sdv shv';W.hidden=true;W.setAttribute('role','dialog');W.setAttribute('aria-modal','true');W.setAttribute('aria-label','발표 웹 쇼잉');
+  W.innerHTML='<div class="sdv-top"><h2>발표 웹 쇼잉</h2><span class="cnt">화면을 누르거나 → 키로 넘겨 보세요</span><button class="sdv-x press" type="button" aria-label="닫기"><svg class="i"><use href="#i-x"/></svg></button></div><div class="sdv-mid"><button class="pd prev press" type="button" aria-label="이전 장면"><svg class="i"><use href="#i-left"/></svg></button><div class="sdv-pg shv-pg"></div><button class="pd next press" type="button" aria-label="다음 장면"><svg class="i"><use href="#i-right"/></svg></button></div>';
+  ($('.kc-layer')||document.body).appendChild(W);
+  var box=$('.shv-pg',W),fr=null,open=false,from=null,pv=$('.pd.prev',W),nx=$('.pd.next',W),hint=$('.cnt',W);
+  function send(m){if(fr&&fr.contentWindow)fr.contentWindow.postMessage({show:m},'*')}
+  function show(src){from=document.activeElement;W.hidden=false;open=true;window.__lock&&window.__lock(true);
+    fr=document.createElement('iframe');fr.src=src;fr.title='발표 웹 쇼잉';fr.setAttribute('allow','autoplay; fullscreen');box.appendChild(fr);
+    pv.disabled=true;nx.disabled=false;hint.textContent='화면을 누르거나 → 키로 넘겨 보세요';
+    fr.addEventListener('load',function(){try{fr.contentWindow.focus()}catch(e){}});
+    requestAnimationFrame(function(){W.classList.add('on')});$('.sdv-x',W).focus({preventScroll:true})}
+  function hide(){if(!open)return;open=false;W.classList.remove('on');window.__lock&&window.__lock(false);
+    setTimeout(function(){if(!open){W.hidden=true;box.innerHTML='';fr=null}},280);if(from&&from.focus)from.focus({preventScroll:true})}
+  bt.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.show)})});
+  $('.sdv-x',W).addEventListener('click',hide);pv.addEventListener('click',function(){send('prev')});nx.addEventListener('click',function(){send('next')});
+  addEventListener('message',function(e){if(!open||!fr||e.source!==fr.contentWindow)return;var d=e.data||{};
+    if(d.show==='close')hide();else if(d.show==='at'){pv.disabled=!!d.first;nx.disabled=!!d.last;hint.textContent=d.last?'마지막 장면입니다':'화면을 누르거나 → 키로 넘겨 보세요'}});
+  addEventListener('keydown',function(e){if(!open)return;if(e.key==='Escape'){e.stopImmediatePropagation();hide()}
+    else if(['ArrowRight','Enter',' ','PageDown','ArrowDown'].indexOf(e.key)>-1&&document.activeElement!==fr&&!((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.tagName==='BUTTON')){e.preventDefault();send('next')}
+    else if(['ArrowLeft','PageUp','ArrowUp','Backspace'].indexOf(e.key)>-1&&document.activeElement!==fr){e.preventDefault();send('prev')}},true);
+  if(window.__trap)window.__trap(W)})();
 })();
 
 (function(){

@@ -1,0 +1,88 @@
+/* 벤치마킹(원본 #sbm) — Enter 세 단계를 블록 셋으로 폄.
+   원본 글자 44 · 30 · 22 · 18 → 네 단, 흰 카드 + 선 → 회색 카드(--kcard), 파란 상자 · 누르는 점 → --hot */
+
+/* ① 개선 방향 카드 셋 — 이름 · 목표 · 1차에서 막힌 곳 · 요구사항 네 줄을 subgrid 로 맞춤(원본 .bcs.pb min-height 231) */
+.kc .lc-bench-dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:var(--s-5);margin-top:var(--s-6)}
+.kc .lc-bench-dc{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:0;min-width:0;padding:var(--s-6);background:var(--kcard);border-radius:var(--r-outer)}
+.kc .lc-bench-dn{font:var(--f-s);color:var(--label)}
+.kc .lc-bench-dg{margin-top:var(--s-1);font:var(--f-b);color:var(--label-2)}
+.kc .lc-bench-ds{margin-top:var(--s-5);padding-top:var(--s-5);border-top:1px solid var(--line)}
+.kc .lc-bench-lb{font:var(--f-l);color:var(--label-3)}
+.kc .lc-bench-tk{margin-top:var(--s-2);font:var(--f-b);color:var(--label)}
+.kc .lc-bench-tk span{margin-right:.4em;color:var(--label-3)}
+.kc .lc-bench-ds ul{margin:var(--s-1) 0 0;padding:0;list-style:none;display:grid;gap:var(--s-1)}
+.kc .lc-bench-pl li{font:var(--f-b);color:var(--label-2)}
+.kc .lc-bench-pl+.lc-bench-tk{margin-top:var(--s-3)}
+.kc .lc-bench-rl{margin-top:var(--s-2)!important}
+.kc .lc-bench-rl li{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;font:var(--f-b);color:var(--label-2)}
+.kc .lc-bench-rl li span{font:var(--f-l);color:var(--label)}
+
+/* ② 벤치마킹 앱 화면 다섯 — 방향 머리 한 줄 + 폰 · 앱 이름 · 기능 이름 · 두 줄(subgrid 로 같은 줄 높이) */
+.kc .lc-bench-rail{margin-top:var(--s-6)}
+.kc .lc-bench-bm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto auto auto;column-gap:clamp(12px,1.6vw,24px)}
+.kc .lc-bench-gh{grid-row:1;margin-bottom:var(--s-5);padding:var(--s-2) var(--s-4);background:var(--kcard);border-radius:var(--r-outer);font:var(--f-s);color:var(--label);white-space:nowrap}
+.kc .lc-bench-pc{grid-row:2 / span 4;display:grid;grid-template-rows:subgrid;row-gap:0;margin:0;min-width:0}
+.kc .lc-bench-pc figcaption{display:contents}
+.kc .lc-bench-app{margin-top:var(--s-4);font:var(--f-l);color:var(--label-3)}
+.kc .lc-bench-pc h4{font:var(--f-s);color:var(--label)}
+.kc .lc-bench-pc ul{margin:var(--s-2) 0 0;padding:0;list-style:none;display:grid;align-content:start;gap:var(--s-1)}
+.kc .lc-bench-pc li{font:var(--f-b);color:var(--label-2);text-wrap:pretty}
+/* 상자 · 어둡게는 폰이 떠오른 뒤 차례로(원본 1.2s + 0.08s 간격) */
+.kc .lc-bench-pc .lc-scr>svg{opacity:0}
+.kc .lc-bench-pc.in .lc-scr>svg{opacity:1;transition:opacity .6s ease calc(.6s + var(--k,0) * .12s)}
+.kc .lc-bench-pc.in.done .lc-scr>svg{transition-delay:0s}
+
+/* ③ 개선한 화면 일곱 — 원본 돌림판(가운데 1 · 양옆 .74 배 · 흐림 .55/.3) */
+.kc .lc-bench-btns{margin-top:var(--s-5)}
+.kc .lc-bench-car{--pw:clamp(200px,26cqw,300px);container-type:inline-size;margin-top:var(--s-6);outline:none}
+.kc .lc-bench-car:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:var(--r-outer)}
+.kc .lc-bench-nav{display:flex;flex-direction:column;align-items:center;gap:var(--s-3)}
+.kc .lc-bench-g{display:flex;align-items:baseline;gap:var(--s-3);font:var(--f-s);color:var(--label)}
+.kc .lc-bench-g b{font-weight:inherit}
+.kc .lc-bench-g span{font:var(--f-l);color:var(--label-3)}
+.kc .lc-bench-g em{font-style:normal;color:var(--label)}
+.kc .lc-bench-dots{display:flex;gap:6px}
+.kc .lc-bench-dots button{width:28px;height:20px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.kc .lc-bench-dots button::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;border-radius:2px;background:var(--line);transition:background-color .2s}
+.kc .lc-bench-dots button:hover::before{background:var(--kbar)}
+.kc .lc-bench-dots button.cur::before{background:var(--ink)}
+.kc .lc-bench-stage{position:relative;margin-top:var(--s-5);height:calc(var(--pw) * 2760 / 1350);overflow:hidden;touch-action:pan-y}
+.kc .lc-bench-tc{position:absolute;left:50%;top:0;width:var(--pw);margin-left:calc(var(--pw) / -2);transform-origin:50% 42%;--tx:0px;--sc:1;--op:1;opacity:var(--op);transform:translateX(var(--tx)) scale(var(--sc));transition:opacity .6s ease,transform .9s cubic-bezier(.32,.72,0,1);cursor:pointer}
+.kc .lc-bench-tc.cur{cursor:default;z-index:2}
+.kc .lc-bench-car:not(.on) .lc-bench-tc{transition:none}
+/* 누르는 순서: 앞 화면(sq)이 위에 덮였다가 차례로 사라지고, 누른 자리에 점이 퍼짐 */
+.kc .lc-bench-tc .lc-scr>img.sq{z-index:1;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.kc .lc-bench-tc .lc-scr>img.sq.on{opacity:1}
+.kc .lc-bench-tap{position:absolute;z-index:3;width:15%;aspect-ratio:1;border-radius:50%;border:2px solid var(--hot);background:rgba(229,72,77,.3);transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none}
+.kc .lc-bench-tap.go{animation:lcbenchtap .3s ease-out}
+@keyframes lcbenchtap{0%{opacity:.95;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+/* 상자는 지금 화면의 순서가 끝난 뒤(sd)에만 */
+.kc .lc-bench-tc .lc-scr>svg{opacity:0;transition:opacity .2s}
+.kc .lc-bench-tc.cur.sd .lc-scr>svg{opacity:1;transition:opacity .35s ease}
+.kc .lc-bench-ar{position:absolute;top:50%;z-index:4;width:44px;height:44px;margin-top:-22px;border:1px solid var(--line);border-radius:var(--r-outer);background:var(--paper);font:var(--f-s);color:var(--label);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .15s,border-color .15s,opacity .2s}
+.kc .lc-bench-ar:hover{background:var(--surface);border-color:var(--ink-3)}
+.kc .lc-bench-ar:disabled{opacity:.3;cursor:default;background:var(--paper);border-color:var(--line)}
+.kc .lc-bench-prev{left:0}
+.kc .lc-bench-next{right:0}
+.kc .lc-bench-cap{display:grid;margin-top:var(--s-5);text-align:center}
+.kc .lc-bench-cap>div{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .35s ease;pointer-events:none}
+.kc .lc-bench-cap>div.cur{opacity:1;transform:none;transition:opacity .5s ease .15s,transform .7s cubic-bezier(.16,1,.3,1) .15s}
+.kc .lc-bench-cap h4{font:var(--f-s);color:var(--label)}
+.kc .lc-bench-cap p{font:var(--f-b);color:var(--label-2)}
+.kc .lc-bench-cap h4+p{margin-top:var(--s-1)}
+
+@media (max-width:1100px){
+  .kc .lc-bench-dirs{column-gap:var(--s-4)}
+  .kc .lc-bench-dc{padding:var(--s-5)}
+}
+@media (max-width:900px){
+  .kc .lc-bench-dirs{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:var(--s-4)}
+  .kc .lc-bench-dc{grid-row:auto;grid-template-rows:none}
+  /* 폰 줄은 옆으로 밀어 보기(줄 안에서만 넘침) */
+  .kc .lc-bench-rail{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:var(--s-3);scrollbar-width:thin}
+  .kc .lc-bench-bm{grid-template-columns:repeat(5,clamp(180px,44vw,220px));column-gap:16px;width:max-content}
+}
+@media (max-width:760px){
+  .kc .lc-bench-car{--pw:clamp(180px,52cqw,240px)}
+  .kc .lc-bench-ar{top:auto;bottom:0;margin-top:0}
+}

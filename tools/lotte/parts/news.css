@@ -1,0 +1,12 @@
+/* ── 오프닝 영상 (원본 sop · OPG) ── 원본은 장에 들어오면 인트로가 재생되고, 36.6초에서 멈춘 뒤 Enter 로 뉴스가 이어졌다.
+   여기서는 뉴스 부분만 자른 영상을 눌러서 재생(소리 있음) */
+.kc .lc-news-v{position:relative;margin-top:var(--s5);aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-outer);background:#0A0A0A}
+.kc .lc-news-vid{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:#0A0A0A}
+.kc .lc-news-p{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);width:100%;padding:0;border:0;background:rgba(10,10,10,.28);color:#fff;cursor:pointer;transition:background-color .15s}
+.kc .lc-news-p svg{width:72px;height:72px;padding:20px 18px 20px 22px;border-radius:50%;background:rgba(255,255,255,.94);fill:var(--ink);transition:scale .15s}
+.kc .lc-news-p span{font:var(--f-l);font-weight:600;color:#fff}
+.kc .lc-news-p:hover{background:rgba(10,10,10,.18)}
+.kc .lc-news-p:hover svg{scale:1.06}
+.kc .lc-news-v.is-play .lc-news-p{display:none}
+.kc .lc-news .src{margin-top:var(--s3)}
+@media (max-width:760px){.kc .lc-news-p svg{width:56px;height:56px;padding:15px 13px 15px 17px}}

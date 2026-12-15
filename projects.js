@@ -42,7 +42,7 @@ const projects = [
   },
   {
     id: 'dmd-graduation',
-    featured: 4,
+    featured: 3,
     name: "Delight Insight 2026 | LET'S SYNC 브랜딩",
     description: '학과의 다양한 작업을 하나의 브랜드 경험으로 연결하고, 관람 목적에 맞게 웹과 전시 현장을 탐색할 수 있도록 설계한 프로젝트입니다.',
     types: ['brand'],
@@ -51,7 +51,7 @@ const projects = [
   },
   {
     id: 'mould',
-    featured: 3,
+    featured: 4,
     name: 'MOULD | 공간을 개인화하는 몰입형 미디어 기반 주거 경험 서비스',
     description: '물리적 인테리어 변경 없이 공간 경험을 상황에 따라 전환할 수 있는 서비스를 영상 광고를 통해 제안한 프로젝트입니다.',
     types: ['service', 'brand'],
@@ -60,7 +60,7 @@ const projects = [
   },
   {
     id: 'korail-talk',
-    featured: 1,
+    featured: 2,
     name: '코레일톡 | 사용자 검증을 통한 예약 승차권 조회 UX/UI 개선',
     description: '사용성 평가와 아이트래킹을 통해 예약 승차권의 반복 탐색 문제를 검증하고, 조회 구조와 사용자 경로를 개선한 프로젝트입니다.',
     types: ['ux'],
@@ -69,7 +69,7 @@ const projects = [
   },
   {
     id: 'lotte-cinema',
-    featured: 2,
+    featured: 1,
     name: '롯데시네마 | 특별관 탐색 경험 개선',
     description: '롯데시네마의 특별관을 더 쉽고 편하게 선택할 수 있도록 예매 흐름을 개선한 프로젝트입니다.',
     types: ['ux'],

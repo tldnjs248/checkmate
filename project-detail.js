@@ -4,7 +4,7 @@
    · 본문은 이미지 자리 위에 둔다. 더미 글자가 보이는 배치(process · evidence)는 쓰지 않는다. */
 const projects = [
   {
-    id:'korail-talk',number:'01',
+    id:'korail-talk',number:'02',
     title:'코레일톡 | 사용자 검증을 통한 예약 승차권 조회 UX/UI 개선',
     summary:'흩어져 있던 예약 승차권 조회 기능을 한곳으로 모아, 탐색 시간을 24.5초에서 6.4초로 줄였습니다.',
     type:'UX 개선',period:'2026.03 — 07',
@@ -49,7 +49,7 @@ const projects = [
     ]
   },
   {
-    id:'mould',number:'02',
+    id:'mould',number:'04',
     title:'MOULD | 공간을 개인화하는 몰입형 미디어 기반 주거 경험 서비스',
     summary:'사용자 요구와 기술의 적용 · 운영 조건을 함께 검토해 개인화 주거 서비스의 구조를 설계했습니다. 서비스 콘셉트를 공간별 경험과 태블릿 UX, 영상 시나리오로 연결해 구현 가능성과 전달력을 갖춘 제안으로 구체화했습니다.',
     type:'영상 기획 · 서비스 기획 · 브랜드 / 경험',period:'2026.03 — 07',
@@ -89,7 +89,7 @@ const projects = [
     ]
   },
   {
-    id:'lotte-cinema',number:'03',
+    id:'lotte-cinema',number:'01',
     title:'롯데시네마 | 특별관 탐색 경험 개선',
     summary:'롯데시네마의 특별관을 더 쉽고 편하게 선택할 수 있도록 예매 흐름을 개선한 프로젝트입니다.',
     type:'UX 개선',period:'2026.09 — 12',
@@ -129,7 +129,7 @@ const projects = [
     ]
   },
   {
-    id:'dmd-graduation',number:'04',
+    id:'dmd-graduation',number:'03',
     /* 2026-11-23 보고서판으로 — 내용과 목차는 case-dmd-graduation.js 가 들고 온다.
        아래 sections 는 보고서판에서 쓰이지 않지만, case 파일을 못 불러왔을 때의
        대비책으로 남겨 둔다 (addJS 의 onerror 가 rv-js 를 걷어낸다) */

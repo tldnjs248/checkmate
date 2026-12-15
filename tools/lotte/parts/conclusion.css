@@ -1,0 +1,52 @@
+/* 프로젝트 결론 — 원본 #scn. 왼쪽 1차 · 3차 표 + 사후 설문, 오른쪽 최종 개선안 폰.
+   원본 Enter 1 · 2 → 탭 두 개(사용성 테스트 · 사후 설문). 원본 파랑(3차 값 · 인용 · 행 바탕)은 먹색 굵게 · --surface 로 */
+.kc .lc-cn-g{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--s-6);align-items:start;margin-top:var(--s-6)}
+.kc .lc-cn-l{min-width:0}
+.kc .lc-cn-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r-outer);background:var(--surface)}
+.kc .lc-cn-tab{height:36px;padding:0 14px;border:0;border-radius:var(--r-outer);background:transparent;font:var(--f-l);color:var(--label-3);cursor:pointer;transition:background-color .2s,color .2s}
+.kc .lc-cn-tab:hover{color:var(--label)}
+.kc .lc-cn-tab[aria-selected="true"]{background:var(--paper);color:var(--label);font-weight:600}
+.kc .lc-cn-tw{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-3)}
+.kc .lc-cn-tb{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--line);border-radius:var(--r-outer);overflow:hidden;font-variant-numeric:tabular-nums}
+.kc .lc-cn-tb th,.kc .lc-cn-tb td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:center;transition:background-color .45s ease,opacity .45s ease}
+.kc .lc-cn-tb tbody tr:last-child>*{border-bottom:0}
+.kc .lc-cn-tb thead th{font:var(--f-l);font-weight:600;color:var(--label-2);background:var(--surface)}
+.kc .lc-cn-tb thead th:first-child{width:58%;text-align:left}
+.kc .lc-cn-tb tbody th{text-align:left;font:var(--f-b);font-weight:600;color:var(--label)}
+.kc .lc-cn-tb tbody th i{display:block;font:var(--f-l);font-style:normal;color:var(--label-3)}
+.kc .lc-cn-tb td{font:var(--f-s);color:var(--label-2)}
+.kc .lc-cn-tb td em{display:block;font:var(--f-l);font-style:normal;color:var(--label-3)}
+.kc .lc-cn-tb td.f{font-weight:700;color:var(--label)}
+.kc .lc-cn-tb td.f em{color:var(--label-2)}
+/* 사후 설문 — 이름 칸 + 글 · 인용 */
+.kc .lc-cn-sv thead th:first-child{width:auto}
+.kc .lc-cn-sv tbody th{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;font-weight:500}
+.kc .lc-cn-sv tbody th i{padding-top:2px}
+.kc .lc-cn-sv q{display:block;margin-top:6px;font:var(--f-b);color:var(--label-2);quotes:'“' '”';transition:color .45s ease}
+.kc .lc-cn-sv q::before{content:open-quote}
+.kc .lc-cn-sv q::after{content:close-quote}
+/* 단계 — 고른 줄만 진하게 */
+.kc .lc-cn-tw.focus tr[data-k]:not(.on)>*{opacity:.35}
+.kc .lc-cn-tb tr.on>*{background:var(--surface)}
+.kc .lc-cn-sv tr.on q{color:var(--label);font-weight:600}
+/* 폰 */
+.kc .lc-cn-r{position:sticky;top:96px}
+.kc .lc-cn-scr>img{opacity:0;transition:opacity .45s cubic-bezier(.45,0,.55,1)}
+.kc .lc-cn-scr>img.on{opacity:1}
+.kc .lc-cn-dim,.kc .lc-cn-bx{opacity:0;transition:opacity .45s ease}
+.kc .lc-cn-scr.show .lc-cn-dim{opacity:1}
+.kc .lc-cn-scr.show .lc-cn-bx{opacity:1;transition:opacity .4s ease .3s}
+.kc .lc-cn-bx{stroke-width:3}
+@media (max-width:1024px){
+  .kc .lc-cn-g{grid-template-columns:minmax(0,1fr) 240px;gap:var(--s-4)}
+}
+@media (max-width:760px){
+  .kc .lc-cn-g{grid-template-columns:1fr}
+  .kc .lc-cn-r{position:static;order:-1;width:min(240px,64vw);margin:0 auto}
+  .kc .lc-cn-tb th,.kc .lc-cn-tb td{padding:12px 10px}
+  .kc .lc-cn-tb thead th:first-child{width:46%}
+  .kc .lc-cn-sv tbody th{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  .kc .lc-cn *{transition:none!important}
+}

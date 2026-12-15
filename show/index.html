@@ -604,16 +604,27 @@ function merge(go){
 function resetMerge(){ clearTimeout(joinT); $('#word').classList.remove('joined'); ['.m1','.m2'].forEach(s => { const m = $('#word ' + s); m.style.transition = 'none'; m.style.transform = 'none'; m.style.opacity = 0; }); }
 
 
+/* 2026-12-13 (사용자 지정) 포트폴리오 CHECKMATE 상세 안에서 보기 — ?embed=1
+   발표 때처럼 마지막 Enter 로 사이트를 열지 않고 거기서 멈춘다. 화면을 눌러도 넘어가고,
+   바깥(상세 쪽)에는 지금 위치를 알려 이전 · 다음 단추를 맞춘다. */
+const EMBED = /[?&]embed=1/.test(location.search);
+const isLast = () => S === scenes.length - 1 && B === +scenes[S].dataset.beats;
+const tell = () => { if (EMBED && parent !== window) parent.postMessage({ show: 'at', first: S === 0 && B === 0, last: isLast() }, '*'); };
 function next(){
   if (B < +scenes[S].dataset.beats) B++;
   else if (S < scenes.length - 1) { S++; B = 0; }
-  else { location.href = SITE; return; }
-  render(true);
+  else { if (EMBED) { tell(); return; } location.href = SITE; return; }
+  render(true); tell();
 }
 function prev(){
   if (B > 0) B--;
   else if (S > 0) { S--; B = +scenes[S].dataset.beats; }
-  render(false);
+  render(false); tell();
+}
+if (EMBED) {
+  addEventListener('message', e => { const d = e.data || {}; if (d.show === 'next') next(); else if (d.show === 'prev') prev(); });
+  addEventListener('click', () => { const now = performance.now(); if (now - lock < 250) return; lock = now; next(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && parent !== window) parent.postMessage({ show: 'close' }, '*'); });
 }
 let lock = 0;
 addEventListener('keydown', e => {
@@ -627,7 +638,7 @@ addEventListener('keydown', e => {
 
 const m = location.hash.match(/^#(\d+)\.(\d+)$/);
 if (m) { S = Math.min(scenes.length, +m[1]) - 1; B = Math.min(+scenes[S].dataset.beats, +m[2]); }
-Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 500))]).then(() => requestAnimationFrame(() => render(true)));
+Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 500))]).then(() => requestAnimationFrame(() => { render(true); tell(); }));
 </script>
 </body>
 </html>

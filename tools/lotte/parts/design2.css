@@ -1,0 +1,19 @@
+/* 최종 개선안 설계 — 원본 #sfd: 기울어진(-14°) 3열 사진 벽, 열마다 높이를 어긋나게(--o). 여기서는 오른쪽 판 안에 담고 천천히 흐르게 */
+.kc .lc-design2-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s6);align-items:center}
+.kc .lc-design2-x{min-width:0}
+.kc .lc-design2-b{margin-top:var(--s4)}
+.kc .lc-design2-w{position:relative;aspect-ratio:1020/860;min-width:0;overflow:hidden;border-radius:var(--r-outer);background:var(--surface);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.kc .lc-design2-r{position:absolute;left:-14%;top:-30%;width:128%;height:160%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;transform:rotate(-14deg)}
+.kc .lc-design2-c{overflow:hidden;min-height:0}
+.kc .lc-design2-t{display:flex;flex-direction:column;gap:18px;transform:translateY(var(--o))}
+.kc .lc-design2-t figure{margin:0;aspect-ratio:16/9;border-radius:var(--r-outer);overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.kc .lc-design2-t img{display:block;width:100%;height:100%;object-fit:cover}
+/* 흐름 — 열 반을 지나면 처음과 같은 그림(목록을 두 번 넣음) */
+@keyframes lcDesign2Up{from{transform:translateY(var(--o))}to{transform:translateY(calc(var(--o) - 50% - 9px))}}
+.kc .lc-design2-a .lc-design2-t{animation:lcDesign2Up 70s linear infinite;animation-play-state:paused}
+.kc .lc-design2-a .lc-design2-c:nth-child(2) .lc-design2-t{animation-direction:reverse;animation-duration:84s}
+.kc .lc-design2-a.on .lc-design2-t{animation-play-state:running}
+@media (max-width:900px){
+  .kc .lc-design2-g{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+}

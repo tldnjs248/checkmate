@@ -1,0 +1,13 @@
+/* 최종 개선안 화면 변화 — 비교 페이지를 본문 폭 16:9 틀에 끼움. 페이지가 스스로 1920×1080 을 틀에 맞춰 줄인다(본문 왼쪽에 목차가 있어 본문 밖으로 넓히지 않음) */
+.kc .lc-asistobe-st{position:relative;margin-top:var(--s5)}
+.kc .lc-asistobe-fr{position:relative;aspect-ratio:16/9;border-radius:var(--r-outer);overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.kc .lc-asistobe-if{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--paper)}
+/* 넓은 화면은 페이지 안 왼쪽 카드가 같은 목록을 보여 주므로 감춤 */
+.kc .lc-asistobe-ls{display:none;margin:var(--s4) 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.kc .lc-asistobe-ls li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font:var(--f-b);color:var(--label)}
+.kc .lc-asistobe-ls i{flex:none;width:52px;font:var(--f-l);font-style:normal;color:var(--label-3);font-variant-numeric:tabular-nums}
+.kc .lc-asistobe-b{margin-top:var(--s4)}
+@media (max-width:760px){
+  .kc .lc-asistobe-st{display:none}
+  .kc .lc-asistobe-ls{display:block}
+}

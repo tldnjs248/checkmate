@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2차 사용성 평가 결과</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#E6E9EE}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;letter-spacing:-0.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#F9FAFB;transform-origin:0 0;transform:scale(var(--s,1))}
+.hd{position:absolute;top:40px;left:0;right:40px;height:18px;font-size:18px;line-height:1;color:#8C8C8C}
+.hd span{position:absolute;top:0}
+h2{position:absolute;left:40px;top:138px;width:1040px;font-size:34px;font-weight:500;line-height:1.32;color:#000}
+.desc{position:absolute;left:1123px;top:138px;width:757px;font-size:20px;line-height:1.5;color:#3B4758}
+.card{position:absolute;left:40px;top:290px;width:1840px;height:750px;background:#fff;border:1px solid #E1E4E8;border-radius:12px;overflow:hidden}
+table{width:100%;height:100%;border-collapse:collapse;table-layout:fixed}
+th,td{font-size:18px;line-height:1.5;letter-spacing:-0.02em;text-align:left;padding:0 24px;vertical-align:middle}
+th{height:52px;background:#F1F3F6;font-size:16px;font-weight:500;color:#3B4758;border-bottom:1px solid #DCE1E7}
+td{font-weight:400;color:#3B4758;border-bottom:1px solid #DCE1E7}
+th:first-child,td:first-child{padding-left:32px} th:last-child,td:last-child{padding-right:32px}
+tr:last-child td{border-bottom:0}
+td+td,th+th{border-left:1px solid #EEF0F3}
+/* 글 역할 다섯 가지: 이름 18/600 진하게 · 핵심 값 18/600 진하게 · 알 수 있었던 것 18/500 진하게 · 자료 18/400 본문색 · 단위 · 라벨 18/400 흐리게(번호만 16/600) */
+.c1,.k{font-weight:600;color:#0E1A2B}
+.nb{font-size:16px;font-weight:600;color:#8C8C8C;margin-right:12px}
+.c4,.ins{font-weight:500;color:#0E1A2B}
+.num{text-align:center;font-variant-numeric:tabular-nums}
+.m th.num,.m td.num{padding:0 10px}
+.m th.num{white-space:nowrap}
+small{font-weight:400}
+tbody tr{height:139px}
+.m tbody tr{height:77px}
+td.num b,.br b,td.w{font-weight:600;color:#0E1A2B}
+small,.kv em{font-size:18px;font-style:normal;color:#8C8C8C}
+.br{display:flex;align-items:center;gap:20px}
+.tr{flex:1;height:16px;border-radius:4px;background:#EEF0F3;overflow:hidden}
+.tr i{display:block;height:100%;border-radius:4px;background:#9AA5B4}
+.br b{width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.kv{display:inline-block;margin-right:20px;white-space:nowrap}
+.kv em{margin-right:6px}
+.res{position:absolute;left:40px;top:936px;width:1840px;height:104px;background:#F2F3F5;border-radius:12px;padding:0 40px;display:flex;flex-direction:column;justify-content:center;gap:6px;letter-spacing:-0.02em}
+.res b{font-size:22px;font-weight:500;line-height:1.4;color:#0E1A2B}
+.res span{font-size:16px;font-weight:400;line-height:1.5;color:#3B4758}
+.frame+.frame{margin-top:24px}
+@page{size:1920px 1080px;margin:0}
+@media print{html,body{background:#F9FAFB}.frame{width:1920px;height:1080px;aspect-ratio:auto}.slide{transform:none}}
+
+/* 기준 장표 추가: 칸 안 보조 줄 · 라벨 줄(라벨 18/400 흐리게 · 값 18/400 본문색 · 첫 줄 18/500 진하게) */
+.cr tbody tr{height:232px}
+.cr td{vertical-align:top;padding-top:24px;padding-bottom:20px}
+.sub{margin-top:6px;font-weight:400;color:#3B4758}
+.lead{font-weight:500;color:#0E1A2B;margin-bottom:8px}
+.dl{display:grid;grid-template-columns:56px 1fr;column-gap:12px;row-gap:4px}
+.dl em{font-style:normal;color:#8C8C8C;font-weight:400}
+.ms tbody tr{height:69.8px}
+.ms td.grp{vertical-align:top;padding-top:21px}
+.ms td.grp.one{vertical-align:middle;padding-top:0}
+.ms tr>td:first-child:not(.grp){border-left:1px solid #EEF0F3;padding-left:24px}
+.sub2{margin-top:2px;font-weight:400;color:#8C8C8C}
+
+html,body{background:#F1F3F6}
+.frame{width:calc(1920px*var(--s));height:calc(1080px*var(--s));aspect-ratio:auto;margin:0 auto;border-radius:12px;box-shadow:0 10px 30px rgba(14,26,43,.08)}
+.wrap{padding:32px 0}.frame+.frame{margin-top:24px}
+.bx{position:absolute;background:#fff;border:1px solid #E1E4E8;border-radius:12px;overflow:hidden}
+.bh{height:52px;display:flex;align-items:center;padding:0 32px;background:#F1F3F6;border-bottom:1px solid #DCE1E7;font-size:16px;font-weight:500;color:#3B4758}
+.bb{padding:22px 32px 12px;font-size:18px;line-height:1.5;color:#3B4758}
+.bb .lead{margin-bottom:6px}
+.lab{margin-top:20px;margin-bottom:6px;color:#8C8C8C}
+.dl2,.dl3{display:grid;column-gap:16px;row-gap:4px}.dl2{grid-template-columns:200px 1fr}.dl3{grid-template-columns:90px 1fr}
+.dl2 em,.dl3 em{font-style:normal;color:#8C8C8C}
+.b3{display:grid;grid-template-columns:repeat(3,1fr);height:58px}
+.b3 span{display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:#0E1A2B}
+.b3 span+span{border-left:1px solid #EEF0F3}
+.tk{padding-top:20px}.tk p{display:flex}.tk .nb{width:12px;margin-right:16px}
+.sc{display:flex}
+.scl{width:520px;flex:none;padding:28px 32px;font-size:18px;line-height:1.5;color:#3B4758;border-right:1px solid #EEF0F3}
+.scl .lab:first-child{margin-top:0}.scl .lab{margin-top:24px}
+.scr{flex:1;display:flex;align-items:center;justify-content:center;gap:26px}
+.scr img{height:372px;width:auto;display:block}
+.ut td.it{font-weight:500;color:#0E1A2B}
+.ut td.grp{vertical-align:middle;padding-top:0}
+.ut th.num{text-align:center}
+.ms tbody tr{height:69.6px}
+.ut td.lg{border-bottom:0}
+
+h2 .h2b{font-weight:500}
+.q-fn{position:absolute;left:40px;width:1840px;font-size:14px;line-height:1.4;color:#8C8C8C}
+.q-big{font-size:28px;font-weight:600;line-height:1.2;color:#0E1A2B;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 표 줄 높이: 기본 139 대신 카드 높이에 맞춰 나눔 */
+.q-t2 tbody tr,.q-t4 tbody tr,.q-t5 tbody tr{height:auto}
+/* 1 설계 */
+.q-dl{margin:8px 0 18px;grid-template-columns:110px 1fr}.q-dl3{grid-template-columns:110px 1fr}
+.q-pt tbody tr{height:auto}
+.q-pt{height:auto;border:1px solid #E1E4E8;border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.q-pt th{height:40px;padding:0 16px}.q-pt td{height:44px;padding:0 16px;font-size:18px}
+.q-pt th:first-child,.q-pt td:first-child{padding-left:20px}
+.q-pt td+td,.q-pt th+th{border-left:1px solid #EEF0F3}.q-pt tr:last-child td{border-bottom:0}
+.q-pt .sum td{font-weight:600;color:#0E1A2B}
+.q-l0{margin-top:0}
+.q-tk{padding-top:16px}.q-tk p{margin-bottom:4px}
+.q-tk .q-g{margin:0 0 6px;font-size:16px;font-weight:600;color:#0E1A2B}
+.q-tk .q-g~.q-g{margin-top:14px}
+.q-tk .nb{width:14px;flex:none}
+.q-tk u{text-decoration:none;display:inline-flex;align-items:center;height:24px;padding:0 8px;margin-left:6px;border:1px solid #DCE1E7;border-radius:8px;font-size:14px;font-weight:500;color:#6E7887;vertical-align:2px}
+.q-ph{display:flex;justify-content:space-between;align-items:center;padding:0 36px}
+.q-ph figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;width:170px}
+.q-ph img{height:296px;width:auto;display:block;border-radius:8px;box-shadow:0 0 0 1px #E1E4E8}
+.q-ph figcaption{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;white-space:nowrap}
+.q-ph figcaption b{font-size:16px;font-weight:500;color:#0E1A2B}
+.q-ph figcaption span{font-size:14px;color:#8C8C8C}
+/* 2 기준 */
+.q-t2 td{padding-top:0;padding-bottom:0}
+.q-t2 .sub2,.q-t3 .sub2,.q-t4 .sub2{font-size:16px;margin-top:2px}
+/* 3 미션 7 · 8 */
+.q-t3 td{vertical-align:top;padding-top:26px}
+.q-t3 tbody tr{height:270px}
+.q-jd{display:grid;grid-template-columns:44px 1fr;column-gap:8px;row-gap:10px}
+.q-jd b{font-weight:600;color:#0E1A2B}
+.q-ls p+p{margin-top:10px}
+.q-t3 .res{top:auto}
+/* 막대 */
+.qb{display:flex;flex-direction:column;gap:6px}
+.qr{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.3;color:#6E7887}
+.qr i{font-style:normal;width:52px;flex:none}
+.qr .tr{display:block;flex:none;height:10px}
+.qr .tr span{display:block;height:10px;border-radius:0 8px 8px 0}
+.qr.a .tr span{background:#D5DAE1}.qr.t .tr span{background:#9AA5B4}.qr.f .tr span{background:#0E1A2B}
+.qr em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qr.f em{font-weight:600;color:#0E1A2B}
+.qr small{font-size:14px;font-weight:400;color:#8C8C8C}
+/* 4 미션별 결과 */
+.q-t4 td{padding-top:0;padding-bottom:0}
+.q-j p{font-size:16px;line-height:1.3;color:#6E7887}.q-j p+p{margin-top:6px}
+.q-j p.f{color:#0E1A2B;font-weight:500}
+.q-ev p{line-height:1.45}.q-ev b{font-weight:600;color:#0E1A2B}
+/* 5 · 6 목표별 */
+.q-t5 td{padding-top:0;padding-bottom:0}
+.q-t5 td.q-goal{vertical-align:middle}
+.q-t5 tr>td.c1:first-child{padding-left:24px;border-left:1px solid #EEF0F3}
+.q-goal .nb{display:block;margin:0 0 4px}
+.q-goal b{display:block;font-size:28px;font-weight:500;line-height:1.3;color:#0E1A2B}
+.q-goal p{margin-top:6px;font-size:16px;color:#6E7887}
+.q-mn{display:block;margin:0 0 2px}
+.q-m{display:flex;flex-direction:column;gap:12px}
+.q-mh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.q-mh p{font-size:16px;color:#8C8C8C;line-height:1.4}.q-mh p b{font-size:16px;font-weight:600;color:#0E1A2B}
+.q-mv{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.q-mv span{font-size:14px;color:#8C8C8C;white-space:nowrap}
+/* 7 설문 */
+.q-sc{position:absolute;top:290px;width:598px;height:750px;background:#fff;border:1px solid #E1E4E8;border-radius:12px;padding:28px 32px 0}
+.q-sc h3{display:flex;align-items:baseline;font-size:28px;font-weight:500;line-height:1.3;color:#0E1A2B;padding-bottom:22px;border-bottom:1px solid #DCE1E7}
+.q-si{height:213px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.q-si+.q-si{border-top:1px solid #EEF0F3}
+.q-si .q-mh p{display:flex;flex-direction:column;gap:2px}
+.q-si .q-mh p b{font-size:18px}
+.q-si .q-mh p span{font-size:16px;color:#8C8C8C}
+</style></head>
+<body><div class="wrap"><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">2차 사용성 테스트</span></div>
+<h2>2차 웹 사용성 테스트 설계</h2>
+<div class="bx" style="left:40px;top:222px;width:600px;height:372px"><div class="bh">참가자 구성</div><div class="bb">
+<p class="lead">1차 참가자 11명 + 새 참가자 8명, 총 19명</p>
+<div class="dl2 q-dl"><em>1차 참가자</em><span>같은 미션의 변화 확인</span><em>새 참가자</em><span>개선안을 처음 보는 사람의 반응 확인</span></div>
+<table class="q-pt"><colgroup><col style="width:120px"><col style="width:80px"><col></colgroup>
+<thead><tr><th>구분</th><th class="num">인원</th><th>이용 유형</th></tr></thead>
+<tbody><tr><td class="c1">1차 참가</td><td class="num">11명</td><td>라이트 5 · 미디엄 5 · 헤비 1</td></tr>
+<tr><td class="c1">새 참가</td><td class="num">8명</td><td>라이트 5 · 미디엄 1 · 헤비 2</td></tr>
+<tr class="sum"><td class="c1">합계</td><td class="num">19명</td><td>라이트 10 · 미디엄 6 · 헤비 3</td></tr></tbody></table>
+</div></div>
+<div class="bx" style="left:40px;top:610px;width:600px;height:430px"><div class="bh">시나리오 · 진행 정보</div><div class="bb">
+<p class="lab q-l0">Scenario</p>
+<p>OOO님은 이번 주 토요일 저녁, 영화를 좋아하는 친구의 생일을 맞아 잠실에서 함께 영화를 보기로 했어요. 친구에게 평소와 다른 관람 경험을 선물할 수 있는 상영관을 찾아 예매해 주세요.</p>
+<p class="lab">진행 정보</p>
+<div class="dl2 q-dl3"><em>진행 일시</em><span>2026년 12월 14일(월)–15일(화)</span><em>진행 방식</em><span>웹 링크 비대면 · 미션당 100초</span><em>참가자</em><span>19명</span></div>
+</div></div>
+<div class="bx" style="left:656px;top:222px;width:1224px;height:400px"><div class="bh">Task</div><div class="bb tk q-tk">
+<p class="q-g">1부 · 미션 1–6 · 1차와 같은 미션, 이어지는 예매 흐름</p><p><span class="nb">1</span><span>‘숀 더 쉽’을 찾아 선택해 주세요.</span></p><p><span class="nb">2</span><span>잠실 근처 영화관 두 곳에서 ‘숀 더 쉽’이 상영하는지 확인해 주세요.</span></p><p><span class="nb">3</span><span>고른 영화관들의 스페셜관 정보를 확인하고 비교한 뒤, 원하는 영화 시간을 하나 골라 주세요. <u>문장 · 기준 바뀜</u></span></p><p><span class="nb">4</span><span>영화관 비교 기능을 사용해 두 영화관 중 20-24시 상영 회차가 더 많은 곳을 찾고, 마음에 드는 회차를 선택해 주세요. <u>문장 바뀜</u></span></p><p><span class="nb">5</span><span>두 사람이 나란히 앉을 수 있는 자리를 찾아 주세요. 자리가 없으면 인원, 영화, 시간은 그대로 두고 앉을 수 있는 다른 영화관이나 회차를 찾아 주세요.</span></p><p><span class="nb">6</span><span>좌석 시야를 확인하고, 앉을 자리를 하나 골라 주세요.</span></p>
+<p class="q-g">2부 · 미션 7–8 · 새로 추가, 따로 진행</p><p><span class="nb">7</span><span>‘오디세이’를 스페셜관에서 보려고 합니다. 이 영화를 볼 때 가고 싶은 스페셜관을 골라 예매를 시작해 주세요.</span></p><p><span class="nb">8</span><span>데이트로 둘이 ‘극장판 치이카와’를 봐요. 둘이 조금 더 편하게 볼 수 있을 것 같은 스페셜관을 골라 회차를 선택해 주세요.</span></p>
+</div></div>
+<div class="bx q-ph" style="left:656px;top:638px;width:1224px;height:402px"><figure><img src="r2/p1.jpg" alt=""><figcaption><b>통합 검색</b><span>미션 1 · 2</span></figcaption></figure><figure><img src="r2/p2.jpg" alt=""><figcaption><b>스페셜관 비교</b><span>미션 3</span></figcaption></figure><figure><img src="r2/p3.jpg" alt=""><figcaption><b>영화관 비교하기</b><span>미션 4</span></figcaption></figure><figure><img src="r2/p4.jpg" alt=""><figcaption><b>같은 조건 다른 영화관</b><span>미션 5</span></figcaption></figure><figure><img src="r2/p5.jpg" alt=""><figcaption><b>좌석 시야</b><span>미션 6</span></figcaption></figure><figure><img src="r2/p6.jpg" alt=""><figcaption><b>스페셜관 설명</b><span>미션 7 · 8</span></figcaption></figure></div>
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">2차 사용성 테스트</span></div>
+<h2>2차 사용성 테스트 미션별 성공 기준<br><span class="h2b">미션 7 · 8 추가로 8개</span></h2><p class="desc">미션마다 시작 화면 · 성공 기준<br>성공 기준 충족 시 링크 자동 종료</p>
+<div class="card q-t2" style="top:290px;height:750px"><table>
+<colgroup><col style="width:340px"><col style="width:400px"><col></colgroup>
+<thead><tr><th>미션</th><th>시작 화면</th><th>성공 기준</th></tr></thead>
+<tbody><tr><td class="c1">01 영화 찾기</td><td>홈</td><td>‘숀 더 쉽’ 영화 상세를 열면 성공<div class="sub2">예매 시트 · 영화별 예매로 들어가도 인정</div></td></tr><tr><td class="c1">02 상영 확인</td><td>평촌 예매 화면</td><td>평촌을 빼고 잠실 근처 영화관 2곳 이상 선택<div class="sub2">월드타워 · 강동 · 건대입구 · 위례 · 도곡</div></td></tr><tr><td class="c1">03 스페셜관 비교<div class="sub2">기준 바뀜</div></td><td>월드타워 예매 화면</td><td>회차를 고르기 전에 스페셜관 정보를 보면 성공<div class="sub2">스페셜관 칩 2번 이상 · [자세히] 관 설명 · 다른 경로 정보</div></td></tr><tr><td class="c1">04 상영 시간 비교</td><td>평촌 예매 화면</td><td>두 영화관 시간표를 비교한 뒤 한 회차 선택<div class="sub2">나란히 보기 또는 번갈아 보기</div></td></tr><tr><td class="c1">05 좌석 선택</td><td>좌석 화면<div class="sub2">나란히 앉을 자리 없음</div></td><td>같은 조건으로 다른 영화관 · 회차의 좌석 화면에 들어가면 성공<div class="sub2">2명 · 같은 영화 · 같은 날 · 처음 회차 앞뒤 1시간</div></td></tr><tr><td class="c1">06 좌석 시야 확인</td><td>인원 화면<div class="sub2">수퍼플렉스 회차</div></td><td>좌석을 고르고 좌석 시야 화면을 열면 성공<div class="sub2">시야 화면 5초 표시 후 종료</div></td></tr><tr><td class="c1">07 스페셜관 골라 예매<div class="sub2">새로 추가</div></td><td>홈</td><td>스페셜관 회차를 골라 인원 화면으로 가면 성공<div class="sub2">일반관이면 실패 · 경로 상관없음</div></td></tr><tr><td class="c1">08 데이트 관 고르기<div class="sub2">새로 추가</div></td><td>평촌 예매 화면<div class="sub2">‘극장판 치이카와’ 고른 상태</div></td><td>스페셜관 회차를 골라 인원 화면으로 가면 성공<div class="sub2">씨네커플 · 샤롯데 · 리클라이너 · 수퍼플렉스 등</div></td></tr></tbody></table></div>
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">2차 사용성 테스트</span></div>
+<h2>2차 사용성 테스트 미션 7 · 8 성공 기준<br><span class="h2b">새로 추가한 두 미션 · 스페셜관 회차를 고르면 성공</span></h2><p class="desc">1부(미션 1–6)와 따로 진행<br>기준 충족 시 링크 자동 종료</p>
+<div class="card q-t3" style="top:290px;height:592px"><table>
+<colgroup><col style="width:200px"><col style="width:260px"><col style="width:330px"><col style="width:220px"><col><col style="width:330px"></colgroup>
+<thead><tr><th>미션</th><th>확인 목적</th><th>미션 문장</th><th>시작 화면 · 제한</th><th>판정 기준</th><th>함께 기록한 것</th></tr></thead>
+<tbody>
+<tr><td class="c1">미션 7<div class="sub2">스페셜관 골라 예매</div></td><td>홈에서 스페셜관을 발견하고 원하는 관을 직접 골라 예매를 시작하는지 확인</td><td class="ins">‘오디세이’를 스페셜관에서 보려고 합니다. 이 영화를 볼 때 가고 싶은 스페셜관을 골라 예매를 시작해 주세요.</td><td>홈<br>100초</td><td><div class="q-jd"><b>성공</b><span>스페셜관 회차를 골라 인원 화면으로 넘어감, 어느 경로든 인정</span><b>헤맴</b><span>성공 기준은 채웠지만 되돌아감 2번 이상 또는 처음 상태로 되돌림</span><b>실패</b><span>일반관 회차를 고름 · 포기 · 100초 초과</span></div></td><td class="q-ls"><p>고른 영화 · 영화관 · 관</p><p>본 스페셜관 정보(추천 이유 · 관 설명 · 특별관 정보)</p><p>미션 시간 · 누른 횟수 · 체감 쉬움</p></td></tr>
+<tr><td class="c1">미션 8<div class="sub2">데이트 관 고르기</div></td><td>관람 목적(데이트)에 맞는 관을 스스로 판단해 고르는지 확인</td><td class="ins">데이트로 둘이 ‘극장판 치이카와’를 봐요. 둘이 조금 더 편하게 볼 수 있을 것 같은 스페셜관을 골라 회차를 선택해 주세요.</td><td>평촌 예매 화면(‘극장판 치이카와’ 고른 상태)<br>100초</td><td><div class="q-jd"><b>성공</b><span>스페셜관 회차를 골라 인원 화면으로 넘어감(씨네커플 · 샤롯데 · 리클라이너 · 수퍼플렉스 등)</span><b>헤맴</b><span>성공 기준은 채웠지만 되돌아감 2번 이상 또는 처음 상태로 되돌림</span><b>실패</b><span>일반관 회차를 고름 · 포기 · 100초 초과</span></div></td><td class="q-ls"><p>고른 관 · 둘이 앉는 관(씨네커플 · 샤롯데 · 리클라이너)은 따로 셈</p><p>본 스페셜관 정보(관 설명 · 특별관 정보)</p><p>미션 시간 · 누른 횟수 · 체감 쉬움</p></td></tr>
+</tbody></table></div>
+<p class="q-fn" style="top:898px">출처 · 평가 링크 판정 코드(app.js)</p>
+<div class="res"><b>두 미션 모두 스페셜관 회차를 골라 인원 화면으로 넘어가면 성공, 일반관 회차를 고르면 실패</b><span>헤맴 · 실패는 링크가 누른 기록으로 자동 판정 · 미션 8은 고른 관을 따로 세어 둘이 앉는 관(씨네커플 · 샤롯데 · 리클라이너) 선택 비율도 확인</span></div>
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">2차 사용성 테스트</span></div>
+<h2>미션별 결과 · As-Is와 To-Be</h2><p class="desc">As-Is · To-Be = 1차 기록 23명<br>미션 6은 As-Is에 없음</p>
+<div class="card q-t4" style="top:290px;height:750px"><table>
+<colgroup><col style="width:360px"><col style="width:760px"><col></colgroup>
+<thead><tr><th>미션</th><th>성공률</th><th>판정</th></tr></thead>
+<tbody><tr><td class="c1">01 영화 찾기</td><td><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:420px"><span style="width:331px"></span></span><em>78.9%</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:420px"><span style="width:402px"></span></span><em>95.7%</em></div></div></td><td><div class="q-j"><p class="a">성공 15명 · 헤맴 2명 · 실패 2명</p><p class="t">성공 22명 · 헤맴 1명 · 실패 0명</p></div></td></tr><tr><td class="c1">02 상영 확인</td><td><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:420px"><span style="width:38px"></span></span><em>9.1%</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:420px"><span style="width:292px"></span></span><em>69.6%</em></div></div></td><td><div class="q-j"><p class="a">성공 2명 · 헤맴 5명 · 실패 15명</p><p class="t">성공 16명 · 헤맴 4명 · 실패 3명</p></div></td></tr><tr><td class="c1">03 스페셜관 비교</td><td><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:420px"><span style="width:57px"></span></span><em>13.6%</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:420px"><span style="width:110px"></span></span><em>26.1%</em></div></div></td><td><div class="q-j"><p class="a">성공 3명 · 헤맴 1명 · 실패 18명</p><p class="t">성공 6명 · 헤맴 7명 · 실패 10명</p></div></td></tr><tr><td class="c1">04 상영 시간 비교</td><td><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:420px"><span style="width:363px"></span></span><em>86.4%</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:420px"><span style="width:365px"></span></span><em>87.0%</em></div></div></td><td><div class="q-j"><p class="a">성공 19명 · 헤맴 1명 · 실패 2명</p><p class="t">성공 20명 · 헤맴 2명 · 실패 1명</p></div></td></tr><tr><td class="c1">05 좌석 선택</td><td><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:420px"><span style="width:183px"></span></span><em>43.5%</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:420px"><span style="width:292px"></span></span><em>69.6%</em></div></div></td><td><div class="q-j"><p class="a">성공 10명 · 헤맴 4명 · 실패 9명</p><p class="t">성공 16명 · 헤맴 2명 · 실패 5명</p></div></td></tr><tr><td class="c1">06 좌석 시야 확인</td><td><div class="qb "><div class="qr t"><i>To-Be</i><span class="tr" style="width:420px"><span style="width:310px"></span></span><em>73.9%</em></div></div></td><td><div class="q-j"><p class="t">성공 17명 · 헤맴 3명 · 실패 3명</p></div></td></tr></tbody></table></div>
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">2차 사용성 테스트</span></div>
+<h2>목표별 결과 · As-Is와 To-Be</h2><p class="desc">As-Is · To-Be = 1차 기록 23명<br>미션 6은 As-Is에 없음</p>
+<div class="card q-t5" style="top:290px;height:750px"><table>
+<colgroup><col style="width:300px"><col style="width:250px"><col><col></colgroup>
+<thead><tr><th>목표</th><th>미션</th><th>지표 1</th><th>지표 2</th></tr></thead>
+<tbody><tr><td class="q-goal" rowspan="1"><span class="nb">01</span><b>특별관 이해</b><p>관 차이를 알고 원하는 관 고르기</p></td><td class="c1"><span class="sub2 q-mn">미션 3</span>스페셜관 비교</td><td><div class="q-m"><div class="q-mh"><p><b>누른 횟수</b> 1인 평균</p></div><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:400px"><span style="width:400px"></span></span><em>52.3회</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:400px"><span style="width:295px"></span></span><em>38.6회</em></div></div></div></td><td><div class="q-m"><div class="q-mh"><p><b>체감 쉬움</b> 5점</p></div><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:400px"><span style="width:240px"></span></span><em>3.00점</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:400px"><span style="width:295px"></span></span><em>3.69점</em></div></div></div></td></tr><tr><td class="q-goal" rowspan="1"><span class="nb">02</span><b>영화 탐색</b><p>원하는 영화를 빨리 찾기</p></td><td class="c1"><span class="sub2 q-mn">미션 1</span>영화 찾기</td><td><div class="q-m"><div class="q-mh"><p><b>수행 시간</b> 끝낸 사람 중앙값</p></div><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:400px"><span style="width:400px"></span></span><em>39.5초</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:400px"><span style="width:104px"></span></span><em>10.3초</em></div></div></div></td><td><div class="q-m"><div class="q-mh"><p><b>체감 쉬움</b> 5점</p></div><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:400px"><span style="width:183px"></span></span><em>2.29점</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:400px"><span style="width:351px"></span></span><em>4.39점</em></div></div></div></td></tr><tr><td class="q-goal" rowspan="4"><span class="nb">03</span><b>영화관 탐색</b><p>가까운 영화관 · 다른 회차 찾고 좌석 고르기</p></td><td class="c1"><span class="sub2 q-mn">미션 2</span>상영 확인</td><td><div class="q-m"><div class="q-mh"><p><b>성공률</b> </p></div><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:400px"><span style="width:36px"></span></span><em>9.1%</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:400px"><span style="width:278px"></span></span><em>69.6%</em></div></div></div></td><td><div class="q-m"><div class="q-mh"><p><b>체감 쉬움</b> 5점</p></div><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:400px"><span style="width:251px"></span></span><em>3.14점</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:400px"><span style="width:336px"></span></span><em>4.20점</em></div></div></div></td></tr><tr><td class="c1"><span class="sub2 q-mn">미션 4</span>상영 시간 비교</td><td><div class="q-m"><div class="q-mh"><p><b>성공률</b> </p></div><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:400px"><span style="width:346px"></span></span><em>86.4%</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:400px"><span style="width:348px"></span></span><em>87.0%</em></div></div></div></td><td><div class="q-m"><div class="q-mh"><p><b>헛누름</b> 1인 평균</p></div><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:400px"><span style="width:400px"></span></span><em>2.0회</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:400px"><span style="width:240px"></span></span><em>1.2회</em></div></div></div></td></tr><tr><td class="c1"><span class="sub2 q-mn">미션 5</span>좌석 선택</td><td><div class="q-m"><div class="q-mh"><p><b>성공률</b> </p></div><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:400px"><span style="width:174px"></span></span><em>43.5%</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:400px"><span style="width:278px"></span></span><em>69.6%</em></div></div></div></td><td><div class="q-m"><div class="q-mh"><p><b>누른 횟수</b> 1인 평균</p></div><div class="qb "><div class="qr a"><i>As-Is</i><span class="tr" style="width:400px"><span style="width:400px"></span></span><em>38.4회</em></div><div class="qr t"><i>To-Be</i><span class="tr" style="width:400px"><span style="width:297px"></span></span><em>28.5회</em></div></div></div></td></tr><tr><td class="c1"><span class="sub2 q-mn">미션 6</span>좌석 시야 확인</td><td><div class="q-m"><div class="q-mh"><p><b>성공률</b> </p></div><div class="qb "><div class="qr t"><i>To-Be</i><span class="tr" style="width:400px"><span style="width:296px"></span></span><em>73.9%</em></div></div></div></td><td><div class="q-m"><div class="q-mh"><p><b>수행 시간</b> 끝낸 사람 중앙값</p></div><div class="qb "><div class="qr t"><i>To-Be</i><span class="tr" style="width:400px"><span style="width:400px"></span></span><em>10.9초</em></div></div></div></td></tr></tbody></table></div>
+
+</section></div><div class="frame"><section class="slide">
+<div class="hd"><span style="left:40px">사용성 평가</span><span style="left:267px">2차 사용성 테스트</span></div>
+<h2>사후 설문 · To-Be</h2><p class="desc">To-Be = 1차 설문 23명<br>As-Is는 설문 없음</p>
+<div class="q-sc" style="left:40px"><h3><span class="nb">01</span>특별관 이해</h3><div class="q-si"><div class="q-mh"><p><b>스페셜관 정보를 비교할 수 있었다</b><span>응답 비율</span></p></div><div class="qb "><div class="qr t"><i>To-Be</i><span class="tr" style="width:330px"><span style="width:72px"></span></span><em>21.7% <small>5/23명</small></em></div></div></div><div class="q-si"><div class="q-mh"><p><b>스페셜관 정보가 필요함</b><span>5점 평균</span></p></div><div class="qb "><div class="qr t"><i>To-Be</i><span class="tr" style="width:330px"><span style="width:224px"></span></span><em>3.39점</em></div></div></div><div class="q-si"><div class="q-mh"><p><b>이 기능이 있으면 스페셜관으로 보고 싶음</b><span>5점 평균</span></p></div><div class="qb "><div class="qr t"><i>To-Be</i><span class="tr" style="width:330px"><span style="width:221px"></span></span><em>3.35점</em></div></div></div></div><div class="q-sc" style="left:661px"><h3><span class="nb">02</span>영화 탐색</h3><div class="q-si"><div class="q-mh"><p><b>기존 앱보다 예매 과정이 편함</b><span>5점 평균</span></p></div><div class="qb "><div class="qr t"><i>To-Be</i><span class="tr" style="width:330px"><span style="width:264px"></span></span><em>4.00점</em></div></div></div><div class="q-si"><div class="q-mh"><p><b>통합 검색을 알아차림</b><span>응답 비율</span></p></div><div class="qb "><div class="qr t"><i>To-Be</i><span class="tr" style="width:330px"><span style="width:215px"></span></span><em>65.2% <small>15/23명</small></em></div></div></div><div class="q-si"><div class="q-mh"><p><b>버튼 · 기능 배치를 먼저 고쳐 달라는 응답</b><span>응답 비율 · 낮을수록 좋음</span></p></div><div class="qb "><div class="qr t"><i>To-Be</i><span class="tr" style="width:330px"><span style="width:230px"></span></span><em>69.6% <small>16/23명</small></em></div></div></div></div><div class="q-sc" style="left:1282px"><h3><span class="nb">03</span>영화관 탐색</h3><div class="q-si"><div class="q-mh"><p><b>영화관 나란히 보기를 알아차림</b><span>응답 비율</span></p></div><div class="qb "><div class="qr t"><i>To-Be</i><span class="tr" style="width:330px"><span style="width:129px"></span></span><em>39.1% <small>9/23명</small></em></div></div></div><div class="q-si"><div class="q-mh"><p><b>다른 영화관 보기에 만족</b><span>5점 평균</span></p></div><div class="qb "><div class="qr t"><i>To-Be</i><span class="tr" style="width:330px"><span style="width:269px"></span></span><em>4.08점</em></div></div></div><div class="q-si"><div class="q-mh"><p><b>좌석 시야가 자리 판단에 도움</b><span>응답 비율</span></p></div><div class="qb "><div class="qr t"><i>To-Be</i><span class="tr" style="width:330px"><span style="width:158px"></span></span><em>47.8% <small>11/23명</small></em></div></div></div></div>
+</section></div></div><script>
+(function(){function fit(){var s=(document.documentElement.clientWidth-64)/1920;document.documentElement.style.setProperty('--s',s);[].forEach.call(document.querySelectorAll('.slide'),function(e){e.style.transform='scale('+s+')';});}
+if(/embed/.test(location.search))addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('ivclose','*');});
+fit();addEventListener('resize',fit);})();
+</script></body></html>

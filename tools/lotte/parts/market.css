@@ -1,0 +1,13 @@
+/* ── 영화 산업 리서치 · 롯데시네마 선정 배경 (원본 s1 · s2) ──
+   도표는 옛 상세의 HTML 도표(case.css 의 cr · bars · cb · rad · lnc · gbs)를 그대로 쓰고, 제목 · 설명만 원본 문구로 바꿨다.
+   원본 카드 위 꾸밈 칩은 원본에 없어서 뺐다. 따로 더할 모양 없음 */
+
+/* 카드 안에는 큰 제목 · 도표만 두고, 설명 · 출처는 카드 아래로 뺀다 (2026-12-16 사용자 요청).
+   한 줄의 카드 높이와 아래 글 시작선을 맞추려고 subgrid 로 두 줄(카드 · 글)을 나눠 쓴다 */
+.kc .lc-market .cr{row-gap:0}
+.kc .lc-market .lc-mk-c{display:grid;grid-row:span 2;grid-template-rows:subgrid;min-width:0}
+.kc .lc-market .lc-mk-c > .cr-i{justify-content:flex-start}
+.kc .lc-market .cr-t{font:var(--f-s);color:var(--ink)}
+.kc .lc-market .lc-mk-t{padding:var(--s-4) 0 var(--s-6)}
+.kc .lc-market .lc-mk-d{margin:0;font:var(--f-b);color:var(--ink-2);word-break:keep-all}
+.kc .lc-market .lc-mk-t .src{margin-top:var(--s-3)}

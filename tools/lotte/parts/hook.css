@@ -1,0 +1,42 @@
+/* ── 문제를 보는 관점 (원본 s3 · .hook) ── 관객 영상 → 꺼진 상영관 → 영사기가 켜지며 빛줄기 → 질문 두 줄.
+   원본 시간표(3.3 · 4.0 · 4.45 · 4.5 · 4.55 · 5.6초)를 웹 스크롤에 맞게 약 0.65배로 줄였다. 소리(관객 · 영사기)는 옮기지 않음.
+   어두운 사진 장면이라 사진 위 흰 글자 */
+.kc .lc-hook-s{position:relative;margin-top:var(--s5);aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-outer);background:#000;isolation:isolate;container-type:inline-size}
+.kc .lc-hook-v,.kc .lc-hook-bo,.kc .lc-hook-bg,.kc .lc-hook-dim,.kc .lc-hook-glow,.kc .lc-hook-beam{position:absolute;inset:0;opacity:0;pointer-events:none}
+.kc .lc-hook-v{width:100%;height:100%;object-fit:cover;background:#000;transition:opacity .5s ease}
+.kc .lc-hook-bo,.kc .lc-hook-bg{background:#000 center 45%/cover no-repeat}
+.kc .lc-hook-bo{background-image:url(lc/hook_bg_e_off.jpg)}
+.kc .lc-hook-bg{background-image:url(lc/hook_bg_e.jpg)}
+.kc .lc-hook-dim{background:radial-gradient(ellipse 62% 50% at 50% 50%,rgba(0,0,0,.5),rgba(0,0,0,.26) 72%,rgba(0,0,0,.38))}
+.kc .lc-hook-glow{inset:auto;left:49.8%;top:21.5%;width:52%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(190,215,255,.5),rgba(90,140,255,.16) 28%,rgba(60,100,255,0) 60%);mix-blend-mode:screen}
+.kc .lc-hook-beam{filter:blur(1.15cqw);mix-blend-mode:screen}
+.kc .lc-hook-beam i{position:absolute;inset:0;clip-path:polygon(49.2% 21%,50.4% 21%,92% 100%,8% 100%);background:linear-gradient(to bottom,rgba(185,210,255,.42) 21%,rgba(175,205,255,.22) 42%,rgba(170,200,255,.1) 58%,rgba(170,200,255,.035) 72%,rgba(170,200,255,0) 86%)}
+.kc .lc-hook-beam::after{content:"";position:absolute;left:50%;top:70%;width:78%;height:52%;translate:-50% -50%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(170,200,255,.09),rgba(170,200,255,.04) 45%,rgba(170,200,255,0) 72%)}
+/* 질문 — 한 줄씩 아래에서 올라옴 */
+.kc .lc-hook-k{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:0 6%;text-align:center;font:var(--f-h);font-weight:400;color:rgba(255,255,255,.74)}
+.kc .lc-hook-k b{font-weight:700;color:#fff}
+.kc .lc-hook-l{display:block;overflow:hidden;padding:0 .1em .06em}
+.kc .lc-hook-l>span{display:block;transform:translateY(108%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+/* 재생 — .is-on 을 붙이면 시간표대로 */
+@keyframes lcHookIn{from{opacity:0}to{opacity:1}}
+.kc .lc-hook-s.is-on .lc-hook-v{opacity:1}
+.kc .lc-hook-s.is-on .lc-hook-bo{opacity:1;animation:lcHookIn .65s 2.15s cubic-bezier(.45,0,.55,1) both}
+.kc .lc-hook-s.is-on .lc-hook-dim{opacity:1;animation:lcHookIn 1.3s 2.6s cubic-bezier(.45,0,.55,1) both}
+.kc .lc-hook-s.is-on .lc-hook-bg{opacity:1;animation:lcHookIn 1.3s 2.9s cubic-bezier(.45,0,.55,1) both}
+.kc .lc-hook-s.is-on .lc-hook-glow{opacity:.5;animation:lcHookIn 1.4s 2.95s cubic-bezier(.45,0,.55,1) both}
+.kc .lc-hook-s.is-on .lc-hook-beam{opacity:1;animation:lcHookIn 1.6s 3s cubic-bezier(.45,0,.55,1) both}
+.kc .lc-hook-s.is-on .lc-hook-l>span{transform:none;transition-delay:var(--d)}
+/* 끝난 모습 바로 보이기 — 움직임 줄이기 · 영상 없음 */
+.kc .lc-hook-s.is-end .lc-hook-bg,.kc .lc-hook-s.is-end .lc-hook-dim,.kc .lc-hook-s.is-end .lc-hook-beam{opacity:1;animation:none}
+.kc .lc-hook-s.is-end .lc-hook-glow{opacity:.5;animation:none}
+.kc .lc-hook-s.is-end .lc-hook-l>span{transform:none;transition:none}
+/* 다시 보기 */
+.kc .lc-hook-r{position:absolute;right:var(--s3);bottom:var(--s3);z-index:6;height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.28);border-radius:var(--r-outer);background:rgba(10,10,10,.35);font:var(--f-l);font-weight:600;color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,background-color .15s}
+.kc .lc-hook-r:hover{background:rgba(10,10,10,.6)}
+.kc .lc-hook-s.is-done .lc-hook-r{opacity:1;pointer-events:auto}
+@media (max-width:760px){
+  .kc .lc-hook-s{aspect-ratio:4/5}
+  .kc .lc-hook-bo,.kc .lc-hook-bg{background-position:50% 45%}
+  .kc .lc-hook-glow{width:110%;top:21.5%}
+  .kc .lc-hook-beam i{clip-path:polygon(48.8% 21%,51.2% 21%,100% 100%,0% 100%)}
+}

@@ -103,6 +103,17 @@ window.CASE_PAGE = [
 "      <dt>산출물</dt><dd>웹사이트 다섯 쪽 · 화면설계서 47쪽</dd>",
 "    </dl>",
 "  </div>",
+/* 발표 오프닝 — 2026-12-13 (사용자 지정) 기말 발표에서 사이트를 열기 전까지 보여 준 웹 쇼잉(show/)을 그 자리에서 튼다. 조작은 case.js [data-show] */
+"  <div class=\"bk2\">",
+"    <p class=\"ey rv\">발표 오프닝</p>",
+"    <h3 class=\"bh rv\">사이트를 열기 전, 체스 한 판으로 시작한 발표</h3>",
+"    <p class=\"bl rv\">기말 발표에서 이 사이트를 열기 전에 보여 준 웹 쇼잉입니다. <b>결정적인 한 수 → 그 수를 만든 기보 → 포트폴리오도 과정이 보여야 한다 → 설문으로 확인한 근거 → CHECKMATE</b> 순서로, 콘셉트가 나오기까지를 여섯 장면에 담았습니다.</p>",
+"    <div class=\"box sdp rv\">",
+"      <button class=\"sdp-im shw-im\" type=\"button\" data-show=\"show/index.html?embed=1\" aria-label=\"발표 웹 쇼잉 보기\"><img src=\"show/media/hero_last.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\" draggable=\"false\"><span class=\"shw-play\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.8v12.4a.8.8 0 0 0 1.2.7l9.6-6.2a.8.8 0 0 0 0-1.4L9.2 5.1a.8.8 0 0 0-1.2.7z\"/></svg>쇼잉 보기</span></button>",
+"      <div><p>발표 때처럼 화면을 누르거나 → 키로 한 장면씩 넘깁니다. 렌더 영상 · 기보 · 설문 카드 · CHECKMATE 로고까지, 사이트로 넘어가기 직전에서 멈춥니다.</p>",
+"        <button class=\"go press\" type=\"button\" data-show=\"show/index.html?embed=1\">발표 쇼잉 처음부터 보기<svg class=\"i\"><use href=\"#i-right\"/></svg></button></div>",
+"    </div>",
+"  </div>",
 "</section>",
 "",
 /* ── s2 CHECK — 사례 조사. 참고한 사람·사이트 이름은 쓰지 않는다(사용자 지정) ── */

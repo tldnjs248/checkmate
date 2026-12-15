@@ -1,0 +1,23 @@
+/* 과업별 화면 문제(원본 #sps) — 폰 다섯 대를 한 줄로, 아래에 과업 이름과 문제 두 줄.
+   원본: 제목 44 · 과업명 24 · 문제 19, 파란 상자 → 내 판: --f-h · --f-s · --f-b, 빨강 상자(--hot) */
+.kc .lc-problems-btns{margin-top:var(--s-5)}
+.kc .lc-problems-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:var(--s-6)}
+.kc .lc-problems-c{margin:0;min-width:0;display:flex;flex-direction:column}
+/* 상자 · 어둡게는 폰이 떠오른 뒤 과업 차례대로(원본 1.1s + 0.14s 간격) */
+.kc .lc-problems-c .lc-scr>svg{opacity:0}
+.kc .lc-problems-c.in .lc-scr>svg{opacity:1;transition:opacity .6s ease calc(.6s + var(--k,0) * .14s)}
+.kc .lc-problems-c.in.done .lc-scr>svg{transition-delay:0s}
+.kc .lc-problems-cap{margin-top:var(--s-4)}
+.kc .lc-problems-cap h4{font:var(--f-s);color:var(--label)}
+.kc .lc-problems-cap h4 i{font-style:normal;color:var(--label-3);margin-right:6px}
+.kc .lc-problems-cap ul{margin:var(--s-2) 0 0;padding:0;list-style:none;display:grid;gap:var(--s-1)}
+.kc .lc-problems-cap li{font:var(--f-b);color:var(--label-2);text-wrap:pretty}
+
+/* 좁은 화면: 폰을 옆으로 밀어 보기(줄 안에서만 넘침) */
+@media (max-width:900px){
+  .kc .lc-problems-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:var(--s-3);scrollbar-width:thin}
+  .kc .lc-problems-c{flex:0 0 clamp(180px,44vw,240px);scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .kc .lc-problems-c .lc-scr>svg{opacity:1;transition:none}
+}
