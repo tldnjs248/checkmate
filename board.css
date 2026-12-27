@@ -233,13 +233,13 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   left:50%;bottom:20px;transform:translateX(-50%);
   z-index:4;
   display:flex;gap:4px;padding:4px;
-  border:1px solid var(--line);border-radius:4px;
+  border:1px solid var(--line);border-radius:var(--r-outer);
   background:rgba(255,255,255,.92);
   backdrop-filter:blur(6px);
 }
 .bd-jump button{
   display:flex;align-items:center;gap:8px;
-  padding:9px 14px;border:0;border-radius:3px;background:transparent;
+  padding:9px 14px;border:0;border-radius:var(--r-inner);background:transparent;
   font-size:var(--t-label);font-weight:600;letter-spacing:.08em;color:var(--ink-3);
   cursor:pointer;transition:background .18s ease,color .18s ease;
 }
@@ -256,7 +256,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   left:20px;bottom:20px;
   z-index:4;
   width:262px;padding:13px 15px 14px;
-  border:1px solid var(--line);border-radius:4px;
+  border:1px solid var(--line);border-radius:var(--r-outer);
   background:rgba(255,255,255,.92);
   backdrop-filter:blur(6px);
 }
@@ -276,7 +276,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   right:20px;
   bottom:20px;                         /* 판이 창 바닥까지라 그 안쪽 귀퉁이 */
   width:180px;height:113px;
-  border:1px solid var(--line);border-radius:3px;
+  border:1px solid var(--line);border-radius:var(--r-inner);
   background:rgba(255,255,255,.92);
   backdrop-filter:blur(6px);
   cursor:pointer;

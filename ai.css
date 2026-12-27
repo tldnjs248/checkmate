@@ -113,6 +113,8 @@
 .ai-card__body{margin-top:var(--s2);font-size:var(--t-body);line-height:1.6;color:var(--ink-2);word-break:keep-all;}
 /* 실제 프롬프트 — 따로 열지 않고 같은 칸 아래에 둔다. 강조하지 않는다 */
 .ai-card__prompt{margin-top:auto;padding-top:var(--s4);}
+/* 실제 프롬프트 줄을 같은 줄 카드끼리 위에서 맞춘다 — 카드 네 칸(번호 · 이름 · 설명 · 프롬프트)을 바깥 격자의 줄에 얹는다(subgrid) */
+@supports (grid-template-rows:subgrid){.ai-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start;}.ai-card__prompt{margin-top:0;}}
 .ai-card__prompt p{padding-top:var(--s3);border-top:1px solid var(--line);font-size:var(--t-small);line-height:1.6;color:var(--ink-3);word-break:keep-all;}
 .ai-card__prompt span{display:block;margin-bottom:var(--s1);font-size:var(--t-label);font-weight:600;letter-spacing:var(--ls-wide);color:var(--ink-3);}
 
@@ -121,7 +123,7 @@
    맡긴 일(이름 굵게 + 작은 회색) · 제가 정한 기준(검정 본문) · 결과(굵게).
    탭은 Projects 필터 버튼과 같은 말씨(회색 바탕 → 올리면 한 단 진하게 → 고르면 검정)를 크게 쓴 것 */
 .ai-tabs{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5);}
-.ai-tabs button{display:inline-flex;align-items:center;gap:var(--s2);height:44px;padding:0 var(--s4);border:0;border-radius:var(--r-outer);background:var(--surface);font:inherit;font-size:var(--t-body);font-weight:600;color:var(--ink-2);cursor:pointer;transition:background-color 150ms,color 150ms;}
+.ai-tabs button{display:inline-flex;align-items:center;gap:var(--s2);height:44px;padding:0 var(--s4);border:0;border-radius:var(--r-inner);background:var(--surface);font:inherit;font-size:var(--t-body);font-weight:600;color:var(--ink-2);cursor:pointer;transition:background-color 150ms,color 150ms;}
 .ai-tabs button span{font-size:var(--t-label);color:var(--ink-3);transition:color 150ms;}
 .ai-tabs button:hover{background:var(--surface-2);color:var(--ink);}
 .ai-tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);}
@@ -202,4 +204,27 @@
   .js-motion .ai-range:not(.is-in){--draw:1;}
   .ai-step li,.ai-tabs button,.ai-tb tbody tr{transition:none;}
   .ai-pp.is-in{animation:none;}
+}
+
+/* ── 쪽 머리 한 규칙 (2026-12-26, 사용자 지정) — tokens.css 맨 끝 「쪽 머리 한 규칙」과 같은 값.
+   번호 「01」 한 줄 → 16 아래 큰 제목 → 56 아래 첫 내용. 글자는 Projects · About 와 같은 단 ── */
+.ai-hero{padding-top:116px;}
+.ai-hero__head{display:block;}
+.ai-hero .eyebrow{display:block;margin:0;font-size:var(--t-label);font-weight:600;line-height:1.2;letter-spacing:var(--ls-wide);color:var(--ink-3);}
+.ai-hero h1{margin:16px 0 0;font-size:var(--t-display);font-weight:600;line-height:1.18;letter-spacing:var(--ls-tight);}
+.ai-hero__claim{margin-top:56px;}
+@media (max-width:760px){
+  .ai-hero{padding-top:96px;}
+  .ai-hero__claim{margin-top:40px;}
+}
+
+/* 2026-12-26 프로젝트별 표 글 위계 — 라벨(위 한 줄) → 이름 → 설명. 상자 없는 라벨, 세 칸 본문은 같은 단 · 같은 색 */
+.ai-tb td b .ai-tb__ph{display:block;height:auto;margin:0 0 6px;padding:0;box-shadow:none;border-radius:0;vertical-align:baseline;font-size:var(--t-label);font-weight:600;line-height:1.5;letter-spacing:var(--ls-wide);color:var(--ink-3);}
+.ai-tb td b{font-size:var(--t-body);line-height:1.5;}
+.ai-tb td small,.ai-tb td.ai-tb__m,.ai-tb td.ai-tb__o{font-size:var(--t-small);line-height:1.6;color:var(--ink-2);}
+.ai-tb td small{margin-top:var(--s2);}
+.ai-tb td.ai-tb__m,.ai-tb td.ai-tb__o{padding-top:calc(var(--s4) + var(--t-label) * 1.5 + 6px + var(--t-body) * 1.5 + var(--s2));}
+@media (max-width:760px){
+  .ai-tb td.ai-tb__m,.ai-tb td.ai-tb__o{padding-top:0;}
+  .ai-tb__m::before,.ai-tb__o::before{margin-bottom:6px;line-height:1.5;}
 }

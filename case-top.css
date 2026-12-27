@@ -1,0 +1,163 @@
+/* ══════════════════════════════════════════════════════════════
+   시안 2 — 상세 맨 위 「프로젝트 요약」 · 「내가 한 일」 (2026-12-26 다시 만든 판)
+   _시안/detail2.html 에서만 부른다. 규칙: _시안/rules/REDO.md
+
+   새 모양을 만들지 않는다. 두 장 모두 지금 머리(.hd)와 같은 부품을 그대로 쓴다.
+     장 이름        .st-h > .st-n          (절 이름과 같은 단 --f-h)
+     작은 이름      .hq-l                  (문제 · 해결 · 성과 · 기획 · AI …, --f-l 회색)
+     문제 한 문장   .hq                    (--f-h)
+     카드           .tile · .tile-k · .tile-n · .tile-t   (--kcard 바탕 · --r-card · 안 여백 --s-6)
+     성과           .res · .res-k · .res-v · .res-b · .res-s (큰 숫자 + 막대)
+     폰 틀          .lc-ph · .lc-scr · .lc-frm  (case-lotte.css 1~11줄, 틀 그림 lc/tp/frame.webp)
+   여기 있는 op2- 클래스는 배치(격자 · 그림 판 크기)와 작은 글 두 가지(근거 줄 · 자세히)만 맡는다.
+   글자는 네 단(--f-h · --f-s · --f-b · --f-l)만, 색 · 간격 · 모서리는 토큰만 쓴다.
+   ══════════════════════════════════════════════════════════════ */
+
+/* 지금 머리(.hd)는 「프로젝트 요약」이 대신한다 */
+html.op2-on .kc > .hd:not(.op2){display:none}
+
+/* 두 장 사이 — 절 사이와 같은 값(case.css .st) */
+.kc .hd.op2-two{margin-top:clamp(160px, 21vw, 300px)}
+.kc .hd.op2 > .st-h + .hq-l{margin-top:var(--s-7)}
+
+/* 근거 한 줄 — 문제 바로 아래 작은 회색 글씨 */
+.kc .op2-ev{margin-top:var(--s-3);font:var(--f-l);color:var(--label-3)}
+.kc .op2-ev b{font-weight:inherit;color:var(--label-2);margin-right:var(--s-2)}
+
+/* 격자 — 작은 이름(.hq-l) 바로 아래는 기존 .af 와 같은 12px */
+.kc .op2-g{display:grid;gap:var(--s-5)}
+.kc .hq-l + .op2-g{margin-top:12px}
+.kc .op2-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kc .op2-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kc .op2-g > .op2-full{grid-column:1/-1}
+
+/* 그림이 든 카드 — 그림이 위, 글이 아래. 같은 줄 그림은 같은 크기 · 같은 위치에서 시작 */
+.kc .op2-card > .op2-fig{margin-bottom:var(--s-5)}
+.kc .op2-card > .op2-fig + .tile-k{margin-top:0}
+
+/* 해결 카드 — 한 줄 설명은 이름 바로 아래(case.css 의 「마지막 칸 아래 붙이기」를 풀어 줄 높이가 달라도 같은 자리에서 시작).
+   case.css 는 project-detail.js 가 뒤에 붙여 같은 무게면 그쪽이 이기므로 무게를 하나 더 준다 */
+.kc .tile.op2-sol > .tile-t:last-child{margin-top:var(--s-1);padding-top:0}
+
+/* 폰 틀 한 대 (해결 카드) — 카드 폭 안에서 가운데 */
+.kc .op2-ph{display:block;width:min(100%,220px);margin:0 auto;padding:0;border:0;background:none;cursor:zoom-in}
+.kc .op2-ph .lc-ph{display:block}
+.kc .op2-ph .lc-scr>img{object-position:50% 0}
+@media (hover:hover){
+  .kc .op2-ph .lc-ph{transition:transform 520ms var(--spring)}
+  .kc .op2-ph:hover .lc-ph{transform:translateY(-4px)}
+}
+
+/* 그림 판 — 16:9 한 비율 (평가 웹 · 장표가 같은 크기) */
+.kc .op2-stage{position:relative;width:100%;aspect-ratio:16/9}
+/* 웹 화면 · 장표 — 가는 테두리 하나, 자르지 않음 */
+.kc .op2-shot{display:block;width:100%;margin:0;padding:0;border:0;border-radius:var(--r-inner);overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
+.kc .op2-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.kc .op2-shot.is-web img{aspect-ratio:16/10;object-fit:cover;object-position:50% 0}
+.kc .op2-stage > .op2-shot.is-slide{position:absolute;inset:0}
+.kc .op2-stage > .op2-shot.is-slide img{height:100%}
+/* 평가 웹 = 웹 화면(왼쪽) + 폰 틀 영상(오른쪽)을 한 판에 */
+.kc .op2-combo > .op2-shot{position:absolute;left:0;top:50%;width:70%;translate:0 -50%}
+.kc .op2-combo > .op2-vph{position:absolute;right:0;top:0;height:100%;aspect-ratio:1350/2760}
+.kc .op2-vph .lc-ph{height:100%;width:auto}
+.kc .op2-vph .lc-scr>video{object-position:50% 0}
+.kc .op2-play{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
+.kc .op2-play i{display:grid;place-items:center;width:48px;height:48px;border-radius:99px;background:var(--kfill);opacity:.86;transition:opacity 200ms var(--ease-out)}
+.kc .op2-play i svg{width:16px;height:16px;margin-left:3px;fill:var(--paper)}
+.kc .op2-play:hover i{opacity:1}
+.kc .op2-vph.is-playing .op2-play{background:none}
+.kc .op2-vph.is-playing .op2-play i{opacity:0}
+
+/* 폰 틀 여러 대 (프로토타입) — 한 판 안에 나란히, 아래 작은 이름 */
+.kc .op2-phones{display:flex;justify-content:center;gap:var(--s-7)}
+.kc .op2-phones > figure{margin:0;flex:0 1 200px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.kc .op2-phones .op2-ph{width:100%}
+/* 폰 네 대 — 반 칸 카드에 들어가도록 사이만 좁힌다 */
+.kc .op2-phones:has(> figure:nth-child(4)){gap:var(--s-4)}
+.kc .op2-phones figcaption{margin-top:var(--s-3);font:var(--f-l);color:var(--label-3);text-align:center}
+
+/* 자세히 → · 공동 제작 — 카드 맨 아래(case.css .tile 의 마지막 칸 아래 붙이기를 그대로 받음) */
+.kc .tile.op2-card > .op2-more{align-self:flex-start;margin-top:auto;padding:var(--s-4) 0 0;border:0;background:none;font:var(--f-l);color:var(--label-2);text-decoration:none;cursor:pointer}
+.kc .tile.op2-card > .op2-more:hover{color:var(--label);text-decoration:underline;text-underline-offset:3px}
+.kc .tile.op2-card > .op2-joint{margin-top:auto;padding-top:var(--s-4);font:var(--f-l);color:var(--label-3)}
+
+/* 문제 → 해결 두 칸 표 (2026-12-27 사용자 지정 — 요약 장표 1장과 같은 모양, 해결 카드 넷 대신)
+   머리 줄: 라벨 회색 + 아래 진한 선 / 줄: 위아래 옅은 선, 이름(본문 굵기) + 아래 한 줄(라벨 회색) */
+.kc .op2-pt{margin-top:40px;border-bottom:1px solid var(--sep)}
+.kc .op2-pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-7)}
+.kc .op2-pr + .op2-pr{border-top:1px solid var(--sep)}
+.kc .op2-pr > *{padding:var(--s-5) 0}
+.kc .op2-pr.op2-ph2{border-bottom:1px solid var(--label)}
+.kc .op2-pr.op2-ph2 > p{padding:0 0 12px;font:var(--f-l);color:var(--label-3)}
+.kc .op2-pr.op2-ph2 + .op2-pr{border-top:0}
+.kc .op2-pn{font:var(--f-b);color:var(--label-2)}
+.kc .op2-pn.is-sol{font-weight:600;color:var(--label)}
+.kc .op2-ps{margin-top:var(--s-1);font:var(--f-l);color:var(--label-3)}
+@media (max-width:760px){
+  .kc .op2-pr{grid-template-columns:minmax(0,1fr)}
+  .kc .op2-pr.op2-ph2{display:none}
+  .kc .op2-pr > *{padding:var(--s-4) 0 0}
+  .kc .op2-pr > * + *{padding:var(--s-3) 0 var(--s-4)}
+  .kc .op2-pr > :first-child::before{content:"문제";display:block;margin-bottom:var(--s-1);font:var(--f-l);color:var(--label-3)}
+  .kc .op2-pr > :last-child::before{content:"해결";display:block;margin-bottom:var(--s-1);font:var(--f-l);color:var(--label-3)}
+}
+
+/* AI 칸 셋 가로 · 디자인 · 프로토타입 한 칸 (2026-12-27 사용자 지정) — 같은 줄 그림 판은 같은 높이(16:10) */
+.kc .op2-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kc .op2-g3 .op2-fig{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.kc .op2-g3 .op2-fig > *{width:100%}
+.kc .op2-g3 .op2-phones{gap:var(--s-2);height:100%;align-items:center}
+.kc .op2-g3 .op2-phones > figure{flex:1 1 0}
+.kc .op2-g3 .op2-phones figcaption{display:none}
+@media (max-width:1100px){
+  .kc .op2-g3{grid-template-columns:minmax(0,1fr)}
+  .kc .op2-g3 .op2-phones figcaption{display:block}
+  .kc .op2-g3 .op2-fig{aspect-ratio:auto}
+}
+
+/* 회고 자리 — 확정 전이면 회색 작은 글씨 */
+.kc .op2-retro{margin-top:12px;font:var(--f-b);color:var(--label-2)}
+.kc .op2-tbd{margin-top:12px;font:var(--f-l);color:var(--label-3)}
+
+/* 좁은 화면 — 사이트 분기(1100 · 760)에 맞춘다 */
+@media (max-width:1100px){
+  .kc .op2-g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .kc .op2-g4,.kc .op2-g2{grid-template-columns:minmax(0,1fr)}
+  /* 해결 카드 — 폰 틀은 왼쪽 작게, 글은 오른쪽 */
+  .kc .tile.op2-card.op2-sol{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:var(--s-5);align-items:start}
+  .kc .tile.op2-sol > .op2-fig{grid-column:1;grid-row:1 / -1;margin-bottom:0}
+  .kc .tile.op2-sol > .op2-fig .op2-ph{width:100%}
+  .kc .tile.op2-sol > .tile-k{grid-column:2;grid-row:2}
+  .kc .tile.op2-sol > .tile-n{grid-column:2;grid-row:3}
+  .kc .tile.op2-sol > .tile-t:last-child{grid-column:2;grid-row:4}
+  .kc .op2-phones{gap:var(--s-3)}
+}
+
+/* 기획 목록 — 팀 공동 작업이라 카드보다 낮은 단: 배경 없이 줄만, 이름 본문 굵기 · 설명 보조 회색 */
+.kc .op2-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--sep)}
+.kc .op2-list li{display:grid;grid-template-columns:minmax(140px,200px) minmax(0,1fr) auto;column-gap:var(--s-5);align-items:baseline;padding:var(--s-4) 0;border-bottom:1px solid var(--sep);font:var(--f-b)}
+.kc .op2-list .op2-ln{font-weight:600;color:var(--label-2)}
+.kc .op2-list .op2-lt{color:var(--label-3)}
+.kc .op2-list .op2-more{padding:0;border:0;background:none;font:var(--f-l);color:var(--label-2);text-decoration:none;white-space:nowrap;cursor:pointer}
+.kc .op2-list .op2-more:hover{color:var(--label);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  .kc .op2-list li{grid-template-columns:minmax(0,1fr);row-gap:var(--s-1)}
+  .kc .op2-list .op2-more{justify-self:start;margin-top:var(--s-1)}
+}
+
+/* 디자인 · 프로토타입 한 칸 (2026-12-27 사용자 지정 — 내 역할 길이 줄이기) — 글 왼쪽 · 폰 틀 오른쪽 가로 배치 */
+@media (min-width:1101px){
+  .kc .op2-g2 > .op2-full:has(> .op2-fig .op2-phones){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;column-gap:var(--s-7);align-items:start}
+  .kc .op2-g2 > .op2-full:has(> .op2-fig .op2-phones) > .op2-fig{grid-column:2;grid-row:1 / -1;margin-bottom:0}
+  .kc .op2-g2 > .op2-full:has(> .op2-fig .op2-phones) > :not(.op2-fig){grid-column:1}
+  .kc .op2-g2 > .op2-full:has(> .op2-fig .op2-phones) > .op2-more{align-self:start;margin-top:0}
+  .kc .op2-g2 > .op2-full .op2-phones > figure{flex-basis:160px}
+}
+
+/* 폰 목업 묶음 뒤 흰 판 (2026-12-27 사용자 지정 — 회색 카드 안에서 목업을 한 덩어리로 감싼다).
+   상자 안에 들어가는 것이라 모서리는 --r-inner */
+.kc .op2-fig:has(> .op2-phones){padding:var(--s-5);background:var(--paper);border-radius:var(--r-inner)}
+.kc .op2-g3 .op2-fig:has(> .op2-phones){padding:var(--s-4)}
+@media (max-width:760px){.kc .op2-fig:has(> .op2-phones){padding:var(--s-4) var(--s-3)}}

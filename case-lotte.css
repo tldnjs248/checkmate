@@ -13,7 +13,7 @@
 
 /* 단추 — 원본 .ivbtn(외곽선 알약)을 내 단추 모양(모서리 4)으로 */
 .kc .lc-btns{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.kc .lc-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-outer);background:var(--paper);font:var(--f-l);font-weight:600;color:var(--label);text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s}
+.kc .lc-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-inner);background:var(--paper);font:var(--f-l);font-weight:600;color:var(--label);text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s}
 .kc .lc-btn:hover{background:var(--surface);border-color:var(--ink-3)}
 .kc .lc-btn::after{content:"→";font-weight:400}
 .kc .lc-btn[target="_blank"]::after{content:"↗"}
@@ -229,7 +229,7 @@ html.lc-ovopen{overflow:hidden}
    → 내 판: 표 --f-b/--f-l, 미션 문장 --f-s, 강조 칸 --surface-2 + 굵게, 문제 지점 상자 · 선 --hot */
 .kc .lc-result1-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);margin-top:var(--s-5)}
 .kc .lc-result1-tabs{display:flex;flex-wrap:wrap;gap:var(--s-2)}
-.kc .lc-result1-tabs button,.kc .lc-result1-nav button{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-outer);background:var(--paper);font:var(--f-l);color:var(--label-3);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.kc .lc-result1-tabs button,.kc .lc-result1-nav button{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-inner);background:var(--paper);font:var(--f-l);color:var(--label-3);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
 .kc .lc-result1-tabs button:hover,.kc .lc-result1-nav button:hover:not(:disabled){border-color:var(--ink-3);color:var(--label)}
 .kc .lc-result1-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
 .kc .lc-result1-nav{display:flex;gap:var(--s-2);flex:none}
@@ -495,11 +495,11 @@ html.rv-js .kc .lc-design1-st.in .lc-design1-col{opacity:1;translate:0 0;transit
 .kc .lc-vr{--pw:236px;--cw:150px}
 .kc .lc-vr-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s5)}
 .kc .lc-vr-tabs{display:flex;flex-wrap:wrap;gap:6px}
-.kc .lc-vr-tab{height:32px;padding:0 12px;border:0;border-radius:var(--r-outer);background:var(--surface);font:var(--f-l);font-weight:600;color:var(--label-3);cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}
+.kc .lc-vr-tab{height:32px;padding:0 12px;border:0;border-radius:var(--r-inner);background:var(--surface);font:var(--f-l);font-weight:600;color:var(--label-3);cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}
 .kc .lc-vr-tab:hover{color:var(--label)}
 .kc .lc-vr-tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
 .kc .lc-vr-nav{display:flex;gap:6px;flex:none}
-.kc .lc-vr-nav button{width:40px;height:40px;border:1px solid var(--line);border-radius:var(--r-outer);background:var(--paper);font:var(--f-b);color:var(--label);cursor:pointer;transition:background-color .15s,border-color .15s}
+.kc .lc-vr-nav button{width:40px;height:40px;border:1px solid var(--line);border-radius:var(--r-inner);background:var(--paper);font:var(--f-b);color:var(--label);cursor:pointer;transition:background-color .15s,border-color .15s}
 .kc .lc-vr-nav button:hover:not(:disabled){background:var(--surface);border-color:var(--ink-3)}
 .kc .lc-vr-nav button:disabled{opacity:.35;cursor:default}
 .kc .lc-vr-g{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--pw) + 28px + var(--cw));gap:var(--s5);margin-top:var(--s4);align-items:start}
@@ -619,8 +619,8 @@ html.rv-js .kc .lc-design1-st.in .lc-design1-col{opacity:1;translate:0 0;transit
    원본 Enter 1 · 2 → 탭 두 개(사용성 테스트 · 사후 설문). 원본 파랑(3차 값 · 인용 · 행 바탕)은 먹색 굵게 · --surface 로 */
 .kc .lc-cn-g{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--s-6);align-items:start;margin-top:var(--s-6)}
 .kc .lc-cn-l{min-width:0}
-.kc .lc-cn-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r-outer);background:var(--surface)}
-.kc .lc-cn-tab{height:36px;padding:0 14px;border:0;border-radius:var(--r-outer);background:transparent;font:var(--f-l);color:var(--label-3);cursor:pointer;transition:background-color .2s,color .2s}
+.kc .lc-cn-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r-inner);background:var(--surface)}
+.kc .lc-cn-tab{height:36px;padding:0 14px;border:0;border-radius:var(--r-inner);background:transparent;font:var(--f-l);color:var(--label-3);cursor:pointer;transition:background-color .2s,color .2s}
 .kc .lc-cn-tab:hover{color:var(--label)}
 .kc .lc-cn-tab[aria-selected="true"]{background:var(--paper);color:var(--label);font-weight:600}
 .kc .lc-cn-tw{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-3)}

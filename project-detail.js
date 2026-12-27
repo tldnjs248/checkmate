@@ -207,7 +207,9 @@ const DOC={
   /* 2026-11-23 웹 쇼잉 — 실제로 돌아가는 사이트라 문서 단추와 테두리로 구분한다 */
   'mould':[{label:'기획서 보기',key:'plan',title:'기획서',dir:'mould-plan',n:26,file:'docs/MOULD_공간경험_서비스기획서.pdf'},
            {label:'웹 쇼잉 보러가기',href:'https://busy-venus-155131.framer.app/',live:true}],
-  'lotte-cinema':[{label:'기획안 보기',key:'plan',title:'기획안',dir:'lotte-plan',n:36,file:'docs/롯데시네마_특별관개선_기획안.pdf'}],
+  /* 2026-12-27 (사용자 지정) 프로젝트 요약 4장(16:9, 바탕화면 Claude/프로젝트/포트폴리오_취업/02_디자인/포트폴리오_요약/롯데시네마) — 기획안 단추 왼쪽 */
+  'lotte-cinema':[{label:'프로젝트 요약 미리보기',key:'summary',title:'프로젝트 요약',dir:'lotte-summary',n:4,file:'docs/롯데시네마_프로젝트요약.pdf'},
+                  {label:'기획안 보기',key:'plan',title:'기획안',dir:'lotte-plan',n:36,file:'docs/롯데시네마_특별관개선_기획안.pdf'}],
   /* 2026-12-09 (사용자 지정) CHECKMATE — 기말평가 최종 결과보고서 66장(원본 30MB → 쪽마다 그림으로 다시 그려 5.5MB) */
   'portfolio-site':[{label:'기획안 보기',key:'plan',title:'기획안',dir:'checkmate-plan',n:66,file:'docs/CHECKMATE_포트폴리오웹사이트_기획안.pdf?v=1'},
                     {label:'화면설계서 보기',key:'sd',title:'화면설계서',file:'docs/CHECKMATE_포트폴리오웹_화면설계서.pdf'}],

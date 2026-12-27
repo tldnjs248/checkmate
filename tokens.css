@@ -90,8 +90,8 @@
   --s7:96px;  /* 섹션과 섹션 사이 */
 
   /* ── 모서리 2종 ── */
-  --r-outer:4px;   /* 카드 · 단추 · 상자 */
-  --r-inner:3px;   /* 그림 · 칩 — 상자 안에 들어가는 것 */
+  --r-outer:6px;   /* 카드 · 상자 — 2026-12-27 4 → 6 (사용자 지정) */
+  --r-inner:4px;   /* 그림 · 칩 · 단추 — 2026-12-27 3 → 4, 단추도 이 값(사용자 지정) */
 }
 
 /* ── 본문은 400 · #171717, 제목만 #0A0A0A ── */
@@ -146,11 +146,12 @@ strong,b{font-weight:600;}
 .project-card__description,.project-row__desc,.profile__facts dt,.project-facts dt{
   letter-spacing:-.02em;}
 
-/* ══ 모서리 — 각진 상자를 4 / 3 으로 ══ */
-.button,.skill-card,.detail-toggle,.section-head__more,.project__details,
-.project-card,.work__trigger,.profile-docs a,.report-button,.top-button,
-.filter-options button,.sort-row select,.back-link,input,select,button{
+/* ══ 모서리 — 카드 · 상자 6 / 그림 · 칩 · 단추 4 (2026-12-27 사용자 지정) ══ */
+.skill-card,.project__details,.project-card,.work__trigger{
   border-radius:var(--r-outer);}
+.button,.detail-toggle,.section-head__more,.profile-docs a,.report-button,.top-button,
+.filter-options button,.sort-row select,.back-link,input,select,button{
+  border-radius:var(--r-inner);}
 .project__media,.project__side,.work__media,.work__media img,.project__media img,
 .project__side img,.project-card__media,.project-card__media img,.about__visual,
 .profile__photo,.profile__photo img,.case-figure,.case-figure img{
@@ -598,4 +599,16 @@ strong,b{font-weight:600;}
 @media (max-width:760px){
   .sk-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);}
   .sk-group,.sk-tiles{display:contents;}
+}
+
+/* ── 쪽 머리 한 규칙 (2026-12-26, 사용자 지정) — Projects · About · AI 를 같은 값으로 ──
+   번호 「01」 한 줄 → 16 아래 큰 제목 → 56 아래 첫 내용. AI 쪽 값은 ai.css 맨 아래에서 같은 값으로 덮는다(ai.css 가 이 파일보다 뒤에 실림) */
+.page-intro,.about-hero{padding-top:116px;}
+.page-intro .eyebrow,.about-hero .eyebrow{display:block;margin:0;}
+.page-intro h1,.about-hero h1{margin:16px 0 0;}
+.page-intro__copy{margin-top:56px;}
+.about-hero .profile{margin-top:56px;}
+@media (max-width:760px){
+  .page-intro,.about-hero{padding-top:96px;}
+  .page-intro__copy,.about-hero .profile{margin-top:40px;}
 }
